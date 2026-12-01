@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "case": "reduced",
+  "atoms": 36005,
+  "platform": "CPU",
+  "steps": 100,
+  "elapsed_ps": 0.20000000000000015,
+  "potential_energy_kcal_mol": -118597.05578818778
+}

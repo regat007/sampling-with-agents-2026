@@ -1,0 +1,77 @@
+{
+  "pdb_id": "7KIZ",
+  "source_sha256": "aea41b04a25237a9bbcdf07a02134e3b71ed6ef3d5f73e2d95b1722369826ffc",
+  "author_chain_ids": [
+    "A",
+    "B"
+  ],
+  "residues_per_chain": [
+    2,
+    198
+  ],
+  "deposited_assembly": "decamer",
+  "model_assembly": "one extracted dimer",
+  "modeled_residues": {
+    "A": [],
+    "B": []
+  },
+  "missing_heavy_atoms_rebuilt": {
+    "B:67": [
+      "CD",
+      "CE",
+      "NZ"
+    ],
+    "B:110": [
+      "CG",
+      "CD",
+      "NE",
+      "CZ",
+      "NH1",
+      "NH2"
+    ]
+  },
+  "missing_terminal_oxygen_added": [],
+  "disulfides": [],
+  "status": "passed",
+  "case": "reduced",
+  "forcefield": [
+    "amber14-all.xml",
+    "amber14/tip3p.xml"
+  ],
+  "atom_count": 36005,
+  "protein_atoms": 6130,
+  "water_and_ion_counts": {
+    "HOH": 9939,
+    "NA": 31,
+    "CL": 27
+  },
+  "system_charge_e": 1.7388000761453526e-14,
+  "constraints": 32869,
+  "pH_assumption": 7.0,
+  "salt_target_molar": 0.15,
+  "box_shape": "dodecahedron",
+  "box_padding_nm": 1.0,
+  "nonbonded_cutoff_nm": 1.0,
+  "temperature_target_kelvin": 300,
+  "seed": 20261201,
+  "histidine_variants": {
+    "A:83": "HIP",
+    "A:168": "HIE",
+    "A:197": "HIE",
+    "B:83": "HIP",
+    "B:168": "HIE",
+    "B:197": "HIE"
+  },
+  "minimization_iteration_cap": 450,
+  "potential_before_minimization_kcal_mol": -63357.65914088543,
+  "potential_after_minimization_kcal_mol": -130821.53453119985,
+  "potential_after_smoke_kcal_mol": -115570.85814412203,
+  "smoke_steps": 400,
+  "smoke_time_ps": 0.8,
+  "smoke_temperature_kelvin": 241.1763158731594,
+  "disulfide_lengths_after_smoke_angstrom": {},
+  "openmm": "8.2.0.dev-5377094",
+  "pdbfixer": "1.12.0",
+  "platform": "CPU",
+  "limitations": "Input generation and brief NVT stability only. No NPT equilibration or production validation. No chemical oxidation/reduction trajectory or Cys-SOH. 5IJT terminal reconstruction is provisional."
+}

@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "case": "disulfide",
+  "deposited_residues_with_ca": {
+    "E": 178,
+    "F": 177
+  },
+  "matched_core_ca": 248,
+  "dimer_fitted_core_rmsd_angstrom": 0.2925857666305088,
+  "peptide_cn_min_max_angstrom": [
+    1.3265370066454998,
+    1.3536881472481015
+  ],
+  "modeled_terminal_conformations_validated": false
+}

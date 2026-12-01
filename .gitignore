@@ -1,0 +1,17 @@
+outputs/
+**/outputs/
+data/local/
+.env
+.env.*
+!.env.example
+credentials.json
+*.pem
+*.key
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+CLAUDE.local.md
+organiser_only/
+challenges/lj38/data/38.txt
+challenges/lj38/data/38i.txt

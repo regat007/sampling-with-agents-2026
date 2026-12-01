@@ -1,0 +1,43 @@
+{
+  "runs": 200,
+  "verified_fcc_hits": 200,
+  "paired_random_starts_exactly_match": true,
+  "added_time_or_evaluation_cutoffs": false,
+  "native_safety_limit_retained": "STEPS90000000",
+  "methods": [
+    {
+      "method": "LJ38.NOSYMM",
+      "completed_runs": 100,
+      "verified_fcc_hits": 100,
+      "mean_first_hit_quenches": 1617.46,
+      "sd_first_hit_quenches": 1592.5791762820688,
+      "mean_first_hit_potential_calls": 237118.25,
+      "median_first_hit_potential_calls": 154727.0,
+      "sd_first_hit_potential_calls": 231369.87377957237,
+      "sd_ddof": 1,
+      "maximum_first_hit_potential_calls": 1155586,
+      "mean_original_script_cpu_time_seconds": 5.5149,
+      "mean_native_first_hit_cpu_seconds": 5.514111710000001,
+      "beyond_old_300000_call_cutoff": 27,
+      "naive_mean_calls_if_late_runs_discarded": 125613.09589041096,
+      "original_stats_summary": "mu/sig of t, Q, V  are          5.51         5.63      1617.46      1592.58    237118.25    231369.87"
+    },
+    {
+      "method": "LJ38.SYMMETRISE",
+      "completed_runs": 100,
+      "verified_fcc_hits": 100,
+      "mean_first_hit_quenches": 171.54,
+      "sd_first_hit_quenches": 202.51242236495324,
+      "mean_first_hit_potential_calls": 24890.31,
+      "median_first_hit_potential_calls": 14791.0,
+      "sd_first_hit_potential_calls": 30871.21123351239,
+      "sd_ddof": 1,
+      "maximum_first_hit_potential_calls": 171754,
+      "mean_original_script_cpu_time_seconds": 0.6296,
+      "mean_native_first_hit_cpu_seconds": 0.62903699,
+      "beyond_old_300000_call_cutoff": 0,
+      "naive_mean_calls_if_late_runs_discarded": 24890.31,
+      "original_stats_summary": "mu/sig of t, Q, V  are          0.63         0.79       171.54       202.51     24890.31     30871.21"
+    }
+  ]
+}

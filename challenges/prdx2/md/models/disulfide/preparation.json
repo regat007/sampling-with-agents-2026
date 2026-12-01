@@ -1,0 +1,165 @@
+{
+  "pdb_id": "5IJT",
+  "source_sha256": "49b387b09ab4394880a0373f37f33424333d7f48f685ee9ee6dfb8bf55a93f14",
+  "author_chain_ids": [
+    "E",
+    "F"
+  ],
+  "residues_per_chain": [
+    2,
+    198
+  ],
+  "deposited_assembly": "decamer",
+  "model_assembly": "one extracted dimer",
+  "modeled_residues": {
+    "E": [
+      2,
+      3,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198
+    ],
+    "F": [
+      2,
+      3,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198
+    ]
+  },
+  "missing_heavy_atoms_rebuilt": {},
+  "missing_terminal_oxygen_added": [],
+  "disulfides": [
+    [
+      "E:172",
+      "F:51"
+    ],
+    [
+      "E:51",
+      "F:172"
+    ]
+  ],
+  "terminal_tail_grafts": {
+    "E": {
+      "template": "7KIZ A",
+      "residues": [
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198
+      ],
+      "junction_cn_before_minimization_angstrom": 1.3190009996729324
+    },
+    "F": {
+      "template": "7KIZ B",
+      "residues": [
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198
+      ],
+      "junction_cn_before_minimization_angstrom": 1.317914923174834
+    }
+  },
+  "status": "passed",
+  "case": "disulfide",
+  "forcefield": [
+    "amber14-all.xml",
+    "amber14/tip3p.xml"
+  ],
+  "atom_count": 51155,
+  "protein_atoms": 6126,
+  "water_and_ion_counts": {
+    "HOH": 14981,
+    "NA": 45,
+    "CL": 41
+  },
+  "system_charge_e": 1.7623923154186372e-14,
+  "constraints": 47991,
+  "pH_assumption": 7.0,
+  "salt_target_molar": 0.15,
+  "box_shape": "orthorhombic",
+  "box_padding_nm": 1.0,
+  "nonbonded_cutoff_nm": 1.0,
+  "temperature_target_kelvin": 300,
+  "seed": 20261201,
+  "histidine_variants": {
+    "E:83": "HIP",
+    "E:168": "HID",
+    "E:197": "HIE",
+    "F:83": "HIP",
+    "F:168": "HID",
+    "F:197": "HIE"
+  },
+  "minimization_iteration_cap": 450,
+  "potential_before_minimization_kcal_mol": -108401.51800254504,
+  "potential_after_minimization_kcal_mol": -190845.13079633587,
+  "potential_after_smoke_kcal_mol": -168968.14771435544,
+  "smoke_steps": 400,
+  "smoke_time_ps": 0.8,
+  "smoke_temperature_kelvin": 242.46754092648985,
+  "disulfide_lengths_after_smoke_angstrom": {
+    "E:172-F:51": 1.9782870690592578,
+    "E:51-F:172": 2.043907011902262
+  },
+  "openmm": "8.2.0.dev-5377094",
+  "pdbfixer": "1.12.0",
+  "platform": "CPU",
+  "limitations": "Input generation and brief NVT stability only. No NPT equilibration or production validation. No chemical oxidation/reduction trajectory or Cys-SOH. 5IJT terminal reconstruction is provisional."
+}

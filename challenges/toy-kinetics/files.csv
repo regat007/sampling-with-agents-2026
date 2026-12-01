@@ -1,0 +1,2 @@
+path_or_url,description,source_owner,version,participant_sharing,external_ai_use,public_release,status,notes
+challenges/toy-kinetics/benchmark.py,Four-state synthetic Markov-chain baseline,Workshop organisers,2026-11 workshop example,approved,pending,pending,ready,No external service or confidential inputs required.

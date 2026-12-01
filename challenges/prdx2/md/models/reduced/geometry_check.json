@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "case": "reduced",
+  "deposited_residues_with_ca": {
+    "A": 197,
+    "B": 197
+  },
+  "matched_core_ca": 248,
+  "dimer_fitted_core_rmsd_angstrom": 0.26675951143803434,
+  "peptide_cn_min_max_angstrom": [
+    1.323429427661327,
+    1.3563649582616049
+  ],
+  "modeled_terminal_conformations_validated": false
+}

@@ -1,0 +1,7 @@
+path_or_url,description,source_owner,version,participant_sharing,external_ai_use,public_release,status,notes
+https://www-wales.ch.cam.ac.uk/~wales/CCD/jon/structures/LJ/points/38,FCC global-minimum Cartesian coordinates,Cambridge Cluster Database,checksum pinned in fetch_coordinates.py,approved,pending,pending,ready,Link to original. Not redistributed.
+https://www-wales.ch.cam.ac.uk/~wales/CCD/jon/structures/LJ/points/38i,Competing icosahedral Cartesian coordinates,Cambridge Cluster Database,checksum pinned in fetch_coordinates.py,approved,pending,pending,ready,Link to original. Not redistributed.
+https://www-wales.ch.cam.ac.uk/GMIN/,Official software source documentation and inputs,Wales group,upstream,approved,pending,pending,ready,Official link. No bundled code or native binary.
+challenges/lj38/reference/runs_verified.csv,Precomputed verified first-hit records,Workshop organisers,2026-11-17,approved,pending,pending,ready,For private workshop comparison. Not an unbinding rate.
+challenges/lj38/reference/summary.json,Precomputed first-hit statistics,Workshop organisers,2026-11-17,approved,pending,pending,ready,Both methods tested from the same 100 random starts.
+challenges/lj38/compare_samplers.py,Independent Python landscape baselines,Workshop organisers,2026-11 workshop preparation,approved,pending,pending,ready,Separate from native GMIN.
