@@ -10,6 +10,7 @@ These are proposed examples, not confirmed table assignments. Read the challenge
 | [Charlie's PRDX2 challenge](prdx2/README.md) | Public end-state structures, structural check and [OpenMM starting systems](prdx2/md/README.md) | Redox-linked conformational change. Contributor-prepared comparison data are held back. |
 | [Rotated 600D potential](rotated-600d/README.md) | Analytic model, stationary-point check and reference values | Known-answer path benchmark with a two-dimensional reactive core |
 | [Four-state kinetics](toy-kinetics/README.md) | Offline NumPy exercise and tests | Quick fallback for committors and passage times |
+| [ML/MM by agents](mlmm-claisen/README.md) | Link to the public challenge repository and reference PMFs; no inputs by design | Agents coordinate to go from nothing to an ML/MM PMF for the Claisen rearrangement |
 | [Other candidates](../resources/README.md) | Original links and ideas | Ask leads for runnable inputs and validation before adding |
 
 Install `requirements.txt` into an isolated Python environment for the scientific examples. The [technical access check](access-check/README.md) needs only the standard library.
