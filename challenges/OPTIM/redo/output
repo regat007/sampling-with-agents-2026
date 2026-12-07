@@ -1,0 +1,242 @@
+
+ OPTIM version Unversioned directory, Copyright (C) David J. Wales
+ OPTIM comes with ABSOLUTELY NO WARRANTY; for details supply WARRANTY as an input keyword.
+ This is free software, and you are welcome to redistribute it
+ under certain conditions; provide keyword COPYRIGHT to see the details.
+
+getparams> OPTIM is running on host name
+toby
+ getparams> Number of atoms (or variables)  determined as     38
+ getparams> Number of optimisation degrees of freedom    114
+ keyword> Distance tolerance for distinguishing atoms in the same orbit=        0.06000
+ keyword> Maximum number of secondary sets in perm.allow file=  5
+ keyword> Number of groups of permutable atoms=     1
+keywords PATHINFODIR is 
+keywords PINFOSTRING is path.info
+ fetchz> Hybrid EF/BFGS transition state search, maximum steps=   200
+         maximum tangent space steps=   3 or   25 when overlap is better than     0.999900
+ fetchz> Initial maximum for EF uphill step=     0.10000000
+ fetchz> Maximum value for maximum allowed EF uphill steps=     0.20000000
+ fetchz> Minimum value for maximum allowed EF uphill steps=     0.01000000
+ fetchz> Uphill mode is    0 for initial step and    0 after that
+ fetchz> No Hessian: Rayleigh-Ritz max steps=  50 RMS <       0.0001 and |% change|<     1.0    
+ fetchz> Hessian eigenvector in Rayleigh-Ritz scheme calculated using method    2
+
+ fetchz> Coordinates of second point read from file finish
+ fetchz>  114 Cartesian coordinates will be optimised for   38 Lennard-Jones+Axilrod-Teller atoms
+ fetchz> Axilrod-Teller Z*=  0.00000000
+
+ fetchz> Number of random initial orientations in permutational alignment=     5
+ fetchz> Point group checked when RMS force <     0.00100000, highest symmetry axis tested for=  6
+ fetchz> Initial distance and eigenvalue tolerances in symmetry determination=     0.00010000     0.00010000
+ fetchz> Minimum number of optimization steps=     0
+ fetchz> Pathways will be calculated saving    500 frames on each side
+ fetchz> Pathway information will be printed to path.info
+ fetchz> Extra (d)neb steps allowed if the (d)neb energy is > lowest value times       0.0000
+ fetchz> Convergence criterion for LBFGS optimization: RMS force< 0.10000000E-05 maximum steps=    5000
+ fetchz> Maximum energy rise in LBFGS minimization=    0.1000000000E-09
+ fetchz> Number of updates in LBFGS=       10
+ fetchz> Number of updates in XLBFGS=  10
+ fetchz> Number of updates in mind=   4
+ fetchz> Number of updates in neb=   4
+ fetchz> Initial guess for diagonal elements in LBFGS=     0.1000
+ fetchz> Initial guess for diagonal elements in XLBFGS=    0.1000
+ fetchz> Maximum step size in LBFGS energy minimization=     0.2000
+ fetchz> Maximum step size in XLBFGS=    0.2000
+ fetchz> Maximum step size in LBFGS neb image minimization=                 0.2000
+ fetchz> Warnings will be issued if atoms become closer than 0.5 units
+ fetchz> System will be enclosed in a spherical container radius=        5.00000
+
+
+ OPTIM> Using translational/rotational ev shift=     1000000.000    
+ OPTIM> Initial energy=    -173.9284266     RMS force=    0.5691072668E-08
+ OPTIM> Final energy  =    -173.2523784     RMS force=    0.6326977888E-08
+ KeyConnect> Maximum cycles = 100, maximum images = 30
+ KeyConnect> Maximum attempts per pair of minima = 1, with increment image density of 5.00
+ KeyConnect> Image density = 20.00, iteration density = 20.00
+ KeyNEB> Initial and final NEB force constants     10.00000000        10.00000000     factor=    1.000000000    
+ KeyNEB> Number of images will vary depending on the separation of the endpoints
+ KeyGrad> Overall rotation and translation will NOT be removed
+ KeyGrad> Using doubly nudged elastic band gradient
+ KeyOutput> Transition state candidates will be optimized
+ KeyOutput> Concise printing during transition states optimization
+ KeyOutput> Transition state candidates are maxima along NEB
+ KeyMin> Maximal number of iterations will vary, depending on the number of images in the band
+ KeyMin> RMS convergence criterion is set to 0.025
+ KeyMin> L-BFGS minimization
+ KeyLBFGS> Maximum step size per image =     0.2000000000    
+ KeyLBFGS> 4 Hessian updates per iteration
+ KeyLBFGS> Guess for inverse Hessian diagonal elements =     0.1000000000E-02
+ KeyTau> Using Henkelman and Jonsson's improved tangent
+ KeyConnect> Using 50 images and 500 iterations in the first NEB run
+ KeyDecide> Cost function in Dijkstra algorithm is D^1
+
+ newconnect> Transition state coordinates will be read from file redopoints
+ newconnect> redopoints file contains      6 transition states and      7 minima
+ newconnect> start and finish minima overwritten from redopoints file
+ newconnect> Initial energy=    -173.9284266     RMS force=    0.5691077473E-08
+ newconnect> Final   energy=    -173.2523784     RMS force=    0.6326977888E-08
+ newconnect> separation=     3.140958802    
+ >>>>>>>>>>>>>>>>>>>>> CONNECT CYCLE 1 >>>>>>>>>>>>>>>>>>>>> 2 minima and 0 ts are known >>>>>>>>>>>>>>>>>>>>
+ newconnect> initial energy=    -173.9284266     RMS force=    0.5691077473E-08
+ newconnect> ts energy     =    -170.0790767     RMS force=    0.7321989095E-05
+ newconnect> final energy  =    -170.4731955     RMS force=    0.3104693215E-05
+ newconnect> minimum and transition state coordinates read from file redopoints
+ tryconnect> Setting DNEB convergence RMS condition to     0.2500000000E-01 for first run
+newneb> Setting tangent vector and hence initial eigenvector guess to difference between minima
+ Time to go through NEB:    5.9999999999990616E-006
+ Following    1 images are candidates for TS:    1  
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.3477663938E-05   -0.3475634458E-05
+ Converged to TS (number of iterations):          2
+ DNEB run yielded 1 true transition state(s) time=      0.00
+ Energies:
+  -170.07907671521821     
+ tryconnect> Resetting DNEB convergence RMS condition to     0.2500000000E-01
+
+ >>>>>  Path run for ts 1 ...
+ bfgsts> projections of step onto directions of minima 1 and 2 are:     0.8419539996       -0.9537008657    
+ Plus  side of path:                      51 steps. Energy=    -173.9284266       time=       0.00
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.6341280068E-01
+ Minus side of path:                      70 steps. Energy=    -170.4731955       time=       0.00
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -173.9284266  3.8493         -170.0790767 0.39412         -170.4731955   2.308   1.553   2.375  15.997
+        Known (#1)                                              *NEW* (Placed in 3)
+ Unconnected minimum 3 found its way to S set.
+ >>>>>>>>>>>>>>>>>>>>> CONNECT CYCLE 2 >>>>>>>>>>>>>>>>>>>>> 3 minima and 1 ts are known >>>>>>>>>>>>>>>>>>>>
+ newconnect> initial energy=    -170.4731955     RMS force=    0.3104693217E-05
+ newconnect> ts energy     =    -169.4508914     RMS force=    0.7533458249E-05
+ newconnect> final energy  =    -169.4553513     RMS force=    0.3783075186E-05
+ newconnect> minimum and transition state coordinates read from file redopoints
+newneb> Setting tangent vector and hence initial eigenvector guess to difference between minima
+ Time to go through NEB:    2.0000000000020002E-006
+ Following    1 images are candidates for TS:    1  
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.7362866370E-06   -0.7295772377E-06
+ Converged to TS (number of iterations):          2
+ DNEB run yielded 1 true transition state(s) time=      0.00
+ Energies:
+  -169.45089137108585     
+
+ >>>>>  Path run for ts 2 ...
+ bfgsts> projections of step onto directions of minima 1 and 2 are:     0.3674971395       -0.8846855960    
+ Plus  side of path:                     155 steps. Energy=    -170.4731955       time=       0.01
+ Minus side of path:                     114 steps. Energy=    -169.4553513       time=       0.01
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -170.4731955  1.0223         -169.4508914 0.44599E-02     -169.4553513   2.546   1.371   2.257  16.834
+        Known (#3)                                              *NEW* (Placed in 4)
+ Unconnected minimum 4 found its way to S set.
+ >>>>>>>>>>>>>>>>>>>>> CONNECT CYCLE 3 >>>>>>>>>>>>>>>>>>>>> 4 minima and 2 ts are known >>>>>>>>>>>>>>>>>>>>
+ newconnect> initial energy=    -169.4553513     RMS force=    0.3783075196E-05
+ newconnect> ts energy     =    -169.4022893     RMS force=    0.5210735137E-05
+ newconnect> final energy  =    -169.8257833     RMS force=    0.9563016256E-05
+ newconnect> minimum and transition state coordinates read from file redopoints
+newneb> Setting tangent vector and hence initial eigenvector guess to difference between minima
+ Time to go through NEB:    3.0000000000030003E-006
+ Following    1 images are candidates for TS:    1  
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.1572077366E-05   -0.1567968837E-05
+ Converged to TS (number of iterations):          2
+ DNEB run yielded 1 true transition state(s) time=      0.00
+ Energies:
+  -169.40228930390177     
+
+ >>>>>  Path run for ts 3 ...
+ bfgsts> projections of step onto directions of minima 1 and 2 are:     0.7366211910       -0.7130657248    
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.6806664597E-01
+ Plus  side of path:                     152 steps. Energy=    -169.4553513       time=       0.01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.2704149114E-02
+ Minus side of path:                     110 steps. Energy=    -169.8257833       time=       0.01
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -169.4553513 0.53062E-01     -169.4022893 0.42349         -169.8257833   2.114   1.050   2.179  17.442
+        Known (#4)                                              *NEW* (Placed in 5)
+ Unconnected minimum 5 found its way to S set.
+ >>>>>>>>>>>>>>>>>>>>> CONNECT CYCLE 4 >>>>>>>>>>>>>>>>>>>>> 5 minima and 3 ts are known >>>>>>>>>>>>>>>>>>>>
+ newconnect> initial energy=    -169.8257833     RMS force=    0.9563016256E-05
+ newconnect> ts energy     =    -169.5331316     RMS force=    0.7053986413E-05
+ newconnect> final energy  =    -170.9972851     RMS force=    0.6560084459E-08
+ newconnect> minimum and transition state coordinates read from file redopoints
+newneb> Setting tangent vector and hence initial eigenvector guess to difference between minima
+ Time to go through NEB:    2.0000000000020002E-006
+ Following    1 images are candidates for TS:    1  
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.1536527805E-05   -0.1534231160E-05
+ Converged to TS (number of iterations):          2
+ DNEB run yielded 1 true transition state(s) time=      0.00
+ Energies:
+  -169.53313163995276     
+
+ >>>>>  Path run for ts 4 ...
+ bfgsts> projections of step onto directions of minima 1 and 2 are:     0.7965452008       -0.7462375247E-01
+ Plus  side of path:                      99 steps. Energy=    -169.8257833       time=       0.01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.9184010021E-02
+ Minus side of path:                     119 steps. Energy=    -170.9972851       time=       0.01
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -169.8257833 0.29265         -169.5331316  1.4642         -170.9972851   3.460   1.136   3.415  11.128
+        Known (#5)                                              *NEW* (Placed in 6)
+ Unconnected minimum 6 found its way to S set.
+ >>>>>>>>>>>>>>>>>>>>> CONNECT CYCLE 5 >>>>>>>>>>>>>>>>>>>>> 6 minima and 4 ts are known >>>>>>>>>>>>>>>>>>>>
+ newconnect> initial energy=    -170.9972851     RMS force=    0.6560087306E-08
+ newconnect> ts energy     =    -170.9854320     RMS force=    0.4027146049E-05
+ newconnect> final energy  =    -172.8777364     RMS force=    0.7630825420E-08
+ newconnect> minimum and transition state coordinates read from file redopoints
+newneb> Setting tangent vector and hence initial eigenvector guess to difference between minima
+ Time to go through NEB:    2.0000000000020002E-006
+ Following    1 images are candidates for TS:    1  
+ xmylbfgs> Turning off convergence after 0 steps
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.3414485434E-05   -0.3449920627E-05
+ Converged to TS (number of iterations):          2
+ DNEB run yielded 1 true transition state(s) time=      0.00
+ Energies:
+  -170.98543203041837     
+
+ >>>>>  Path run for ts 5 ...
+ bfgsts> projections of step onto directions of minima 1 and 2 are:     0.9750768556       -0.8472979318    
+ Plus  side of path:                      54 steps. Energy=    -170.9972851       time=       0.00
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.6366405556E-01
+ Minus side of path:                      63 steps. Energy=    -172.8777364       time=       0.00
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -170.9972851 0.11853E-01     -170.9854320  1.8923         -172.8777364   1.362   0.898   8.927   4.257
+        Known (#6)                                              *NEW* (Placed in 7)
+ Unconnected minimum 7 found its way to S set.
+ >>>>>>>>>>>>>>>>>>>>> CONNECT CYCLE 6 >>>>>>>>>>>>>>>>>>>>> 7 minima and 5 ts are known >>>>>>>>>>>>>>>>>>>>
+ newconnect> initial energy=    -172.8777364     RMS force=    0.7630829887E-08
+ newconnect> ts energy     =    -170.5223530     RMS force=    0.9798217533E-05
+ newconnect> final energy  =    -173.2523784     RMS force=    0.6326977888E-08
+ newconnect> minimum and transition state coordinates read from file redopoints
+newneb> Setting tangent vector and hence initial eigenvector guess to difference between minima
+ Time to go through NEB:    4.0000000000040004E-006
+ Following    1 images are candidates for TS:    1  
+ xmylbfgs> Turning off convergence after 0 steps
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.4748619318E-05   -0.4750423869E-05
+ Converged to TS (number of iterations):          2
+ DNEB run yielded 1 true transition state(s) time=      0.00
+ Energies:
+  -170.52235297562743     
+
+ >>>>>  Path run for ts 6 ...
+ bfgsts> projections of step onto directions of minima 1 and 2 are:     0.9233716145       -0.8450157292    
+ Plus  side of path:                      59 steps. Energy=    -172.8777364       time=       0.00
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.3642299805E-01
+ Minus side of path:                      60 steps. Energy=    -173.2523784       time=       0.00
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -172.8777364  2.3554         -170.5223530  2.7300         -173.2523784   2.322   1.505  14.212   2.674
+        Known (#7)                                              Known (#2)
+ ido> Connected path found
+  ts        E+         Ets - E+          Ets       Ets - E-          E-          S       D      gamma   ~N
+   1     -173.9284266   3.8493        -170.0790767  0.39412        -170.4731955   1.553   1.553   2.375  15.997
+   2     -170.4731955   1.0223        -169.4508914  0.44599E-02    -169.4553513   1.371   1.371   2.257  16.834
+   3     -169.4553513  0.53062E-01    -169.4022893  0.42349        -169.8257833   1.050   1.050   2.179  17.442
+   4     -169.8257833  0.29265        -169.5331316   1.4642        -170.9972851   1.136   1.136   3.415  11.128
+   5     -170.9972851  0.11853E-01    -170.9854320   1.8923        -172.8777364   0.898   0.898   8.927   4.257
+   6     -172.8777364   2.3554        -170.5223530   2.7300        -173.2523784   1.505   1.505  14.212   2.674
+
+ Number of TS in the path       =      6
+ Number of cycles               =      6
+
+ Elapsed time=                                 0.31
+ OPTIM> # of energy calls=                          0 time=           0.00 %=  0.0
+ OPTIM> # of energy+gradient calls=              2071 time=           0.02 %=  5.1
+ OPTIM> # of energy+gradient+Hessian calls=        18 time=           0.00 %=  0.3

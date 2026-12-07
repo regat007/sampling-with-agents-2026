@@ -1,0 +1,83 @@
+PATHSAMPLE version rUnversioned directory                                                 
+keywords> Distance tolerance for identifying atoms in the same orbit=        0.00100
+ keywords> Maximum number of secondary sets in perm.allow file=  5
+keywords> Number of groups of permutable atoms=     1
+main> WARNING - PERM set without perm.allow file in COPYFILES
+*************************************************************************************************
+debug printing is OFF
+Running on          1 processors for shared memory, single node setup
+Number of jobs per processor=         1
+Sleep times between OPTIM job submissions (s)=     1.000000000         1.000000000    
+finite system (not bulk)
+OPTIM system symbol: AX
+number of atoms or variables=   38
+minimum number of connections for minima=         1
+maximum number of ts searches to achieve this minimum value=        10
+random number seed=         1
+initial perturbation parameter single-ended transition state searches=        0.40000
+energy difference  criterion for distinguishing stationary points=    0.1000000000E-06
+distance criterion for distinguishing stationary points=    0.1000000000E+00
+inertia difference criterion for setup check=    0.1000000000E+00
+sampling direction is a<-b
+OPTIM executable: /home/wales/bin/OPTIM                                                           
+Temperature=        0.04000
+Performing Dijkstra analysis to find the most important paths
+Rate calculation will iteratively remove minima with     0 connections or fewer
+path.info files will be read as min-sad-min triples
+The min.data and ts.data files will not be kept open
+*************************************************************************************************
+setup> locations read for          1 min of type A
+setup> locations read for          1 min of type B
+mindouble> Increasing maximum number of minima to       52
+mindouble> Increasing maximum number of minima to      104
+mindouble> Increasing maximum number of minima to      208
+mindouble> Increasing maximum number of minima to      416
+mindouble> Increasing maximum number of minima to      832
+mindouble> Increasing maximum number of minima to     1664
+setup> parameters read for       1203 min
+tsdouble> Maximum number of ts increased to       20
+tsdouble> Maximum number of ts increased to       40
+tsdouble> Maximum number of ts increased to       80
+tsdouble> Maximum number of ts increased to      160
+tsdouble> Maximum number of ts increased to      320
+tsdouble> Maximum number of ts increased to      640
+tsdouble> Maximum number of ts increased to     1280
+setup> parameters read for       1123 ts
+setup> Setting up ts pointers
+setup> Calculating rate constants
+main> time spent in setup=        0.00807
+getnconn> max connections:         76 for min          8 # of zeros=       309 after removing minima with <          1
+RATECONST_SETUP>     309 minima with        0 connections or fewer will not be considered
+maked> lowest minimum energy=    -173.9284266    
+Dijkstra> steps to A region converged in        5 cycles; maximum=       9 disconnected=     582
+Dijkstra> steps to B region converged in        4 cycles; maximum=      12 disconnected=     582
+start J4=       7
+Dijkstra> Best path for min        7 and any A minimum, k^SS A<-B    0.3222754806E-56
+       1     684     958     617     283       8       7
+Dijkstra> Best path between any B minimum and any A minimum:
+Dijkstra> first minimum is     1
+       1     684     958     617     283       8       7 
+Dijkstra> last minimum is     7
+Dijkstra> highest minimum is   958
+
+Dijkstra> Largest contribution to SS rate constant A<-B for any A and B is     0.3222754806E-56 for      6 transition states:
+Dijkstra> Note that path is printed backwards starting with A, ending with B
+                    E+                          Ets                         E-
+       1     -173.9284265906     372     -170.0790767151     684     -170.4731955402
+     684     -170.4731955402     774     -169.4508913710     958     -169.4553512796
+     958     -169.4553512796     786     -169.4022893039     617     -169.8257832806
+     617     -169.8257832806     785     -169.5331316399     283     -170.9972850910
+     283     -170.9972850910     893     -170.9854320304       8     -172.8777364112
+       8     -172.8777364112     127     -170.5223529756       7     -173.2523784157
+Dijkstra> highest ts energy subtract end minima energies are      4.526137287         3.850089112    
+Dijkstra> Ordered downhill barriers,    ts        barrier
+                                        127     2.730025440    
+                                        893     1.892304381    
+                                        785     1.464153451    
+                                        786    0.4234939767    
+                                        372    0.3941188250    
+                                        774    0.4459908572E-02
+Dijkstra> dumping minima and transition state coordinates to file redopoints, steps=     6
+Dijkstra> GT    Unbranched Dijkstra path MFPT values A<-B:     0.3051664765E+38 B<-A:     0.1635441249E+44
+main> CPU time spent in Dijkstra                    =    0.86700E-02 s
+main> total CPU time spent in PATHSAMPLE            =    0.16917E-01 s

@@ -1,0 +1,541 @@
+
+ OPTIM version Unversioned directory, Copyright (C) David J. Wales
+ OPTIM comes with ABSOLUTELY NO WARRANTY; for details supply WARRANTY as an input keyword.
+ This is free software, and you are welcome to redistribute it
+ under certain conditions; provide keyword COPYRIGHT to see the details.
+
+getparams> OPTIM is running on host name
+toby
+ getparams> Number of atoms (or variables)  determined as     38
+ getparams> Number of optimisation degrees of freedom    114
+ keyword> Distance tolerance for distinguishing atoms in the same orbit=        0.06000
+ keyword> Maximum number of secondary sets in perm.allow file=  5
+ keyword> Number of groups of permutable atoms=     1
+ fetchz> Hybrid EF/BFGS transition state search, maximum steps=   200
+         maximum tangent space steps=  20 or  200 when overlap is better than     0.999900
+ fetchz> Initial maximum for EF uphill step=     0.10000000
+ fetchz> Maximum value for maximum allowed EF uphill steps=     0.30000000
+ fetchz> Minimum value for maximum allowed EF uphill steps=     0.01000000
+ fetchz> Uphill mode is    0 for initial step and    0 after that
+ fetchz> No Hessian: Rayleigh-Ritz max steps=1000 RMS <       0.0005 and |% change|<    0.10E-02
+ fetchz> Hessian eigenvector in Rayleigh-Ritz scheme calculated using method    2
+
+ fetchz> Coordinates of second point read from file finish
+ fetchz>  114 Cartesian coordinates will be optimised for   38 Lennard-Jones+Axilrod-Teller atoms
+ fetchz> Axilrod-Teller Z*=  0.00000000
+
+ fetchz> Point group checked when RMS force <     0.00100000, highest symmetry axis tested for=  6
+ fetchz> Initial distance and eigenvalue tolerances in symmetry determination=     0.00010000     0.00010000
+ fetchz> Minimum number of optimization steps=     0
+ fetchz> Pathways will be calculated saving    100 frames on each side
+ fetchz> Best pathway will be printed to path.info
+ fetchz> Extra (d)neb steps allowed if the (d)neb energy is > lowest value times       0.0000
+ fetchz> Convergence criterion for LBFGS optimization: RMS force< 0.10000000E-05 maximum steps=   60000
+ fetchz> Maximum energy rise in LBFGS minimization=    0.1000000000E-03
+ fetchz> Number of updates in LBFGS=     1500
+ fetchz> Number of updates in XLBFGS=   4
+ fetchz> Number of updates in mind=   4
+ fetchz> Number of updates in neb=   4
+ fetchz> Initial guess for diagonal elements in LBFGS=     0.1000
+ fetchz> Initial guess for diagonal elements in XLBFGS=    0.1000
+ fetchz> Maximum step size in LBFGS energy minimization=     0.1000
+ fetchz> Maximum step size in XLBFGS=    0.2000
+ fetchz> Maximum step size in LBFGS neb image minimization=                 0.2000
+ fetchz> Warnings will be issued if atoms become closer than 0.5 units
+ fetchz> pushoff from ts determined by golden section search in the range zero to +/-     0.1000000000    
+         Maximum golden ratio iterations        100 step size convergence     0.1000000000E-02
+
+
+ OPTIM> Using translational/rotational ev shift=     1000000.000    
+ OPTIM> Initial energy=    -173.9284266     RMS force=    0.6025238792E-08
+ OPTIM> Final energy  =    -173.2523784     RMS force=    0.7462744089E-08
+ KeyConnect> Maximum cycles = 1000, maximum images = 10
+ KeyConnect> Maximum attempts per pair of minima = 3, with increment image density of 2.00
+ KeyConnect> Image density = 2.00, iteration density = 20.00
+ KeyNEB> Initial and final NEB force constants     1.000000000        1.000000000     factor=    1.000000000    
+ KeyNEB> Number of images will vary depending on the separation of the endpoints
+ KeyGrad> Overall rotation and translation will NOT be removed
+ KeyGrad> Using doubly nudged elastic band gradient
+ KeyOutput> Transition state candidates will be optimized
+ KeyOutput> Concise printing during transition states optimization
+ KeyOutput> Transition state candidates are maxima along NEB
+ KeyMin> Maximal number of iterations will vary, depending on the number of images in the band
+ KeyMin> RMS convergence criterion is set to 0.001
+ KeyMin> L-BFGS minimization
+ KeyLBFGS> Maximum step size per image =     0.2000000000    
+ KeyLBFGS> 4 Hessian updates per iteration
+ KeyLBFGS> Guess for inverse Hessian diagonal elements =     0.1000000000E-02
+ KeyTau> Using Henkelman and Jonsson's improved tangent
+ KeyConnect> Using 15 images and 300 iterations in the first NEB run
+ KeyDecide> Cost function in Dijkstra algorithm is Exp[D]
+
+ >>>>>>>>>>>>>>>>>>>>> CONNECT CYCLE 1 >>>>>>>>>>>>>>>>>>>>> 2 minima and 0 ts are known >>>>>>>>>>>>>>>>>>>>
+ decide> Shortest path in Dijkstra has      1 steps with      1 missing connections, weight=     23.303    
+ decide> The unconnected minima in the chain and their distances are:
+     2        3.15     1 
+ 
+ tryconnect> First DNEB calculation will use parameters from the NEWNEB line in odata
+
+ tryconnect> 300-iteration DNEB run for minima 1_S and 2_F using 15 images  (DNEB attempt #1)  ...
+ tryconnect> Setting DNEB convergence RMS condition to     0.1000000000E-02 for first run
+ nebbfgs> Final DNEB force constant      5.553400984    
+ Time to go through NEB:   0.24468300000000001     
+ Double-ended search iterations= 300 RMS= 0.3254 Dev= 37.73% S= 11.38 time= 0.24
+ Following    4 images are candidates for TS:    3    7   10   13  
+ bfgsts> WARNING *** initial eigenvalue is positive - increase NEBK?
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.4260196448E-05   -0.2344661624E-05
+ Converged to TS (number of iterations):          5
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.8821435037E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.5961571113E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.2105784444E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.8720450655E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.6577068221E-01
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.6200936838E-05   -0.7416525705E-07
+ Converged to TS (number of iterations):         18
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.5146038711E-01
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.7226033631E-05   -0.8236299038E-06
+ Converged to TS (number of iterations):          9
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.1166193357E-05   -0.3007327206E-04
+ Converged to TS (number of iterations):          4
+ DNEB run yielded 4 true transition state(s) time=      0.13
+ Energies:
+  -170.27600220187142     
+  -169.10524666587355     
+  -167.98543746923539     
+  -171.02487298006145     
+ tryconnect> Resetting DNEB convergence RMS condition to     0.1000000000E-02
+
+ >>>>>  Path run for ts 1 ...
+ path> golden section + pushoff, energy, delta, step:     -170.308559602495       -0.325574006239435E-01    0.995934690628392E-01
+ Plus  side of path:                      47 steps. Energy=    -170.7790343       time=       0.01
+ path> golden section - pushoff, energy, delta, step:     -170.303691563625       -0.276893617538860E-01   -0.995934690628392E-01
+ Minus side of path:                      67 steps. Energy=    -173.9284266       time=       0.01
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -170.7790343 0.50303         -170.2760022  3.6524         -173.9284266   2.869   1.485   1.311  28.980
+        *NEW* (Placed in 3)                                     Known (#1)
+ Unconnected minimum 3 found its way to S set.
+
+ >>>>>  Path run for ts 2 ...
+ path> golden section + pushoff, energy, delta, step:     -169.123172864958       -0.179261990848261E-01    0.995934690628392E-01
+ Plus  side of path:                      71 steps. Energy=    -169.2150674       time=       0.01
+ path> golden section - pushoff, energy, delta, step:     -169.120485729754       -0.152390638807276E-01   -0.995934690628392E-01
+ Minus side of path:                      71 steps. Energy=    -169.5869636       time=       0.01
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -169.2150674 0.10982         -169.1052467 0.48172         -169.5869636   1.419   0.868   2.645  14.366
+        *NEW* (Placed in 4)                                     *NEW* (Placed in 5)
+ Connection established between members of the U set.
+
+ >>>>>  Path run for ts 3 ...
+ path> golden section + pushoff, energy, delta, step:     -168.016644857068       -0.312073878326942E-01    0.995934690628392E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.5530567404E-02
+ Plus  side of path:                      74 steps. Energy=    -170.6942035       time=       0.01
+ path> golden section - pushoff, energy, delta, step:     -168.014962862261       -0.295253930251533E-01   -0.995934690628392E-01
+ Minus side of path:                     117 steps. Energy=    -171.2290835       time=       0.01
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -170.6942035  2.7088         -167.9854375  3.2436         -171.2290835   7.202   2.471   1.568  24.230
+        *NEW* (Placed in 6)                                     *NEW* (Placed in 7)
+ Connection established between members of the U set.
+
+ >>>>>  Path run for ts 4 ...
+ path> golden section + pushoff, energy, delta, step:     -171.126843416422       -0.101970436360773        0.995934690628392E-01
+ Plus  side of path:                      51 steps. Energy=    -173.2523784       time=       0.01
+ path> golden section - pushoff, energy, delta, step:     -171.126781509293       -0.101908529232020       -0.995934690628392E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.8384500219E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.1416337684E-01
+ Minus side of path:                      59 steps. Energy=    -172.9586334       time=       0.01
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -173.2523784  2.2275         -171.0248730  1.9338         -172.9586334   3.135   1.516   1.466  25.926
+        Known (#2)                                              *NEW* (Placed in 8)
+ Unconnected minimum 8 found its way to F set.
+ >>>>>>>>>>>>>>>>>>>>> CONNECT CYCLE 2 >>>>>>>>>>>>>>>>>>>>> 8 minima and 4 ts are known >>>>>>>>>>>>>>>>>>>>
+ decide> Shortest path in Dijkstra has      3 steps with      1 missing connections, weight=     16.777    
+ decide> The unconnected minima in the chain and their distances are:
+     8        2.82     3 
+ 
+
+ tryconnect> 100-iteration DNEB run for minima 3_S and 8_F using 5 images  (DNEB attempt #1)  ...
+ nebbfgs> Final DNEB force constant      1.604706439    
+ Time to go through NEB:    2.2784999999999944E-002
+ Double-ended search iterations= 100 RMS= 0.1243 Dev= 19.41% S= 5.87 time= 0.02
+ Following    3 images are candidates for TS:    1    3    5  
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.6383094298E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.8778539338E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.2288044725E-02
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.2291452287E-04   -0.5519273344E-05
+ Converged to TS (number of iterations):         19
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.8014922714E-01
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.1926303440E-05   -0.3121050980E-05
+ Converged to TS (number of iterations):          8
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.1111322609E-04   -0.5541196259E-05
+ Converged to TS (number of iterations):          3
+ DNEB run yielded 3 true transition state(s) time=      0.12
+ Energies:
+  -169.21147313013344     
+  -170.56004103192484     
+  -169.57785395641847     
+
+ >>>>>  Path run for ts 5 ...
+ path> golden section + pushoff, energy, delta, step:     -169.224129875062       -0.126567449283073E-01    0.995934690628392E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.6464595026E-01
+ Plus  side of path:                     106 steps. Energy=    -171.8560224       time=       0.01
+ path> golden section - pushoff, energy, delta, step:     -169.224533770937       -0.130606408030758E-01   -0.995934690628392E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.4065992078E-01
+ Minus side of path:                      65 steps. Energy=    -169.6027122       time=       0.01
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -171.8560224  2.6445         -169.2114731 0.39124         -169.6027122   4.103   1.590   1.338  28.397
+        *NEW* (Placed in 9)                                     *NEW* (Placed in 10)
+ Connection established between members of the U set.
+
+ >>>>>  Path run for ts 6 ...
+ path> golden section + pushoff, energy, delta, step:     -170.581050163265       -0.210091313400653E-01    0.995934690628392E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.2618341258E-01
+ Plus  side of path:                      92 steps. Energy=    -173.1343170       time=       0.01
+ path> golden section - pushoff, energy, delta, step:     -170.585106445025       -0.250654131001511E-01   -0.995934690628392E-01
+ Minus side of path:                      63 steps. Energy=    -171.1285231       time=       0.01
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -173.1343170  2.5743         -170.5600410 0.56848         -171.1285231   3.541   1.483  13.823   2.749
+        *NEW* (Placed in 11)                                    *NEW* (Placed in 12)
+ Connection established between members of the U set.
+
+ >>>>>  Path run for ts 7 ...
+ path> golden section + pushoff, energy, delta, step:     -169.655938225306       -0.780842688880341E-01    0.995934690628392E-01
+ Plus  side of path:                      47 steps. Energy=    -172.9586334       time=       0.01
+ path> golden section - pushoff, energy, delta, step:     -169.655827054600       -0.779730981815590E-01   -0.995934690628392E-01
+ Minus side of path:                      44 steps. Energy=    -173.1343170       time=       0.00
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -172.9586334  3.3808         -169.5778540  3.5565         -173.1343170   1.972   1.467  14.146   2.686
+        Known (#8)                                              Known (#11)
+ Unconnected minimum 11 found its way to F set.
+ >>>>>>>>>>>>>>>>>>>>> CONNECT CYCLE 3 >>>>>>>>>>>>>>>>>>>>> 12 minima and 7 ts are known >>>>>>>>>>>>>>>>>>>
+ decide> Shortest path in Dijkstra has      4 steps with      1 missing connections, weight=     11.931    
+ decide> The unconnected minima in the chain and their distances are:
+    11        2.48     3 
+ 
+
+ tryconnect> 80-iteration DNEB run for minima 3_S and 11_F using 4 images  (DNEB attempt #1)  ...
+ nebbfgs> Final DNEB force constant      1.512589725    
+ Time to go through NEB:    1.0412000000000088E-002
+ Double-ended search iterations= 80 RMS= 0.3095 Dev= 13.88% S= 4.82 time= 0.01
+ Following    1 images are candidates for TS:    2  
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.2323917840E-05   -0.2379894482E-05
+ Converged to TS (number of iterations):          9
+ DNEB run yielded 1 true transition state(s) time=      0.03
+ Energies:
+  -169.14390131930560     
+
+ >>>>>  Path run for ts 8 ...
+ path> golden section + pushoff, energy, delta, step:     -169.159205506742       -0.153041874362998E-01    0.995934690628392E-01
+ Plus  side of path:                      92 steps. Energy=    -169.2999142       time=       0.01
+ path> golden section - pushoff, energy, delta, step:     -169.168278271200       -0.243769518941974E-01   -0.995934690628392E-01
+ Minus side of path:                      64 steps. Energy=    -169.2662209       time=       0.01
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -169.2999142 0.15601         -169.1439013 0.12232         -169.2662209   1.565   0.955   2.634  14.427
+        *NEW* (Placed in 13)                                    *NEW* (Placed in 14)
+ Connection established between members of the U set.
+ >>>>>>>>>>>>>>>>>>>>> CONNECT CYCLE 4 >>>>>>>>>>>>>>>>>>>>> 14 minima and 8 ts are known >>>>>>>>>>>>>>>>>>>
+ decide> Shortest path in Dijkstra has      3 steps with      1 missing connections, weight=     14.859    
+ decide> The unconnected minima in the chain and their distances are:
+    11        2.70     1 
+ 
+
+ tryconnect> 100-iteration DNEB run for minima 1_S and 11_F using 5 images  (DNEB attempt #1)  ...
+ nebbfgs> Final DNEB force constant      1.702433061    
+ Time to go through NEB:    1.6348999999999947E-002
+ Double-ended search iterations= 100 RMS= 0.1746 Dev= 10.35% S= 6.06 time= 0.02
+ Following    2 images are candidates for TS:    2    4  
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.2849255623E-05   -0.3085283964E-05
+ Converged to TS (number of iterations):          4
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.7738765646E-06   -0.9922439602E-05
+ Converged to TS (number of iterations):          5
+ DNEB run yielded 2 true transition state(s) time=      0.03
+ Energies:
+  -169.74212953613522     
+  -169.26190748557877     
+
+ >>>>>  Path run for ts 9 ...
+ path> golden section + pushoff, energy, delta, step:     -169.769683099514       -0.275535633792288E-01    0.995934690628392E-01
+ Plus  side of path:                      68 steps. Energy=    -170.3273492       time=       0.01
+ path> golden section - pushoff, energy, delta, step:     -169.768245741635       -0.261162054999033E-01   -0.995934690628392E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.2152493123E-01
+ Minus side of path:                      81 steps. Energy=    -170.4731955       time=       0.01
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -170.3273492 0.58522         -169.7421295 0.73107         -170.4731955   2.173   1.402   3.436  11.060
+        *NEW* (Placed in 15)                                    *NEW* (Placed in 16)
+ Connection established between members of the U set.
+
+ >>>>>  Path run for ts 10 ...
+ path> golden section + pushoff, energy, delta, step:     -169.273825277058       -0.119177914792772E-01    0.995934690628392E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.5236188371E-01
+ Plus  side of path:                      88 steps. Energy=    -169.9012705       time=       0.01
+ path> golden section - pushoff, energy, delta, step:     -169.272381739996       -0.104742544171756E-01   -0.995934690628392E-01
+ Minus side of path:                      72 steps. Energy=    -169.5944971       time=       0.01
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -169.9012705 0.63936         -169.2619075 0.33259         -169.5944971   2.300   1.363   3.959   9.598
+        *NEW* (Placed in 17)                                    *NEW* (Placed in 18)
+ Connection established between members of the U set.
+ >>>>>>>>>>>>>>>>>>>>> CONNECT CYCLE 5 >>>>>>>>>>>>>>>>>>>>> 18 minima and 10 ts are known >>>>>>>>>>>>>>>>>>
+ decide> Shortest path in Dijkstra has      5 steps with      2 missing connections, weight=     15.149    
+ decide> The unconnected minima in the chain and their distances are:
+    11        1.84     5     4        2.18     1 
+ 
+
+ tryconnect> 60-iteration DNEB run for minima 5_U and 11_F using 3 images  (DNEB attempt #1)  ...
+ nebbfgs> Final DNEB force constant     0.9425959091    
+ Time to go through NEB:    2.5440000000001017E-003
+ Double-ended search iterations= 60 RMS= 0.0717 Dev= 3.09% S= 2.57 time= 0.00
+ Following    1 images are candidates for TS:    1  
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.4551551285E-05   -0.4545584005E-05
+ Converged to TS (number of iterations):          4
+ DNEB run yielded 1 true transition state(s) time=      0.00
+ Energies:
+  -168.99395566865326     
+
+ >>>>>  Path run for ts 11 ...
+ path> golden section + pushoff, energy, delta, step:     -169.039624930525       -0.456692618714669E-01    0.995934690628392E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.7011612629E-01
+ Plus  side of path:                      89 steps. Energy=    -172.8777364       time=       0.01
+ path> golden section - pushoff, energy, delta, step:     -169.033638825628       -0.396831569742631E-01   -0.995934690628392E-01
+ Minus side of path:                      70 steps. Energy=    -169.5869636       time=       0.00
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -172.8777364  3.8838         -168.9939557 0.59301         -169.5869636   3.591   1.492   7.189   5.286
+        *NEW* (Placed in 19)                                    Known (#5)
+ Connection established between members of the U set.
+
+ tryconnect> 80-iteration DNEB run for minima 1_S and 4_U using 4 images  (DNEB attempt #1)  ...
+ nebbfgs> Final DNEB force constant      1.266770081    
+ Time to go through NEB:    6.5260000000000318E-003
+ Double-ended search iterations= 80 RMS= 0.1339 Dev= 13.52% S= 5.47 time= 0.01
+ Following    2 images are candidates for TS:    1    4  
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.7357623062E-01
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.8398467969E-05   -0.1293401510E-06
+ Converged to TS (number of iterations):         11
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.7573892996E-01
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.6065414112E-05   -0.9737640994E-05
+ Converged to TS (number of iterations):          6
+ DNEB run yielded 2 true transition state(s) time=      0.03
+ Energies:
+  -169.81189422581647     
+  -168.53176860853083     
+
+ >>>>>  Path run for ts 12 ...
+ path> golden section + pushoff, energy, delta, step:     -169.834718198120       -0.228239723030299E-01    0.995934690628392E-01
+ Plus  side of path:                      53 steps. Energy=    -169.9180844       time=       0.00
+ path> golden section - pushoff, energy, delta, step:     -169.836744542945       -0.248503171287098E-01   -0.995934690628392E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.6235662527E-01
+ Minus side of path:                      88 steps. Energy=    -173.9284266       time=       0.01
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -169.9180844 0.10619         -169.8118942  4.1165         -173.9284266   2.774   1.304   5.870   6.473
+        *NEW* (Placed in 20)                                    Known (#1)
+ Unconnected minimum 20 found its way to S set.
+
+ >>>>>  Path run for ts 13 ...
+ path> golden section + pushoff, energy, delta, step:     -168.602304956992       -0.705363484611325E-01    0.995934690628392E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.3512644787E-02
+ Plus  side of path:                      70 steps. Energy=    -169.5771663       time=       0.01
+ path> golden section - pushoff, energy, delta, step:     -168.606853397841       -0.750847893103810E-01   -0.995934690628392E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.8620483435E-01
+ Minus side of path:                      85 steps. Energy=    -172.8777364       time=       0.01
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -169.5771663  1.0454         -168.5317686  4.3460         -172.8777364   3.953   1.738   8.158   4.658
+        *NEW* (Placed in 21)                                    Known (#19)
+ Connection established between members of the U set.
+ >>>>>>>>>>>>>>>>>>>>> CONNECT CYCLE 6 >>>>>>>>>>>>>>>>>>>>> 21 minima and 13 ts are known >>>>>>>>>>>>>>>>>>
+ decide> Shortest path in Dijkstra has      6 steps with      2 missing connections, weight=     13.291    
+ decide> The unconnected minima in the chain and their distances are:
+    11        2.38    10     9        0.93    20 
+ 
+
+ tryconnect> 80-iteration DNEB run for minima 10_U and 11_F using 4 images  (DNEB attempt #1)  ...
+ nebbfgs> Final DNEB force constant      1.343916379    
+ Time to go through NEB:    6.9339999999999957E-003
+ Double-ended search iterations= 80 RMS= 0.6167 Dev= 30.54% S= 3.49 time= 0.01
+ Following    1 images are candidates for TS:    2  
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.8222938610E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.6877556704E-02
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.8662451398E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.7224488676E-01
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.8368590727E-06   -0.6463116279E-05
+ Converged to TS (number of iterations):         16
+ DNEB run yielded 1 true transition state(s) time=      0.03
+ Energies:
+  -170.07658256618583     
+
+ >>>>>  Path run for ts 14 ...
+ path> golden section + pushoff, energy, delta, step:     -170.081312418725       -0.472985253929892E-02    0.995934690628392E-01
+ Plus  side of path:                      60 steps. Energy=    -170.1005028       time=       0.00
+ path> golden section - pushoff, energy, delta, step:     -170.083089471283       -0.650690509729657E-02   -0.995934690628392E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.7089398281E-01
+ Minus side of path:                      62 steps. Energy=    -171.9852471       time=       0.00
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -170.1005028 0.23920E-01     -170.0765826  1.9087         -171.9852471   1.584   1.212   6.794   5.593
+        *NEW* (Placed in 22)                                    *NEW* (Placed in 23)
+ Connection established between members of the U set.
+
+ tryconnect> 40-iteration DNEB run for minima 9_U and 20_S using 2 images  (DNEB attempt #1)  ...
+ nebbfgs> Final DNEB force constant      1.125508810    
+ Time to go through NEB:    1.3229999999999631E-003
+ Double-ended search iterations= 40 RMS= 0.5050 Dev= 4.60% S= 1.08 time= 0.00
+ Following    1 images are candidates for TS:    2  
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.8251642726E-05   -0.8327978406E-05
+ Converged to TS (number of iterations):          3
+ DNEB run yielded 1 true transition state(s) time=      0.00
+ Energies:
+  -169.58377261878991     
+
+ >>>>>  Path run for ts 15 ...
+ path> golden section + pushoff, energy, delta, step:     -169.655789828930       -0.720172101396486E-01    0.995934690628392E-01
+ Plus  side of path:                      55 steps. Energy=    -169.9180844       time=       0.00
+ path> golden section - pushoff, energy, delta, step:     -169.668624696683       -0.848520778931743E-01   -0.995934690628392E-01
+ Minus side of path:                      54 steps. Energy=    -171.8560224       time=       0.00
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -169.9180844 0.33431         -169.5837726  2.2722         -171.8560224   1.563   0.929  11.825   3.213
+        Known (#20)                                             Known (#9)
+ Unconnected minimum 9 found its way to S set.
+ >>>>>>>>>>>>>>>>>>>>> CONNECT CYCLE 7 >>>>>>>>>>>>>>>>>>>>> 23 minima and 15 ts are known >>>>>>>>>>>>>>>>>>
+ decide> Shortest path in Dijkstra has      6 steps with      2 missing connections, weight=     10.949    
+ decide> The unconnected minima in the chain and their distances are:
+     8        1.05     6     6        2.09    10 
+ 
+
+ tryconnect> 40-iteration DNEB run for minima 6_U and 8_F using 2 images  (DNEB attempt #1)  ...
+ nebbfgs> Final DNEB force constant     0.7894092343    
+ Time to go through NEB:    1.3210000000001276E-003
+ Double-ended search iterations= 40 RMS= 0.0313 Dev= 1.60% S= 1.14 time= 0.00
+ No maximum in profile - using highest image
+ Following    1 images are candidates for TS:    1  
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.5715452943E-05   -0.2548169391E-05
+ Converged to TS (number of iterations):          4
+ DNEB run yielded 1 true transition state(s) time=      0.00
+ Energies:
+  -170.64738868180598     
+
+ >>>>>  Path run for ts 16 ...
+ path> golden section + pushoff, energy, delta, step:     -170.687314378165       -0.399256963590915E-01    0.995934690628392E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.2370894411E-01
+ Plus  side of path:                      60 steps. Energy=    -172.9586334       time=       0.00
+ path> golden section - pushoff, energy, delta, step:     -170.675663477121       -0.282747953145588E-01   -0.995934690628392E-01
+ Minus side of path:                      48 steps. Energy=    -170.6942035       time=       0.00
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -172.9586334  2.3112         -170.6473887 0.46815E-01     -170.6942035   1.704   1.048   6.819   5.573
+        Known (#8)                                              Known (#6)
+ Unconnected minimum 6 found its way to F set.
+
+ tryconnect> 80-iteration DNEB run for minima 6_F and 10_S using 4 images  (DNEB attempt #1)  ...
+ nebbfgs> Final DNEB force constant      1.604706439    
+ Time to go through NEB:    5.6439999999997603E-003
+ Double-ended search iterations= 80 RMS= 0.0512 Dev= 8.45% S= 3.13 time= 0.01
+ Following    1 images are candidates for TS:    2  
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.1138361768E-05   -0.1605507066E-05
+ Converged to TS (number of iterations):          6
+ DNEB run yielded 1 true transition state(s) time=      0.01
+ Energies:
+  -167.62785363249969     
+
+ >>>>>  Path run for ts 17 ...
+ path> golden section + pushoff, energy, delta, step:     -167.632055513361       -0.420188086135909E-02    0.905764746927609E-01
+ Plus  side of path:                      61 steps. Energy=    -167.6337081       time=       0.00
+ path> golden section - pushoff, energy, delta, step:     -167.647272087646       -0.194184551464502E-01   -0.995934690628392E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.1570856926E-01
+ Minus side of path:                      82 steps. Energy=    -170.6942035       time=       0.01
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -167.6337081 0.58545E-02     -167.6278536  3.0663         -170.6942035   2.512   1.280   3.575  10.628
+        *NEW* (Placed in 24)                                    Known (#6)
+ Unconnected minimum 24 found its way to F set.
+ >>>>>>>>>>>>>>>>>>>>> CONNECT CYCLE 8 >>>>>>>>>>>>>>>>>>>>> 24 minima and 17 ts are known >>>>>>>>>>>>>>>>>>
+ decide> Shortest path in Dijkstra has      7 steps with      1 missing connections, weight=     4.2699    
+ decide> The unconnected minima in the chain and their distances are:
+    24        1.45    10 
+ 
+
+ tryconnect> 40-iteration DNEB run for minima 10_S and 24_F using 2 images  (DNEB attempt #1)  ...
+ nebbfgs> Final DNEB force constant      1.000000000    
+ Time to go through NEB:    1.2369999999997106E-003
+ Double-ended search iterations= 40 RMS= 0.0293 Dev= 1.95% S= 1.73 time= 0.00
+ No maximum in profile - using highest image
+ Following    1 images are candidates for TS:    2  
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.1505291153E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.6081158683E-02
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.3091207832E-01
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.1164604726E-05   -0.7712258139E-06
+ Converged to TS (number of iterations):         18
+ DNEB run yielded 1 true transition state(s) time=      0.04
+ Energies:
+  -169.67476861831628     
+
+ >>>>>  Path run for ts 18 ...
+ path> golden section + pushoff, energy, delta, step:     -169.685182342926       -0.104137246093217E-01    0.995934690628392E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.8443951065E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.6846214131E-01
+ Plus  side of path:                      88 steps. Energy=    -170.6942035       time=       0.01
+ path> golden section - pushoff, energy, delta, step:     -169.683443865419       -0.867524710304224E-02   -0.995934690628392E-01
+ Minus side of path:                      53 steps. Energy=    -169.7028543       time=       0.00
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -170.6942035  1.0194         -169.6747686 0.28086E-01     -169.7028543   2.155   1.409   3.522  10.790
+        Known (#6)                                              *NEW* (Placed in 25)
+ Unconnected minimum 25 found its way to F set.
+ >>>>>>>>>>>>>>>>>>>>> CONNECT CYCLE 9 >>>>>>>>>>>>>>>>>>>>> 25 minima and 18 ts are known >>>>>>>>>>>>>>>>>>
+ decide> Shortest path in Dijkstra has      7 steps with      1 missing connections, weight=     8.5397    
+ decide> The unconnected minima in the chain and their distances are:
+    24        1.45    10 
+ 
+
+ tryconnect> 100-iteration DNEB run for minima 10_S and 24_F using 5 images  (DNEB attempt #2)  ...
+ nebbfgs> Final DNEB force constant      1.266770081    
+ Time to go through NEB:    6.7960000000000242E-003
+ Double-ended search iterations= 100 RMS= 0.0216 Dev= 3.89% S= 2.06 time= 0.01
+ Following    1 images are candidates for TS:    5  
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.2792300563E-05   -0.3463756912E-05
+ Converged to TS (number of iterations):          3
+ DNEB run yielded 1 true transition state(s) time=      0.00
+ Energies:
+  -167.52291798907771     
+
+ >>>>>  Path run for ts 19 ...
+ path> golden section + pushoff, energy, delta, step:     -167.549081425171       -0.261634360932987E-01    0.995934690628392E-01
+ Plus  side of path:                      67 steps. Energy=    -167.6337081       time=       0.00
+ path> golden section - pushoff, energy, delta, step:     -167.555286588979       -0.323685999011900E-01   -0.995934690628392E-01
+ mylbfgs> Resetting LBFGS routine - step scaling factor was     0.5109044431E-01
+ Minus side of path:                     112 steps. Energy=    -169.6027122       time=       0.01
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -167.6337081 0.11079         -167.5229180  2.0798         -169.6027122   3.488   1.452   1.912  19.879
+        Known (#24)                                             Known (#10)
+ ido> Connected path found
+  ts        E+         Ets - E+          Ets       Ets - E-          E-          S       D      gamma   ~N
+  12     -173.9284266   4.1165        -169.8118942  0.10619        -169.9180844   1.304   1.304   5.870   6.473
+  15     -169.9180844  0.33431        -169.5837726   2.2722        -171.8560224   0.929   0.929  11.825   3.213
+   5     -171.8560224   2.6445        -169.2114731  0.39124        -169.6027122   1.590   1.590   1.338  28.397
+  19     -169.6027122   2.0798        -167.5229180  0.11079        -167.6337081   1.452   1.452   1.912  19.879
+  17     -167.6337081  0.58545E-02    -167.6278536   3.0663        -170.6942035   1.280   1.280   3.575  10.628
+  16     -170.6942035  0.46815E-01    -170.6473887   2.3112        -172.9586334   1.048   1.048   6.819   5.573
+   4     -172.9586334   1.9338        -171.0248730   2.2275        -173.2523784   1.516   1.516   1.466  25.926
+
+ Number of TS in the path       =      7
+ Number of cycles               =      9
+ bestpathdijkstra> zero weight path exists 
+ bestpath> Shortest path in Dijkstra has      7 steps with      0 missing connections, weight=     0.0000    
+ bestpath> The unconnected minima in the chain and their distances are:
+ 
+
+ Elapsed time=                                 1.80
+ OPTIM> # of energy calls=                        760 time=           0.01 %=  0.3
+ OPTIM> # of energy+gradient calls=             38761 time=           0.56 %= 30.8
+ OPTIM> # of energy+gradient+Hessian calls=        21 time=           0.00 %=  0.1

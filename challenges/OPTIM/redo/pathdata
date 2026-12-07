@@ -1,0 +1,19 @@
+NATOMS          38
+CLOSEFILES
+PERMDIST
+SYSTEM          AX
+CONNECTIONS     1
+PERTURB        0.40
+ETOL           1.0D-7
+GEOMDIFFTOL    0.1
+ITOL           0.1D0
+SEED           1
+EXEC           /home/wales/bin/OPTIM
+
+CYCLES 0
+CPUS 1
+comment NCONNMIN 0
+comment SDGT T T T T
+TEMPERATURE 0.04
+DIJKSTRA 0
+

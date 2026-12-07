@@ -1,0 +1,115 @@
+
+ OPTIM version Unversioned directory, Copyright (C) David J. Wales
+ OPTIM comes with ABSOLUTELY NO WARRANTY; for details supply WARRANTY as an input keyword.
+ This is free software, and you are welcome to redistribute it
+ under certain conditions; provide keyword COPYRIGHT to see the details.
+
+getparams> OPTIM is running on host name
+toby
+ getparams> Number of atoms (or variables)  determined as     38
+ getparams> Number of optimisation degrees of freedom    114
+ keyword> Distance tolerance for distinguishing atoms in the same orbit=        0.06000
+ keyword> Maximum number of secondary sets in perm.allow file=  5
+ keyword> Number of groups of permutable atoms=     1
+ fetchz> Hybrid EF/BFGS transition state search, maximum steps=   200
+         maximum tangent space steps=  20 or  200 when overlap is better than     0.999900
+ fetchz> Initial maximum for EF uphill step=     0.10000000
+ fetchz> Maximum value for maximum allowed EF uphill steps=     0.30000000
+ fetchz> Minimum value for maximum allowed EF uphill steps=     0.01000000
+ fetchz> Uphill mode is    0 for initial step and    0 after that
+ fetchz> No Hessian: Rayleigh-Ritz max steps=1000 RMS <       0.0005 and |% change|<    0.10E-02
+ fetchz> Hessian eigenvector in Rayleigh-Ritz scheme calculated using method    2
+
+ fetchz> Coordinates of second point read from file finish
+ fetchz>  114 Cartesian coordinates will be optimised for   38 Lennard-Jones+Axilrod-Teller atoms
+ fetchz> Axilrod-Teller Z*=  0.00000000
+
+ fetchz> Point group checked when RMS force <     0.00100000, highest symmetry axis tested for=  6
+ fetchz> Initial distance and eigenvalue tolerances in symmetry determination=     0.00010000     0.00010000
+ fetchz> Minimum number of optimization steps=     0
+ fetchz> Pathways will be calculated saving    100 frames on each side
+ fetchz> Best pathway will be printed to path.info
+ fetchz> Extra (d)neb steps allowed if the (d)neb energy is > lowest value times       0.0000
+ fetchz> Convergence criterion for LBFGS optimization: RMS force< 0.10000000E-05 maximum steps=   60000
+ fetchz> Maximum energy rise in LBFGS minimization=    0.1000000000E-03
+ fetchz> Number of updates in LBFGS=     1500
+ fetchz> Number of updates in XLBFGS=   4
+ fetchz> Number of updates in mind=   4
+ fetchz> Number of updates in neb=   4
+ fetchz> Initial guess for diagonal elements in LBFGS=     0.1000
+ fetchz> Initial guess for diagonal elements in XLBFGS=    0.1000
+ fetchz> Maximum step size in LBFGS energy minimization=     0.1000
+ fetchz> Maximum step size in XLBFGS=    0.2000
+ fetchz> Maximum step size in LBFGS neb image minimization=                 0.2000
+ fetchz> Warnings will be issued if atoms become closer than 0.5 units
+ fetchz> pushoff from ts determined by golden section search in the range zero to +/-     0.2000000000    
+         Maximum golden ratio iterations        100 step size convergence     0.1000000000E-02
+
+
+ OPTIM> Using translational/rotational ev shift=     1000000.000    
+ OPTIM> Initial energy=    -169.0198783     RMS force=    0.2021888534E-06
+ OPTIM> Final energy  =    -169.0222995     RMS force=    0.6845187052E-06
+ KeyConnect> Maximum cycles = 1, maximum images = 10
+ KeyConnect> Maximum attempts per pair of minima = 3, with increment image density of 2.00
+ KeyConnect> Image density = 2.00, iteration density = 20.00
+ KeyNEB> Initial and final NEB force constants     1.000000000        1.000000000     factor=    1.000000000    
+ KeyNEB> Number of images will vary depending on the separation of the endpoints
+ KeyGrad> Overall rotation and translation will NOT be removed
+ KeyGrad> Using doubly nudged elastic band gradient
+ KeyOutput> Transition state candidates will be optimized
+ KeyOutput> Concise printing during transition states optimization
+ KeyOutput> Transition state candidates are maxima along NEB
+ KeyMin> Maximal number of iterations will vary, depending on the number of images in the band
+ KeyMin> RMS convergence criterion is set to 0.001
+ KeyMin> L-BFGS minimization
+ KeyLBFGS> Maximum step size per image =     0.2000000000    
+ KeyLBFGS> 4 Hessian updates per iteration
+ KeyLBFGS> Guess for inverse Hessian diagonal elements =     0.1000000000E-02
+ KeyTau> Using Henkelman and Jonsson's improved tangent
+ KeyConnect> Using 10 images and 100 iterations in the first NEB run
+ KeyDecide> Cost function in Dijkstra algorithm is Exp[D]
+
+ >>>>>>>>>>>>>>>>>>>>> CONNECT CYCLE 1 >>>>>>>>>>>>>>>>>>>>> 2 minima and 0 ts are known >>>>>>>>>>>>>>>>>>>>
+ decide> Shortest path in Dijkstra has      1 steps with      1 missing connections, weight=     1.2240    
+ decide> The unconnected minima in the chain and their distances are:
+     2        0.20     1 
+ 
+ tryconnect> First DNEB calculation will use parameters from the NEWNEB line in odata
+
+ tryconnect> 100-iteration DNEB run for minima 1_S and 2_F using 10 images  (DNEB attempt #1)  ...
+ tryconnect> Setting DNEB convergence RMS condition to     0.1000000000E-02 for first run
+ nebbfgs> Final DNEB force constant     0.9151416594    
+ Time to go through NEB:    4.8710000000000003E-003
+ Double-ended search iterations= 18 RMS= 0.0010 Dev= 0.27% S= 0.20 time= 0.00
+ Following    1 images are candidates for TS:    3  
+ bfgsts> +/- energy changes for displacement along the eigenvector are:    -0.3010037801E-06   -0.9189960792E-07
+ Converged to TS (number of iterations):          2
+ DNEB run yielded 1 true transition state(s) time=      0.01
+ Energies:
+  -169.01959566564867     
+ tryconnect> Resetting DNEB convergence RMS condition to     0.1000000000E-02
+
+ >>>>>  Path run for ts 1 ...
+ path> golden section + pushoff, energy, delta, step:     -169.020573644848       -0.977979199035417E-03    0.894755059966356E-01
+ Plus  side of path:                      65 steps. Energy=    -169.0222995       time=       0.01
+ path> golden section - pushoff, energy, delta, step:     -169.019772670661       -0.177005012432119E-03   -0.465191577421062E-01
+ Minus side of path:                      63 steps. Energy=    -169.0198783       time=       0.01
+
+         E+        Ets - E+           Ets       Ets - E-           E-          S       D      gamma   ~N
+     -169.0222995 0.27039E-02     -169.0195957 0.28262E-03     -169.0198783   0.226   0.202   2.154  17.644
+        Known (#2)                                              Known (#1)
+ ido> Connected path found
+  ts        E+         Ets - E+          Ets       Ets - E-          E-          S       D      gamma   ~N
+   1     -169.0198783  0.28262E-03    -169.0195957  0.27039E-02    -169.0222995   0.202   0.202   2.154  17.644
+
+ Number of TS in the path       =      1
+ Number of cycles               =      1
+ bestpathdijkstra> zero weight path exists 
+ bestpath> Shortest path in Dijkstra has      1 steps with      0 missing connections, weight=     0.0000    
+ bestpath> The unconnected minima in the chain and their distances are:
+ 
+
+ Elapsed time=                                 0.05
+ OPTIM> # of energy calls=                         48 time=           0.00 %=  1.1
+ OPTIM> # of energy+gradient calls=               512 time=           0.01 %= 19.6
+ OPTIM> # of energy+gradient+Hessian calls=         3 time=           0.00 %=  0.7
