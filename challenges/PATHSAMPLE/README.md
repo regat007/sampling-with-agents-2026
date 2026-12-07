@@ -1,4 +1,4 @@
-# Rare Events from Kinetic Transition Networks with Discrete Path Smapling
+# Rare Events from Kinetic Transition Networks with Discrete Path Sampling
 
 **Question:** How efficiently can we converge the rates for a rare event?
 
@@ -20,7 +20,7 @@ expand.SHORTCUT.BARRIER expand the database by shortcut attempts to remove barri
 In each case you cd to the chosen directory and run PATHSAMPLE. The number of cycles
 and cores is set in the pathdata file.
 
-The progress of the kinetics can be checked in each directory using gnuplot and loadin
+The progress of the kinetics can be checked in each directory using gnuplot and loading
 the file NGT.plot (NGT stands for new graph transformation, which is used to get the mean
 first passage time).
 
