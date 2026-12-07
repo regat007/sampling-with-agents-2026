@@ -1,0 +1,26 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-07T18:40:55Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "Claude Code setup for participants",
+  "cover": "training",
+  "order": ["training", "folder"],
+  "sections": {
+    "setup": {
+      "description": "The two settings every participant changes before the hackathon starts.",
+      "start": "training"
+    }
+  },
+  "faces": {
+    "ibm-plex-sans": {
+      "family": "IBM Plex Sans",
+      "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    }
+  },
+  "designSystems": []
+}

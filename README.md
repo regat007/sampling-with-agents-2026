@@ -29,6 +29,7 @@ The command checks the manifest structure, available local paths and a tiny synt
 
 - [Meeting agenda](docs/planning-2026-12-01.md)
 - [Access and setup](docs/access-and-setup.md)
+- [Claude Code setup for participants](docs/claude-code-setup.md)
 - [Sharing decisions](docs/sharing.md)
 - [Decision log](docs/decisions.md)
 - [Challenge template](challenges/_template/README.md)
