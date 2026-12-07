@@ -1,4 +1,4 @@
-# LJ38 and the Wales examples
+# Energy Landscapes examples: David Wales
 
 **Question:** Can we find the FCC global minimum of LJ38, and what makes that a different task from finding a connection or estimating a transition rate?
 
@@ -17,6 +17,7 @@ The downloader retrieves only the two Cambridge Cluster Database point files fro
 
 ## David Wales's original software
 
+- [tarball download](https://www-wales.ch.cam.ac.uk/svn.tar.bz2) source for GMIN, OPTIM, PATHSAMPLE, disconnectionDPS.
 - [GMIN](https://www-wales.ch.cam.ac.uk/GMIN/) for global optimisation and basin-hopping.
 - [OPTIM](https://www-wales.ch.cam.ac.uk/OPTIM/) for geometry optimisation, transition states and pathways.
 - [PATHSAMPLE](https://www-wales.ch.cam.ac.uk/PATHSAMPLE/) for stationary-point networks and kinetic analysis.
