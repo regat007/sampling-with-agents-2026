@@ -1,4 +1,4 @@
-# Energy Landscapes examples: David Wales
+# Energy Landscapes Examples: David Wales
 
 **Question:** Can we find the FCC global minimum of LJ38, and what makes that a different task from finding a connection or estimating a transition rate?
 
@@ -14,6 +14,8 @@ python3 challenges/lj38/compare_samplers.py --seeds 1 --budget 500 --methods met
 ```
 
 The downloader retrieves only the two Cambridge Cluster Database point files from their original source and verifies their SHA-256 hashes. These files are ignored by Git and are not bundled. The 500-call run is a smoke test, not a success-rate comparison. The reference FCC energy is approximately **−173.928427 ε**. These are reduced LJ units, not kcal/mol.
+
+## Examples for global optimisation, pathways, kinetic transition networks
 
 ## David Wales's original software
 
