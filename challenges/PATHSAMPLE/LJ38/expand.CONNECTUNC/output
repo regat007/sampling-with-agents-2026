@@ -1,0 +1,210 @@
+PATHSAMPLE version rUnversioned directory                                                 
+keywords> Distance tolerance for identifying atoms in the same orbit=        0.00100
+ keywords> Maximum number of secondary sets in perm.allow file=  5
+keywords> Number of groups of permutable atoms=     1
+ keywords> Attempt to connect unconnected minima
+keywords> Use lowest energy minima
+keywords>       2 different connections per minimum
+main> WARNING - PERM set without perm.allow file in COPYFILES
+*************************************************************************************************
+debug printing is OFF
+Running on          4 processors for shared memory, single node setup
+Number of jobs per processor=         1
+Sleep times between OPTIM job submissions (s)=     1.000000000         1.000000000    
+finite system (not bulk)
+OPTIM system symbol: AX
+number of atoms or variables=   38
+minimum number of connections for minima=         1
+maximum number of ts searches to achieve this minimum value=        10
+random number seed=         1
+initial perturbation parameter single-ended transition state searches=        0.40000
+energy difference  criterion for distinguishing stationary points=    0.1000000000E-06
+distance criterion for distinguishing stationary points=    0.1000000000E+00
+inertia difference criterion for setup check=    0.1000000000E+03
+sampling direction is a<-b
+OPTIM executable: OPTIM                                                                           
+Temperature=        0.20000
+Number of cycles for connections between local minima=       2
+No Pfold iterations
+Rate calculation will iteratively remove minima with     0 connections or fewer
+path.info files will be read as min-sad-min triples
+Pairs of minima will be chosen based upon a minimum committor probability difference of        0.500
+Pairs will be recalculated every          1 cycles
+The min.data and ts.data files will not be kept open
+*************************************************************************************************
+setup> locations read for          1 min of type A
+setup> locations read for          1 min of type B
+mindouble> Increasing maximum number of minima to       52
+mindouble> Increasing maximum number of minima to      104
+mindouble> Increasing maximum number of minima to      208
+setup> parameters read for        207 min
+setup> points for        207 minima read from file points.min
+tsdouble> Maximum number of ts increased to       20
+tsdouble> Maximum number of ts increased to       40
+tsdouble> Maximum number of ts increased to       80
+tsdouble> Maximum number of ts increased to      160
+tsdouble> Maximum number of ts increased to      320
+setup> parameters read for        198 ts
+setup> Setting up ts pointers
+setup> Checking ts moments of inertia
+setup> Calculating rate constants
+setup> Reading pairs.data
+pairsdouble> Maximum number of pairs tried increased to       20
+pairsdouble> Maximum number of pairs tried increased to       40
+setup>       32 pairs of minima already searched read from pairs.data
+main> time spent in setup=        0.00362
+mysystem> rm -f odata.*[0-9] > /dev/null
+mysystem> rm -f convcheck.*[0-9] > /dev/null
+mysystem> rm -f path.[0-9]*.xyz.*[0-9] > /dev/null
+mysystem> rm -f EofS.*[0-9] > /dev/null
+mysystem> rm -f OPTIM.connect.*[0-9] > /dev/null
+mysystem> rm -f OPTIM.checksp.*[0-9] > /dev/null
+mysystem> rm -f OPTIM.tssearch.*[0-9] > /dev/null
+mysystem> rm -f path.info.*[0-9].done > /dev/null
+mysystem> rm -f min.data.info.*[0-9] > /dev/null
+mysystem> rm -f input.crd.*[0-9] > /dev/null
+mysystem> rm -f start.*[0-9] > /dev/null
+mysystem> rm -f finish.*[0-9] > /dev/null
+mysystem> rm -f points1.inp.*[0-9] > /dev/null
+mysystem> rm -f points2.inp.*[0-9] > /dev/null
+mysystem> rm -f vector.dump.*[0-9] > /dev/null
+mysystem> rm -f coords.*[0-9] > /dev/null
+mysystem> rm -f path.xyz.*[0-9] > /dev/null
+mysystem> rm -f points.final.*[0-9] > /dev/null
+mysystem> rm -rf *tempcopyfiles > /dev/null
+mysystem> rm -f submit_*[0-9]*sh > /dev/null
+mysystem> rm -f optimjob*[0-9]*sh > /dev/null
+mysystem> rm -f nebreadguess*[0-9]* > /dev/null
+getnconn> max connections:         25 for min          4 # of zeros=         0 after removing minima with <          1
+RATECONST_SETUP>       0 minima with        0 connections or fewer will not be considered
+Dijkstra> steps to A region converged in        6 cycles; maximum=      11 disconnected=      85
+Dijkstra> steps to B region converged in        5 cycles; maximum=       9 disconnected=      85
+connectunconnected> Number of unconnected minima:      85
+connectunconnected> Number of minima connected to AB:     122
+connectlowest> Minimum 1:      33 Energy:    -170.9566968    
+connectlowest> Minimum 2:       1 Energy:    -173.2523784    
+connectlowest> Distance:     1.107674820    
+connectlowest> Minimum 1:      33 Energy:    -170.9566968    
+connectlowest> Minimum 2:       4 Energy:    -172.8777364    
+connectlowest> Distance:     2.088673786    
+connectlowest> Minimum 1:     139 Energy:    -170.8347721    
+connectlowest> Minimum 2:     101 Energy:    -170.2294881    
+connectlowest> Distance:     1.320593634    
+connectlowest> Minimum 1:     139 Energy:    -170.8347721    
+connectlowest> Minimum 2:       2 Energy:    -172.9586334    
+connectlowest> Distance:     1.468513982    
+getcupair> connecting minima       33 and        1 pairs used=       1 remaining=       3
+mysystem> cat odata.connect > odata.1
+mysystem> mv odata.1 odata.37601.33.1
+mysystem> mv finish.1 finish.37601.33.1
+mysystem> OPTIM 37601.33.1 > OPTIM.connect.37601.33.1
+ in forked pathsample job before exit
+getcupair> connecting minima       33 and        4 pairs used=       2 remaining=       2
+mysystem> cat odata.connect > odata.2
+mysystem> mv odata.2 odata.37618.33.4
+mysystem> mv finish.2 finish.37618.33.4
+mysystem> OPTIM 37618.33.4 > OPTIM.connect.37618.33.4
+ in forked pathsample job before exit
+getcupair> connecting minima      139 and      101 pairs used=       3 remaining=       1
+mysystem> cat odata.connect > odata.3
+mysystem> mv odata.3 odata.37635.139.101
+mysystem> mv finish.3 finish.37635.139.101
+mysystem> OPTIM 37635.139.101 > OPTIM.connect.37635.139.101
+ in forked pathsample job before exit
+getcupair> connecting minima      139 and        2 pairs used=       4 remaining=       0
+mysystem> cat odata.connect > odata.4
+mysystem> mv odata.4 odata.37652.139.2
+mysystem> mv finish.4 finish.37652.139.2
+mysystem> OPTIM 37652.139.2 > OPTIM.connect.37652.139.2
+ in forked pathsample job before exit
+cycle2> analysing result of search        1 on CPU        1 for process id    37601
+parsepinfo> pid,min1,min2=   37601      33       1    -170.9566968        -173.2523784    
+getallpaths> writing data for new ts to ts.data
+mysystem> mv path.info.37601.33.1 path.info.37601.33.1.done
+mysystem> rm -f *37601.33.1 > /dev/null
+getnconn> max connections:         25 for min          4 # of zeros=         0 after removing minima with <          1
+RATECONST_SETUP>       0 minima with        0 connections or fewer will not be considered
+Dijkstra> steps to A region converged in        6 cycles; maximum=      11 disconnected=      80
+Dijkstra> steps to B region converged in        5 cycles; maximum=       9 disconnected=      80
+connectunconnected> Number of unconnected minima:      80
+connectunconnected> Number of minima connected to AB:     127
+connectlowest> Minimum 1:     139 Energy:    -170.8347721    
+connectlowest> Minimum 2:      97 Energy:    -169.8345872    
+connectlowest> Distance:     1.500905382    
+connectlowest> Minimum 1:     139 Energy:    -170.8347721    
+connectlowest> Minimum 2:     171 Energy:    -169.9677103    
+connectlowest> Distance:     1.585131686    
+connectlowest> Minimum 1:      58 Energy:    -170.7663609    
+connectlowest> Minimum 2:       4 Energy:    -172.8777364    
+connectlowest> Distance:     1.629102462    
+connectlowest> Minimum 1:      58 Energy:    -170.7663609    
+connectlowest> Minimum 2:     198 Energy:    -169.6727780    
+connectlowest> Distance:     1.661915423    
+getcupair> connecting minima      139 and       97 pairs used=       1 remaining=       3
+mysystem> cat odata.connect > odata.1
+mysystem> mv odata.1 odata.37675.139.97
+cycle2> analysing result of search        2 on CPU        2 for process id    37618
+parsepinfo> pid,min1,min2=   37618      33       4    -170.9566968        -172.8777364    
+mysystem> mv path.info.37618.33.4 path.info.37618.33.4.done
+mysystem> rm -f *37618.33.4 > /dev/null
+mysystem> mv finish.1 finish.37675.139.97
+mysystem> OPTIM 37675.139.97 > OPTIM.connect.37675.139.97
+ in forked pathsample job before exit
+getcupair> connecting minima      139 and      171 pairs used=       2 remaining=       2
+mysystem> cat odata.connect > odata.2
+mysystem> mv odata.2 odata.37696.139.171
+cycle2> analysing result of search        3 on CPU        3 for process id    37635
+parsepinfo> pid,min1,min2=   37635     139     101    -170.8347721        -170.2294881    
+getallpaths> writing data for new ts to ts.data
+getallpaths> writing data for      1 new min to min.data
+getallpaths> writing data for new ts to ts.data
+mysystem> mv path.info.37635.139.101 path.info.37635.139.101.done
+mysystem> rm -f *37635.139.101 > /dev/null
+mysystem> mv finish.2 finish.37696.139.171
+mysystem> OPTIM 37696.139.171 > OPTIM.connect.37696.139.171
+ in forked pathsample job before exit
+getcupair> connecting minima       58 and        4 pairs used=       3 remaining=       1
+mysystem> cat odata.connect > odata.3
+mysystem> mv odata.3 odata.37717.58.4
+cycle2> analysing result of search        4 on CPU        4 for process id    37652
+parsepinfo> pid,min1,min2=   37652     139       2    -170.8347721        -172.9586334    
+getallpaths> writing data for new ts to ts.data
+mysystem> mv path.info.37652.139.2 path.info.37652.139.2.done
+mysystem> rm -f *37652.139.2 > /dev/null
+mysystem> mv finish.3 finish.37717.58.4
+mysystem> OPTIM 37717.58.4 > OPTIM.connect.37717.58.4
+ in forked pathsample job before exit
+getcupair> connecting minima       58 and      198 pairs used=       4 remaining=       0
+mysystem> cat odata.connect > odata.4
+--------------------------------------------------------------------------------------------------------------
+cycle2> end of cycle        1 new min=       1 new ts=       4 total min=     208 total ts=     202
+--------------------------------------------------------------------------------------------------------------
+mysystem> mv odata.4 odata.37738.58.198
+mysystem> mv finish.4 finish.37738.58.198
+mysystem> OPTIM 37738.58.198 > OPTIM.connect.37738.58.198
+ in forked pathsample job before exit
+cycle2> analysing result of search        5 on CPU        1 for process id    37675
+parsepinfo> pid,min1,min2=   37675     139      97    -170.8347721        -169.8345872    
+getallpaths> writing data for new ts to ts.data
+mysystem> mv path.info.37675.139.97 path.info.37675.139.97.done
+cycle2> analysing result of search        6 on CPU        2 for process id    37696
+parsepinfo> pid,min1,min2=   37696     139     171    -170.8347721        -169.9677103    
+getallpaths> writing data for new ts to ts.data
+getallpaths> writing data for new ts to ts.data
+mysystem> mv path.info.37696.139.171 path.info.37696.139.171.done
+cycle2> analysing result of search        7 on CPU        3 for process id    37717
+parsepinfo> pid,min1,min2=   37717      58       4    -170.7663609        -172.8777364    
+getallpaths> writing data for new ts to ts.data
+mindouble> Increasing maximum number of minima to      416
+getallpaths> writing data for new ts to ts.data
+getallpaths> writing data for      1 new min to min.data
+mysystem> mv path.info.37717.58.4 path.info.37717.58.4.done
+cycle2> analysing result of search        8 on CPU        4 for process id    37738
+parsepinfo> pid,min1,min2=   37738      58     198    -170.7663609        -169.6727780    
+getallpaths> writing data for new ts to ts.data
+mysystem> mv path.info.37738.58.198 path.info.37738.58.198.done
+--------------------------------------------------------------------------------------------------------------
+cycle2> end of cycle        2 new min=       1 new ts=       6 total min=     209 total ts=     208
+--------------------------------------------------------------------------------------------------------------
+main> CPU time spent iterating committor probability=     0.0000     s
+main> total CPU time spent in PATHSAMPLE            =    0.91547E-01 s

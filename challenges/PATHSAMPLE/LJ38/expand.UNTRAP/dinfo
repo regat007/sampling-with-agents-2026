@@ -1,0 +1,22 @@
+AUTORANGE
+MINIMA min.data
+TS ts.data
+DELTA 0.5
+LEVELS -1
+! CHOOSECOLOURS
+order_by_energy
+! CENTREGMIN
+! MONOTONIC
+! IDENTIFY
+idmin 1
+idmin 10
+SCALEBAR 2
+SCALEPOS 24 80
+LABELSIZE 18
+
+! NEWTRMIN will colour branches differently for each set of minima
+NEWTRMIN 2 minA minB
+DEFAULTCOLOUR 0.7 0.7 0.7
+WIDELINECOL 3.0
+COLOURFRONT
+LOWEST 1000
