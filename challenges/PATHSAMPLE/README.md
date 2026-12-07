@@ -22,7 +22,11 @@ and cores is set in the pathdata file.
 
 The progress of the kinetics can be checked in each directory using gnuplot and loading
 the file NGT.plot (NGT stands for new graph transformation, which is used to get the mean
-first passage time).
+first passage time within a Markov assumption).
 
 The current fastest path for the SHORTCUT runs can be seen with gnuplot by loading
 Epath.plot.
+
+The free energy (harmonic vibrational normal mode approximation) for the fastest discrete
+path can be visualised by running the script makefree.sh and then running gnuplot
+and loading free.plot.
