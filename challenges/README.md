@@ -7,6 +7,9 @@ These are proposed examples, not confirmed table assignments. Read the challenge
 | Folder | What is available | How to use it |
 | --- | --- | --- |
 | [LJ38 and Wales examples](lj38/README.md) | Python checks, checksum-pinned public coordinate downloads, prior first-encounter data and official Wales software links | Shared opening landscape example |
+| [Global Optimisation with GMIN] (GMIN/README.md). | Targets for various Lennard-Jones clusters, plus a nanoalloy and bulk silicon | run the stats.sh script in the corresponding subdirectory |
+| [Pathways with OPTIM] (OPTIM/README.md). | Pathway connections for the LJ38 cluster with single and multiple transition states | run OPTIM in the corresponding subdirectory.  |
+| [Kinetic transition networks with PATHSAMPLE] (PATHSAMPLE/README.md). | Create or extend kinetic transition networks;  global kinetic analysis and rare events | run PATHSAMPLE in the selected subdirectory.  |
 | [Charlie's PRDX2 challenge](prdx2/README.md) | Public end-state structures, structural check and [OpenMM starting systems](prdx2/md/README.md) | Redox-linked conformational change. Contributor-prepared comparison data are held back. |
 | [Rotated 600D potential](rotated-600d/README.md) | Analytic model, stationary-point check and reference values | Known-answer path benchmark with a two-dimensional reactive core |
 | [Four-state kinetics](toy-kinetics/README.md) | Offline NumPy exercise and tests | Quick fallback for committors and passage times |
