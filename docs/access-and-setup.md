@@ -18,7 +18,7 @@ Official setup reference, checked 1 December 2026: https://help.openai.com/en/ar
 
 ## Shared instructions
 
-Codex uses the repository's AGENTS.md. The short CLAUDE.md imports those same instructions for Claude Code. Other agents should be explicitly asked to read AGENTS.md. Instructions guide the agent and do not enforce repository access or provider data settings.
+Codex uses the repository's AGENTS.md. The short CLAUDE.md imports those same instructions for Claude Code. Participants using Claude Code should also read [Claude Code setup for participants](claude-code-setup.md), which covers the provider training setting and the committed configuration that keeps the agent inside this checkout. Other agents should be explicitly asked to read AGENTS.md. Instructions guide the agent and do not enforce repository access or provider data settings.
 
 Official references:
 

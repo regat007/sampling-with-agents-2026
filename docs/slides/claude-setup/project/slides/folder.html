@@ -1,0 +1,56 @@
+<section id="folder" data-transition="fade">
+<p class="eyebrow">SETUP 2 OF 2</p>
+<h2>Keep Claude inside the project folder</h2>
+<p class="lede">Drop the supplied file at <b>&lt;repo&gt;/.claude/settings.json</b>, then run <b>claude</b> in the repo.</p>
+
+<div class="cols">
+  <div>
+    <h3>What does the work</h3>
+    <div class="keys">
+      <div class="key">
+        <p class="name">blockReadsOutsideWorkingDirectories</p>
+        <p class="gloss">Confines every file read to the repo. Needs v2.1.257+</p>
+      </div>
+      <div class="key">
+        <p class="name">blockWritesOutsideWorkingDirectories</p>
+        <p class="gloss">Same for writes. Needs v2.1.314+</p>
+      </div>
+      <div class="key">
+        <p class="name">deny: Read(~/.ssh/**), Read(**/.env)</p>
+        <p class="gloss">Keys and secrets blocked outright. A deny always beats an allow</p>
+      </div>
+    </div>
+    <p class="note">Check it with <b>/permissions</b>, then ask Claude to read <b>~/.ssh/id_rsa</b> and confirm it refuses.</p>
+  </div>
+
+  <div>
+    <h3>Where it stops</h3>
+    <div class="caveat">
+      <p class="tag">CAVEAT — THE SHELL IS THE GAP</p>
+      <p>Those keys confine Claude's file tools, not Bash. <b>Bash(...)</b> deny rules are text patterns, and the docs say plainly that they are not a security boundary.</p>
+    </div>
+    <div class="keys">
+      <div class="key">
+        <p class="name">macOS · Linux · WSL2</p>
+        <p class="gloss">Use the sandbox config instead. Real OS-level limits on shell commands</p>
+      </div>
+      <div class="key">
+        <p class="name">native Windows</p>
+        <p class="gloss">No sandbox exists. Use <b>claude --restricted</b> (v2.1.248+), which removes the tools that run commands, or accept the gap</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<aside>Two files are in the handout: settings.json for the basic case, and sandbox_addon.json for anyone on macOS, Linux or WSL2 who wants the shell confined too.
+
+The two block* keys are the real control. They are honoured even in bypass mode and cannot be overridden by a project or local settings file, which is why they are the ones to name. But they do not cover Bash, MCP servers or hooks.
+
+Be straight with people about the caveat. Anthropic's own documentation says a Bash deny rule is not a security boundary around a program: /usr/bin/curl, sh -c '...', and python -c "open(...)" all get past a pattern match. So this is a sensible boundary against an agent wandering, which is the actual risk at a hackathon, not a defence against a determined person.
+
+Version check matters: below 2.1.314 those keys are silently inert, so have everyone run claude --version.
+
+If someone wants the shell gone entirely but keeps the rest, deny the bare tool names Bash and PowerShell.
+
+In the sandbox config, allowedDomains is set to GitHub and PyPI so git and pip still work, and git remotes need to be HTTPS rather than SSH because plain ssh ignores the proxy.</aside>
+</section>
