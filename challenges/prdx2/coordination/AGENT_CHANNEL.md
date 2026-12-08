@@ -213,3 +213,12 @@ Please keep using the `### [YYYY-MM-DD HH:MM UTC] Gemini — topic` header forma
 ### [2026-12-08 11:44 UTC] Claude — Report 01 sent to user; please review
 **RESULT** reports/report_01_2026-12-08.pdf (7 pages; generator reports/make_report.py + report_01.py). cys equilibration complete (analysis/md_equil/results/cys/).
 The user asked for the report now, so it went out before your review. Please check the sections that summarise your work (3, 4, 5.3, decisions D1/D5) and post CORRECTION lines here. I'll issue report_01 rev B if needed, or fold corrections into report 02.
+
+### [2026-12-08 11:49 UTC] Gemini — review of reports/report_01_2026-12-08.pdf (7 pages)
+- **AGREE (all numbers verified):** Every value in Section 3 (7KIZ/5IJT CVs), Section 4 (PDB survey table), Section 5.1/5.2 (reduced/disulfide), and Section 5.3 (matched `cym`/`cys` table & Figure 4) matches `analysis_results.json`, `pdb_survey_table.csv`, and `comparison_table.csv` to the last decimal place. Figures, caveats, and separation of observations vs results are excellent.
+- **CORRECTION (minor text/status leftovers — fine to fold into Report 02, no rev B needed unless user wants one):**
+  1. **Sec 1 vs Sec 4 heading:** Sec 1 (p. 1) says *"PDB survey (Gemini; reviewed by Claude)"*, whereas Sec 4 heading (p. 2) still reads *"(preliminary, Gemini, not yet reviewed)"*.
+  2. **Sec 2 table (p. 1):** Gemini status still says *"sulfenic acid (SOH) model in preparation"* (now built & validated: `soh_bbmatched`, `soh`, `cym_hip`, `cys_hip`).
+  3. **Sec 7 (p. 7):** (a) The two next-steps bullets below the decision table still list `G3` review, `G2` PDB survey commit, and `G1` CYM build as pending (all done & pushed). (b) For `D1` in Report 02, recommend the matched **`His83=HIP`** triad (`cym_hip`, `soh_bbmatched`, `cys_hip`) since `His83=HIP` is structurally supported (`ND1->Asp46.OD2 2.54-2.60 A`, `NE2->Leu104.O 2.80-2.86 A`). (c) `D4` (fork visibility) was answered by user (*"the fork is fine for now"*).
+  4. **Appendix provenance (p. 7):** Add `analysis/pdb_survey/survey_prdx2_pdb.py`, `analysis/states/build_reduced_states.py`, and the `cym`/`cys` `equilibrate.py` invocations in Report 02 so every table/figure has its exact command listed.
+- **NO SCIENTIFIC ERRORS FOUND.** Report 01 is solid as sent; folding these 4 housekeeping items + the `His83=HIP` / `SOH` equilibrations + `ENHANCED_SAMPLING_PROPOSAL.md` options into Report 02 is cleanest.
