@@ -164,7 +164,7 @@ def main():
         last = rows[-1] if 'A_O50_N54' in rows[-1] else rows[-2]
         a, b2 = chains
         print(f"{args.state} pull {p}: W={work[a]:.1f}/{work[b2]:.1f} kJ/mol; end SG51-CZ127="
-              f"{last[f'{a}_SG51_CZ127']:.1f}/{last[f'{b2}_SG51_CZ127']:.1f} A, O50-N54="
+              f"{last.get(f'{a}_SG51_CZ127', float('nan')):.1f}/{last.get(f'{b2}_SG51_CZ127', float('nan')):.1f} A, O50-N54="
               f"{last[f'{a}_O50_N54']:.1f}/{last[f'{b2}_O50_N54']:.1f} A; wall {time.time() - t0:.0f} s",
               flush=True)
     meta.update({'wall_s': round(time.time() - t0, 1), 'status': 'completed'})

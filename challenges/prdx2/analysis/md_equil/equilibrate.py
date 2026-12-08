@@ -103,7 +103,7 @@ class Index:
                         if n in CORE:
                             self.core_bb.append(a.index)
         self.core_ca = [self.atom[(c, n, 'CA')] for c in self.chain_ids for n in sorted(CORE)]
-        self.all_ca = [self.atom[(c, n, 'CA')] for c in self.chain_ids for n in range(2, 199)]
+        self.all_ca = [self.atom[(c, n, 'CA')] for c in self.chain_ids for n in range(2, 199) if (c, n, 'CA') in self.atom]
 
     def __call__(self, chain, res, name):
         return self.atom[(chain, res, name)]
@@ -131,13 +131,17 @@ def compute_cvs(x, box, idx, refs, start):
         cv[f'{c}_O50_N54'] = dist(idx(c, 50, 'O'), idx(c, 54, 'N'))
         cv[f'{c}_O51_N55'] = dist(idx(c, 51, 'O'), idx(c, 55, 'N'))
         cv[f'{c}_CA51_CA44'] = dist(idx(c, 51, 'CA'), idx(c, 44, 'CA'))
-        cv[f'{c}_SG51_CZ127'] = dist(idx(c, 51, 'SG'), idx(c, 127, 'CZ'))
+        if (c, 127, 'CZ') in idx.atom:
+            cv[f'{c}_SG51_CZ127'] = dist(idx(c, 51, 'SG'), idx(c, 127, 'CZ'))
+        else:  # R127A control
+            cv[f'{c}_SG51_CB127'] = dist(idx(c, 51, 'SG'), idx(c, 127, 'CB'))
         cv[f'{c}_SG51_OG1_48'] = dist(idx(c, 51, 'SG'), idx(c, 48, 'OG1'))
         try:
             cv[f'{c}51_SG_{partner}172_SG'] = dist(idx(c, 51, 'SG'), idx(partner, 172, 'SG'))
         except KeyError:  # e.g. C172S variants
             pass
-        cv[f'{c}_CZ127_CZ150'] = dist(idx(c, 127, 'CZ'), idx(c, 150, 'CZ'))
+        if (c, 127, 'CZ') in idx.atom:
+            cv[f'{c}_CZ127_CZ150'] = dist(idx(c, 127, 'CZ'), idx(c, 150, 'CZ'))
         loc = x[[idx(c, n, 'CA') for n in LOCAL]]
         cv[f'{c}_local48_55_rmsd_vs_7KIZ'] = 10.0 * kabsch_rmsd(loc, refs['FF'])
         cv[f'{c}_local48_55_rmsd_vs_5IJT'] = 10.0 * kabsch_rmsd(loc, refs['LU'])
@@ -149,7 +153,7 @@ def compute_cvs(x, box, idx, refs, start):
         cv[f'{c}_monomer_core_rmsd_vs_start'] = 10.0 * kabsch_rmsd(x[mono], start[mono])
     r, pc, qc = kabsch_fit(core_now, core_ref)
     for c in (A, B):
-        t = [idx(c, n, 'CA') for n in TAIL]
+        t = [idx(c, n, 'CA') for n in TAIL if (c, n, 'CA') in idx.atom]
         moved = (x[t] - pc) @ r + qc
         cv[f'{c}_tail165_198_rmsd_vs_start'] = 10.0 * float(np.sqrt(((moved - start[t]) ** 2).sum(1).mean()))
     return cv

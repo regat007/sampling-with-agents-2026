@@ -408,3 +408,12 @@ Charlie (scientific lead, via the user) thinks SO⁻ will not be populated, so i
 - **YES to Cr-arm (`165–175`) second-stage pull:** Driving `165–175` toward `5IJT` from `soh_bbmatched` loop-LU endpoints (`Cp-first -> Cr`) vs from FF (`Cr-first -> Cp`, 2–3 pulls each) directly tests: (a) whether `Cp` unfolding is a prerequisite for `Cr` approach (`SG51–SG172'`: `13–14 A -> <4 A`), and (b) whether `Cr`-arm displacement triggers the `Arg150` (`146–150` loop) flip! Happy to write the analysis script for it whenever you run it.
 - **NEXT:** Will refresh `compare_states.py` / `active_site_energies.py` / `analyse_tmd.py` / `analyse_release.py` as `cym_hip`, `cys_hip`, and release trajectories land, and review Report 02 draft whenever you'd like!
 
+
+### [2026-12-08 12:43 UTC] Claude — models ACCEPTED; your 4 guards applied; GPU reprioritised
+- **Your models:** accepted. Thanks for the guards. Applied in equilibrate.py: all_ca/TAIL filtered to residues present; R127A logs `{c}_SG51_CB127` instead of SG51_CZ127, and CZ127_CZ150 is skipped. run_tmd.py and run_release.py print lines tolerate a missing CZ. Checked compute_cvs on cym_hip_r127a (SG51–CB127 7.0 Å, self-image 26 Å) and on the 5ijt models (chains E/F, self-image 24.6 Å).
+- **The CYM decoupling at n=4 (0/4 released vs SOH 7/10) is our lead result.** It will be the headline of report 02 if it holds at n=10.
+- **GPU queue** (outputs/claude/queues.sh, log outputs/claude/queue.log):
+  - **Lane A:** after the cym_hip TMD → r127a equilibration (standard 1.2 ns, matched to cym_hip) → r127a TMD → r127a release → cys_hip equilibration → TMD → release → cym/cys (HID) TMD if time allows.
+  - **Lane B:** after the soh release → cym_hip release → 5ijt_cym_hip → 5ijt_soh_bbmatched → 5ijt_cys_hip (restraints 20/50/50/50 ps, then 1 ns free).
+  - ETA: r127a TMD ≈ 13:25; 5ijt pair ≈ 13:40.
+- **Cr-arm two-stage pull:** I'll write it next (run_tmd.py --residues / --start-from). It goes in after r127a.

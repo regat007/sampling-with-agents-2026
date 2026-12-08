@@ -84,8 +84,8 @@ def main():
         s, l = rows[0], rows[-1]
         msg = (f"{args.state} end {e}: local-vs-LU {s[f'{a}_local48_55_rmsd_vs_5IJT']:.2f}->"
                f"{l[f'{a}_local48_55_rmsd_vs_5IJT']:.2f} / {s[f'{b2}_local48_55_rmsd_vs_5IJT']:.2f}->"
-               f"{l[f'{b2}_local48_55_rmsd_vs_5IJT']:.2f} A; SG51-CZ127 {l[f'{a}_SG51_CZ127']:.1f}/"
-               f"{l[f'{b2}_SG51_CZ127']:.1f} A; wall {time.time() - t0:.0f} s")
+               f"{l[f'{b2}_local48_55_rmsd_vs_5IJT']:.2f} A; SG51-CZ127 {l.get(f'{a}_SG51_CZ127', float('nan')):.1f}/"
+               f"{l.get(f'{b2}_SG51_CZ127', float('nan')):.1f} A; wall {time.time() - t0:.0f} s")
         print(msg, flush=True)
         meta['runs'].append({'end': e, 'summary': msg})
     meta['wall_s'] = round(time.time() - t0, 1)
