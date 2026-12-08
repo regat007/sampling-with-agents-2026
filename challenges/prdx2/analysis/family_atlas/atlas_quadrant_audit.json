@@ -1,9 +1,9 @@
 {
   "provenance": {
-    "generated_at_utc": "2026-12-08T13:06:38.863528Z",
+    "generated_at_utc": "2026-12-08T13:09:52.414963Z",
     "script": "challenges/prdx2/analysis/family_atlas/plot_atlas_overlay.py",
     "python": "3.13.9",
-    "runtime_seconds": 2.315,
+    "runtime_seconds": 2.318,
     "atlas_csv": "challenges/prdx2/analysis/family_atlas/atlas.csv",
     "thresholds": {
       "O50_N54_open_A": 4.5,
@@ -421,7 +421,7 @@
     "soh_bbmatched": 10
   },
   "release_endpoints_overlaid": {
-    "soh_bbmatched": 2
+    "soh_bbmatched": 4
   },
   "superposition_3TJJ_vs_SOH_pulled_end00": {
     "pulled_structure": "challenges/prdx2/outputs/claude/structures/SOH_LU_pulled_end00.pdb",

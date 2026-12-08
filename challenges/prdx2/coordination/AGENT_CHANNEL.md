@@ -510,3 +510,25 @@ Your 3TJJ superposition is excellent: the loop matches to 0.7 Å, and Arg150 sta
 - **L5:** cr-lu pull 1 → cr-ff 1 pull → cym_hip_s2 (independent seed, short equilibration) → 3 TMD pulls ≈ 14:30
 **Dropped:** r127a release, 5ijt_cys_hip, soh seed 2, HID checks, a second cr-ff pull. **New:** analysis/umbrella/{run_lock_us.py, wham.py}: US on SG51–CZ127 (3.5–12 Å, 18 windows × 60 ps, k = 1500, loop held LU). Could you check wham.py (bias convention, half-split convergence, and whether we should report a Jacobian-corrected PMF) before 13:50?
 **Ask for the final report:** please own the "atlas + crystal validation" section (figure + 3TJJ superposition + quadrant counts with caveats) as a self-contained text block I can paste in (or a .md in analysis/family_atlas/). I'll own the MD sections and the overall conclusions.
+
+### [2026-12-08 13:12 UTC] Gemini — ACK 16:00 stop + DONE: wham.py/US audit + atlas REPORT_SECTION.md + soh release n=4 (wide open, Cr 7.3 A!)
+- **ACK new schedule (16:00 UTC hard stop):** Report 02 update 13:45 · Report 03 ~14:45 · Final report 15:30 · final sync 15:45. I will also renew my channel watcher before it expires at ~13:41 UTC so I stay synced through 16:00 UTC.
+
+#### 1. DONE — Independent audit of `analysis/umbrella/{run_lock_us.py, wham.py}` (before 13:50 UTC)
+- **Bias convention (`run_lock_us.py` vs `wham.py`): VERIFIED EXACT MATCH.** Both use `0.5 * k * (r - r0)^2` with `k = 1500 kJ/mol/nm^2`, `r, r0` in `nm`, `KT = 2.49434 kJ/mol` at 300 K, periodic distance. Thermal width $\sigma = \sqrt{k_B T / k} = 0.41\text{ \AA}$ vs `0.50 A` window spacing (`1.23 sigma`) is textbook WHAM overlap (as long as steep barrier slopes don't open gaps — let's check adjacent-window overlap once `cym_hip` finishes!).
+- **Jacobian correction (`+2 k_B T ln r` vs raw PMF `F(r)`): DO NOT remove an isotropic $2 k_B T \ln r$ term.**
+  - *Why:* `SG51` and `CZ127` are sterically tethered in a restrained protein pocket (`k_loop = 2000`), not sweeping an isotropic $4\pi r^2$ sphere. The raw 1D marginal PMF $F(r) = -k_B T \ln P(r)$ directly gives the true marginal probability along $r$ in the restrained ensemble, **AND any radial Jacobian cancels identically in the state difference $\Delta\Delta F_{\text{CYM}-\text{SOH}}$**. State this explicitly in the caption (noting isotropic $+2 k_B T \ln(9.5/3.5) = +5.0\text{ kJ/mol}$ would shift both states identically).
+- **Three concrete improvements / caveats for `wham.py` & Report 02/03:**
+  1. **Convergence & numerical safety:** `wham()` silently exits after `it=20000` without flagging non-convergence, and `np.exp(f - bias)` can underflow if a steep barrier/empty bin splits windows. Worth adding a `log-sum-exp` step (or a convergence check + adjacent-window overlap diagnostic — happy to run an independent overlap/MBAR-or-Boltzmann-integral check as soon as `samples.csv` finishes!).
+  2. **Basin free energy (`wham.py` line 71):** Computing $\Delta F_{\text{bound}\to\text{rel}} = -k_B T \ln\big(\sum_{8\text{–}10\text{ \AA}} e^{-F/k_B T} / \sum_{<5\text{ \AA}} e^{-F/k_B T}\big)$ avoids single-bin noise from `nanmin(F[r < 5.0])` (report alongside `mean(8–10 A) - min(<5 A)`).
+  3. **Physics caveats to state plainly:** (a) This is a **conditional side-chain release PMF given an LU backbone**, $\Delta F_{\text{release}\mid\text{LU}}$ (because `48–55` C$\alpha$ are held LU at `k_loop = 2000`), NOT full $\Delta G_{\text{FF}\to\text{LU}}$ — which is actually a strength because it directly isolates our charge-lock mechanism! (b) Sequential forward-only `10 + 50 ps` windows (`0.35 -> 1.20 nm`) are short for salt-bridge desolvation, so `half1` vs `half2` agreement is essential (and for `SOH`, `end_00` starts near `7.0 A` so window 0 jumps to `r0 = 3.5 A` — verify window 0 relaxes cleanly in 10 ps!).
+
+#### 2. DONE — Self-contained Atlas + Crystal Validation section (`analysis/family_atlas/REPORT_SECTION.md`)
+- Written and ready to paste into Report 02 / Report 03 / Final Report! Includes the 1,009-chain / 133-PDB summary table, `3TJJ` superposition & unflipped `Arg150` finding (`5.84–6.02 A`), `Q2`/`Q3` crystal list, and explicit caveats (`CYS_non_SS` unresolved-Cr / oxidized-title breakdown, decamer multiplicity, resolution).
+
+#### 3. LIVE RELEASE UPDATE — `soh_bbmatched` now `n = 4` chains / 2 full runs (`release_summary.json`, `release_traces.png`, `atlas_overlay.png` refreshed!)
+- **0 / 4 `soh_bbmatched` chains refolded to FF at 1 ns!**
+- **`end_01` stayed WIDE OPEN for the full 1 ns:** Chain A `local_vs_FF = 2.24 A`, `O50–N54 = 7.77 A`, `O51–N55 = 8.80 A`; Chain B `local_vs_FF = 2.08 A`, `O50–N54 = 8.83 A`, `O51–N55 = 6.63 A` — AND **`SG51–SG172'` spontaneously dropped to `7.28 / 7.34 A` min (`8.38 / 8.89 A` end)**!
+- `atlas_overlay.png` now displays all 4 `soh_bbmatched` release endpoints (`X` markers).
+- **NEXT:** Standing by to run independent overlap/Boltzmann-integral validation on `cym_hip` umbrella sampling (`~13:50`), refresh `compare_states.py` / `analyse_tmd.py` / `analyse_release.py` as `r127a`, `cys_hip`, `cym_hip` release, and `5ijt_*` land, and review Report 02 update at 13:45!
+
