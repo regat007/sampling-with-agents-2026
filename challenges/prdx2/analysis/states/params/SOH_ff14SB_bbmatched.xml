@@ -1,0 +1,60 @@
+<ForceField>
+  <!--
+    Backbone-charge-matched ff14SB OpenMM XML for cysteine sulfenic acid (SOH).
+    Derived from Charlie Laughton's SOH.prepi (AM1-BCC charges) and SOH.frcmod (GAFF2 bonded terms):
+      - Peptide backbone charges (N, H, CA, HA, C, O) are set to standard amber14/protein.ff14SB.xml
+        CYS values (N=-0.4157, H=+0.2719, CA=+0.0213, HA=+0.1124, C=+0.5973, O=-0.5679; sum=+0.019300 e)
+        so that Cys51's backbone H-bonds (especially O51...H-N55 in helix alpha2) use the same
+        electrostatic scale as CYS/CYM and all other ff14SB residues.
+      - The compensating residual (-0.042853 e) is absorbed on CB (-0.077516 -> -0.120369 e, within
+        0.0027 e of ff14SB CYS CB = -0.1231 e), leaving the entire reactive -S-OH sidechain
+        (HB2, HB3, SG, OD, HD) verbatim from Charlie's AM1-BCC charges (exact net charge = 0.000000 e).
+      - Atom types (CA=protein-CX, CB=protein-2C) and all GAFF2 bonded/angle/dihedral conversions
+        are identical to SOH_ff14SB.xml.
+    Use alongside SOH_ff14SB.xml (verbatim AM1-BCC) as a backbone-charge sensitivity pair.
+  -->
+  <Residues>
+    <Residue name="SOH">
+      <Atom name="N"   type="protein-N"  charge="-0.415700"/>
+      <Atom name="H"   type="protein-H"  charge="0.271900"/>
+      <Atom name="CA"  type="protein-CX" charge="0.021300"/>
+      <Atom name="HA"  type="protein-H1" charge="0.112400"/>
+      <Atom name="CB"  type="protein-2C" charge="-0.120369"/>
+      <Atom name="HB2" type="protein-H1" charge="0.097342"/>
+      <Atom name="HB3" type="protein-H1" charge="0.097342"/>
+      <Atom name="SG"  type="protein-S"  charge="-0.005181"/>
+      <Atom name="OD"  type="protein-OH" charge="-0.517882"/>
+      <Atom name="HD"  type="protein-HO" charge="0.429448"/>
+      <Atom name="C"   type="protein-C"  charge="0.597300"/>
+      <Atom name="O"   type="protein-O"  charge="-0.567900"/>
+      <Bond atomName1="N"  atomName2="H"/>
+      <Bond atomName1="N"  atomName2="CA"/>
+      <Bond atomName1="CA" atomName2="HA"/>
+      <Bond atomName1="CA" atomName2="CB"/>
+      <Bond atomName1="CA" atomName2="C"/>
+      <Bond atomName1="CB" atomName2="HB2"/>
+      <Bond atomName1="CB" atomName2="HB3"/>
+      <Bond atomName1="CB" atomName2="SG"/>
+      <Bond atomName1="SG" atomName2="OD"/>
+      <Bond atomName1="OD" atomName2="HD"/>
+      <Bond atomName1="C"  atomName2="O"/>
+      <ExternalBond atomName="N"/>
+      <ExternalBond atomName="C"/>
+    </Residue>
+  </Residues>
+
+  <HarmonicBondForce>
+    <Bond type1="protein-OH" type2="protein-S" length="0.1691" k="263625.472"/>
+  </HarmonicBondForce>
+
+  <HarmonicAngleForce>
+    <Angle type1="protein-2C" type2="protein-S"  type3="protein-OH" angle="1.7479472462" k="982.73792"/>
+    <Angle type1="protein-CT" type2="protein-S"  type3="protein-OH" angle="1.7479472462" k="982.73792"/>
+    <Angle type1="protein-HO" type2="protein-OH" type3="protein-S"  angle="1.8697712277" k="529.52704"/>
+  </HarmonicAngleForce>
+
+  <PeriodicTorsionForce>
+    <Proper type1="protein-HO" type2="protein-OH" type3="protein-S" type4="protein-2C" periodicity1="2" phase1="0.0" k1="9.03744"/>
+    <Proper type1="protein-HO" type2="protein-OH" type3="protein-S" type4="protein-CT" periodicity1="2" phase1="0.0" k1="9.03744"/>
+  </PeriodicTorsionForce>
+</ForceField>

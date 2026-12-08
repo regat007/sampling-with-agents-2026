@@ -2,7 +2,7 @@
   <!--
     OpenMM XML conversion of Charlie Laughton's cysteine sulfenic acid (SOH) parameters.
     Source files (preserved verbatim in this directory):
-      - SOH.prepi (atom names, connectivity, partial charges; exact net charge = 0.000000 e)
+      - SOH.prepi (atom names, connectivity, AM1-BCC partial charges confirmed by user; exact net charge = 0.000000 e)
       - SOH.frcmod (GAFF2-sourced OH-S bond, CT-S-OH & HO-OH-S angles, HO-OH-S-CT dihedral)
 
     Amber -> OpenMM unit conversions applied verbatim:

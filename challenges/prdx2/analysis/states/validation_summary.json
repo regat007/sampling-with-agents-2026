@@ -1,15 +1,18 @@
 {
-  "generated_at_utc": "2026-12-08T11:27:25.513124Z",
+  "generated_at_utc": "2026-12-08T11:37:44.496121Z",
   "script": "challenges/prdx2/analysis/states/build_reduced_states.py",
   "histidine_variants_identical_across_all_states": true,
   "soh_parameter_provenance": {
     "source_owner": "Charles Laughton (supplied in params/)",
+    "charge_method": "AM1-BCC (confirmed by user 2026-12-08)",
+    "bonded_source": "GAFF2 (per SOH.frcmod comments)",
     "files": {
       "SOH.prepi": "06240c4218a323bb83cfe3e73f9e85aa3b4a104fc7c9ec98c40488b98aca9c96",
       "SOH.frcmod": "1adc1b0b582ab09c7708e3dd234790d6db173bf7814ae6c14e8b594ada172642",
-      "SOH_ff14SB.xml": "f60005ae731f1e8f561d2cc7ab0e5373fbd79cb3d3ec71b6ef8220ad47d62925"
+      "SOH_ff14SB.xml": "d1b2e7c553e6ad0526d307ea83f7a095b2c491542ada6b510c4ea22450919c72",
+      "SOH_ff14SB_bbmatched.xml": "918b40cec42d6a143edfcb1d359a611a8ca85802faae64becbd3cb2693f7769a"
     },
-    "notes": "Verbatim charges from SOH.prepi (sum=0.000000 e) and verbatim GAFF2 bond/angle/dihedral conversions from SOH.frcmod; CA mapped to protein-CX for ff14SB backbone torsions."
+    "notes": "SOH_ff14SB.xml preserves AM1-BCC charges verbatim (sum=0.000000 e); SOH_ff14SB_bbmatched.xml fixes N,H,CA,HA,C,O to ff14SB CYS values and absorbs -0.042853 e on CB (-0.120369 e), keeping HB2/HB3/SG/OD/HD verbatim from AM1-BCC. Both map CA->protein-CX and CB->protein-2C."
   },
   "models": {
     "soh": {
@@ -155,6 +158,389 @@
       "python": "3.13.9",
       "platform": "CPU",
       "runtime_seconds": 41.9,
+      "limitations": "Minimized + 0.8 ps NVT smoke check + 0.2 ps reload check only. Not equilibrated for production; run staged NPT equilibration before analysis."
+    },
+    "cys_hip": {
+      "status": "passed",
+      "case": "cys_hip",
+      "cys51_variant": "CYS",
+      "pdb_id": "7KIZ",
+      "source_path": "challenges/prdx2/data/7KIZ.cif.gz",
+      "source_sha256": "aea41b04a25237a9bbcdf07a02134e3b71ed6ef3d5f73e2d95b1722369826ffc",
+      "author_chain_ids": [
+        "A",
+        "B"
+      ],
+      "residues_per_chain": [
+        2,
+        198
+      ],
+      "missing_heavy_atoms_repaired_from_chainA": {
+        "B:LYS67": {
+          "transferred_from": "A:LYS67",
+          "atoms": [
+            "CD",
+            "CE",
+            "NZ"
+          ]
+        },
+        "B:ARG110": {
+          "transferred_from": "A:ARG110",
+          "atoms": [
+            "CG",
+            "CD",
+            "NE",
+            "CZ",
+            "NH1",
+            "NH2"
+          ]
+        }
+      },
+      "cys_variants": {
+        "A:51": "CYS",
+        "A:70": "CYS",
+        "A:172": "CYS",
+        "B:51": "CYS",
+        "B:70": "CYS",
+        "B:172": "CYS"
+      },
+      "cys51_residue_charges_e": {
+        "A:51": 0.0,
+        "B:51": 0.0
+      },
+      "histidine_variants": {
+        "A:83": "HIP",
+        "A:168": "HID",
+        "A:197": "HIE",
+        "B:83": "HIP",
+        "B:168": "HID",
+        "B:197": "HIE"
+      },
+      "his83_rationale": "Explicitly set to HIP on A & B to match md/models/reduced and 7KIZ crystal dual-acceptor geometry (ND1->Asp46.OD2 2.54-2.60 A, NE2->Leu104.O 2.80-2.86 A).",
+      "soh_initial_placement": null,
+      "forcefield": [
+        "amber14-all.xml",
+        "amber14/tip3p.xml"
+      ],
+      "atom_count": 36047,
+      "protein_atoms": 6130,
+      "protein_charge_e": -4.0,
+      "system_charge_e": 0.0,
+      "water_and_ion_counts": {
+        "HOH": 9953,
+        "NA": 31,
+        "CL": 27
+      },
+      "initial_box_volume_nm3": 388.335,
+      "box_shape": "dodecahedron",
+      "box_padding_nm": 1.0,
+      "salt_target_molar": 0.15,
+      "pH_assumption": 7.0,
+      "temperature_target_kelvin": 300,
+      "seed": 20261201,
+      "potential_before_min_kcal_mol": -65845.62,
+      "potential_after_min_kcal_mol": -130856.17,
+      "potential_after_smoke_400steps_kcal_mol": -115641.88,
+      "smoke_temperature_kelvin": 243.87,
+      "reload_100steps_potential_kcal_mol": -118397.5,
+      "geometry_after_min": {
+        "revised_core_ca_rmsd_angstrom": 0.271,
+        "A_O50_N54_A": 3.222,
+        "A_O51_N55_A": 2.964,
+        "A_SG51_CZ127_A": 3.822,
+        "A_SG51_OG1_48_A": 3.145,
+        "A51_SG_B172_SG_A": 13.405,
+        "A_CZ127_CZ150_A": 6.207,
+        "B_O50_N54_A": 3.212,
+        "B_O51_N55_A": 2.973,
+        "B_SG51_CZ127_A": 3.904,
+        "B_SG51_OG1_48_A": 3.156,
+        "B51_SG_A172_SG_A": 13.411,
+        "B_CZ127_CZ150_A": 6.285
+      },
+      "geometry_after_smoke": {
+        "revised_core_ca_rmsd_angstrom": 0.699,
+        "A_O50_N54_A": 3.268,
+        "A_O51_N55_A": 3.036,
+        "A_SG51_CZ127_A": 3.865,
+        "A_SG51_OG1_48_A": 3.003,
+        "A51_SG_B172_SG_A": 13.492,
+        "A_CZ127_CZ150_A": 5.868,
+        "B_O50_N54_A": 3.442,
+        "B_O51_N55_A": 2.847,
+        "B_SG51_CZ127_A": 4.163,
+        "B_SG51_OG1_48_A": 3.394,
+        "B51_SG_A172_SG_A": 13.538,
+        "B_CZ127_CZ150_A": 6.053
+      },
+      "openmm": "8.2",
+      "python": "3.13.9",
+      "platform": "CPU",
+      "runtime_seconds": 40.45,
+      "limitations": "Minimized + 0.8 ps NVT smoke check + 0.2 ps reload check only. Not equilibrated for production; run staged NPT equilibration before analysis."
+    },
+    "cym_hip": {
+      "status": "passed",
+      "case": "cym_hip",
+      "cys51_variant": "CYM",
+      "pdb_id": "7KIZ",
+      "source_path": "challenges/prdx2/data/7KIZ.cif.gz",
+      "source_sha256": "aea41b04a25237a9bbcdf07a02134e3b71ed6ef3d5f73e2d95b1722369826ffc",
+      "author_chain_ids": [
+        "A",
+        "B"
+      ],
+      "residues_per_chain": [
+        2,
+        198
+      ],
+      "missing_heavy_atoms_repaired_from_chainA": {
+        "B:LYS67": {
+          "transferred_from": "A:LYS67",
+          "atoms": [
+            "CD",
+            "CE",
+            "NZ"
+          ]
+        },
+        "B:ARG110": {
+          "transferred_from": "A:ARG110",
+          "atoms": [
+            "CG",
+            "CD",
+            "NE",
+            "CZ",
+            "NH1",
+            "NH2"
+          ]
+        }
+      },
+      "cys_variants": {
+        "A:51": "CYM",
+        "A:70": "CYS",
+        "A:172": "CYS",
+        "B:51": "CYM",
+        "B:70": "CYS",
+        "B:172": "CYS"
+      },
+      "cys51_residue_charges_e": {
+        "A:51": -1.0,
+        "B:51": -1.0
+      },
+      "histidine_variants": {
+        "A:83": "HIP",
+        "A:168": "HID",
+        "A:197": "HIE",
+        "B:83": "HIP",
+        "B:168": "HID",
+        "B:197": "HIE"
+      },
+      "his83_rationale": "Explicitly set to HIP on A & B to match md/models/reduced and 7KIZ crystal dual-acceptor geometry (ND1->Asp46.OD2 2.54-2.60 A, NE2->Leu104.O 2.80-2.86 A).",
+      "soh_initial_placement": null,
+      "forcefield": [
+        "amber14-all.xml",
+        "amber14/tip3p.xml"
+      ],
+      "atom_count": 36038,
+      "protein_atoms": 6128,
+      "protein_charge_e": -6.0,
+      "system_charge_e": 0.0,
+      "water_and_ion_counts": {
+        "HOH": 9950,
+        "NA": 33,
+        "CL": 27
+      },
+      "initial_box_volume_nm3": 388.363,
+      "box_shape": "dodecahedron",
+      "box_padding_nm": 1.0,
+      "salt_target_molar": 0.15,
+      "pH_assumption": 7.0,
+      "temperature_target_kelvin": 300,
+      "seed": 20261201,
+      "potential_before_min_kcal_mol": -66130.99,
+      "potential_after_min_kcal_mol": -131033.23,
+      "potential_after_smoke_400steps_kcal_mol": -115506.18,
+      "smoke_temperature_kelvin": 241.21,
+      "reload_100steps_potential_kcal_mol": -118756.9,
+      "geometry_after_min": {
+        "revised_core_ca_rmsd_angstrom": 0.267,
+        "A_O50_N54_A": 3.18,
+        "A_O51_N55_A": 2.932,
+        "A_SG51_CZ127_A": 3.437,
+        "A_SG51_OG1_48_A": 3.426,
+        "A51_SG_B172_SG_A": 13.012,
+        "A_CZ127_CZ150_A": 6.113,
+        "B_O50_N54_A": 3.167,
+        "B_O51_N55_A": 2.92,
+        "B_SG51_CZ127_A": 3.456,
+        "B_SG51_OG1_48_A": 3.443,
+        "B51_SG_A172_SG_A": 13.172,
+        "B_CZ127_CZ150_A": 6.195
+      },
+      "geometry_after_smoke": {
+        "revised_core_ca_rmsd_angstrom": 0.701,
+        "A_O50_N54_A": 3.323,
+        "A_O51_N55_A": 3.014,
+        "A_SG51_CZ127_A": 3.524,
+        "A_SG51_OG1_48_A": 2.943,
+        "A51_SG_B172_SG_A": 12.424,
+        "A_CZ127_CZ150_A": 5.79,
+        "B_O50_N54_A": 3.328,
+        "B_O51_N55_A": 2.836,
+        "B_SG51_CZ127_A": 3.47,
+        "B_SG51_OG1_48_A": 3.676,
+        "B51_SG_A172_SG_A": 12.452,
+        "B_CZ127_CZ150_A": 5.761
+      },
+      "openmm": "8.2",
+      "python": "3.13.9",
+      "platform": "CPU",
+      "runtime_seconds": 38.67,
+      "limitations": "Minimized + 0.8 ps NVT smoke check + 0.2 ps reload check only. Not equilibrated for production; run staged NPT equilibration before analysis."
+    },
+    "soh_bbmatched": {
+      "status": "passed",
+      "case": "soh_bbmatched",
+      "cys51_variant": "SOH",
+      "pdb_id": "7KIZ",
+      "source_path": "challenges/prdx2/data/7KIZ.cif.gz",
+      "source_sha256": "aea41b04a25237a9bbcdf07a02134e3b71ed6ef3d5f73e2d95b1722369826ffc",
+      "author_chain_ids": [
+        "A",
+        "B"
+      ],
+      "residues_per_chain": [
+        2,
+        198
+      ],
+      "missing_heavy_atoms_repaired_from_chainA": {
+        "B:LYS67": {
+          "transferred_from": "A:LYS67",
+          "atoms": [
+            "CD",
+            "CE",
+            "NZ"
+          ]
+        },
+        "B:ARG110": {
+          "transferred_from": "A:ARG110",
+          "atoms": [
+            "CG",
+            "CD",
+            "NE",
+            "CZ",
+            "NH1",
+            "NH2"
+          ]
+        }
+      },
+      "cys_variants": {
+        "A:51": "SOH",
+        "A:70": "CYS",
+        "A:172": "CYS",
+        "B:51": "SOH",
+        "B:70": "CYS",
+        "B:172": "CYS"
+      },
+      "cys51_residue_charges_e": {
+        "A:51": 0.0,
+        "B:51": 0.0
+      },
+      "histidine_variants": {
+        "A:83": "HIP",
+        "A:168": "HID",
+        "A:197": "HIE",
+        "B:83": "HIP",
+        "B:168": "HID",
+        "B:197": "HIE"
+      },
+      "his83_rationale": "Explicitly set to HIP on A & B to match md/models/reduced and 7KIZ crystal dual-acceptor geometry (ND1->Asp46.OD2 2.54-2.60 A, NE2->Leu104.O 2.80-2.86 A).",
+      "soh_initial_placement": {
+        "A:51": {
+          "ca_cb_sg_od_dihedral_deg": 60.0,
+          "od_min_heavy_clearance_angstrom": 2.854,
+          "cb_sg_od_hd_dihedral_deg": 0.0,
+          "hd_min_heavy_clearance_angstrom": 2.875
+        },
+        "B:51": {
+          "ca_cb_sg_od_dihedral_deg": 60.0,
+          "od_min_heavy_clearance_angstrom": 2.791,
+          "cb_sg_od_hd_dihedral_deg": 0.0,
+          "hd_min_heavy_clearance_angstrom": 2.885
+        }
+      },
+      "forcefield": [
+        "amber14-all.xml",
+        "amber14/tip3p.xml",
+        "challenges/prdx2/analysis/states/params/SOH_ff14SB_bbmatched.xml"
+      ],
+      "atom_count": 36049,
+      "protein_atoms": 6132,
+      "protein_charge_e": -4.0,
+      "system_charge_e": 0.0,
+      "water_and_ion_counts": {
+        "HOH": 9953,
+        "NA": 31,
+        "CL": 27
+      },
+      "initial_box_volume_nm3": 388.324,
+      "box_shape": "dodecahedron",
+      "box_padding_nm": 1.0,
+      "salt_target_molar": 0.15,
+      "pH_assumption": 7.0,
+      "temperature_target_kelvin": 300,
+      "seed": 20261201,
+      "potential_before_min_kcal_mol": -65727.38,
+      "potential_after_min_kcal_mol": -130688.19,
+      "potential_after_smoke_400steps_kcal_mol": -115296.28,
+      "smoke_temperature_kelvin": 242.46,
+      "reload_100steps_potential_kcal_mol": -118295.44,
+      "geometry_after_min": {
+        "revised_core_ca_rmsd_angstrom": 0.259,
+        "A_O50_N54_A": 3.211,
+        "A_O51_N55_A": 2.95,
+        "A_SG51_CZ127_A": 3.96,
+        "A_SG51_OG1_48_A": 3.366,
+        "A51_SG_B172_SG_A": 13.676,
+        "A_CZ127_CZ150_A": 6.248,
+        "A_SG51_OD51_A": 1.687,
+        "A_OD51_CZ127_A": 3.683,
+        "A_CB_SG_OD_deg": 101.2,
+        "B_O50_N54_A": 3.186,
+        "B_O51_N55_A": 2.943,
+        "B_SG51_CZ127_A": 4.017,
+        "B_SG51_OG1_48_A": 3.354,
+        "B51_SG_A172_SG_A": 13.701,
+        "B_CZ127_CZ150_A": 6.325,
+        "B_SG51_OD51_A": 1.686,
+        "B_OD51_CZ127_A": 3.654,
+        "B_CB_SG_OD_deg": 101.21
+      },
+      "geometry_after_smoke": {
+        "revised_core_ca_rmsd_angstrom": 0.742,
+        "A_O50_N54_A": 3.689,
+        "A_O51_N55_A": 3.046,
+        "A_SG51_CZ127_A": 4.196,
+        "A_SG51_OG1_48_A": 3.361,
+        "A51_SG_B172_SG_A": 13.741,
+        "A_CZ127_CZ150_A": 5.901,
+        "A_SG51_OD51_A": 1.639,
+        "A_OD51_CZ127_A": 3.45,
+        "A_CB_SG_OD_deg": 97.27,
+        "B_O50_N54_A": 3.407,
+        "B_O51_N55_A": 2.782,
+        "B_SG51_CZ127_A": 4.041,
+        "B_SG51_OG1_48_A": 3.493,
+        "B51_SG_A172_SG_A": 13.52,
+        "B_CZ127_CZ150_A": 6.16,
+        "B_SG51_OD51_A": 1.698,
+        "B_OD51_CZ127_A": 3.489,
+        "B_CB_SG_OD_deg": 101.76
+      },
+      "openmm": "8.2",
+      "python": "3.13.9",
+      "platform": "CPU",
+      "runtime_seconds": 45.1,
       "limitations": "Minimized + 0.8 ps NVT smoke check + 0.2 ps reload check only. Not equilibrated for production; run staged NPT equilibration before analysis."
     }
   }

@@ -1,8 +1,10 @@
 """Build matched CYS (neutral thiol), CYM (catalytic thiolate), and SOH (sulfenic acid) PRDX2 dimers from CC0 7KIZ.
 
 Strictly uses approved CC0 input: challenges/prdx2/data/7KIZ.cif.gz (unchanged),
-plus Charlie Laughton's SOH parameters converted verbatim in analysis/states/params/SOH_ff14SB.xml
-(originals preserved at analysis/states/params/{SOH.prepi,SOH.frcmod}).
+plus Charlie Laughton's SOH parameters (AM1-BCC charges confirmed by user 2026-12-08;
+GAFF2 bonded terms per SOH.frcmod) converted in analysis/states/params/SOH_ff14SB.xml
+(verbatim AM1-BCC, sensitivity variant) and SOH_ff14SB_bbmatched.xml (ff14SB-matched
+backbone charges, primary model); originals preserved at analysis/states/params/{SOH.prepi,SOH.frcmod}.
 Does NOT read or depend on md/models/* (external_ai_use: pending).
 
 Key design choices (aligned with Claude's G1 review and 7KIZ structural audit):
@@ -47,9 +49,16 @@ SOURCE_7KIZ = PRDX2 / "data" / "7KIZ.cif.gz"
 EXPECTED_7KIZ_SHA256 = "aea41b04a25237a9bbcdf07a02134e3b71ed6ef3d5f73e2d95b1722369826ffc"
 FORCEFIELD_BASE = ("amber14-all.xml", "amber14/tip3p.xml")
 SOH_XML = PARAMS_DIR / "SOH_ff14SB.xml"
+SOH_BBMATCHED_XML = PARAMS_DIR / "SOH_ff14SB_bbmatched.xml"
 SEED = 20261201
 REVISED_CORE = (set(range(8, 41)) | set(range(70, 161))) - set(range(90, 97)) - set(range(143, 154))
 HIS_EXPLICIT = {83: "HIP", 168: "HID", 197: "HIE"}
+STATE_SPECS = {
+    "cys_hip": ("CYS", None),
+    "cym_hip": ("CYM", None),
+    "soh": ("SOH", SOH_XML),
+    "soh_bbmatched": ("SOH", SOH_BBMATCHED_XML),
+}
 
 
 def sha256_file(path: Path) -> str:
@@ -255,7 +264,7 @@ def measure_active_site(topology, xyz_nm: np.ndarray, ref_core_nm: np.ndarray, s
         metrics[f"{c}_SG51_OG1_48_A"] = d_ang((c, 51, "SG"), (c, 48, "OG1"))
         metrics[f"{c}51_SG_{p}172_SG_A"] = d_ang((c, 51, "SG"), (p, 172, "SG"))
         metrics[f"{c}_CZ127_CZ150_A"] = d_ang((c, 127, "CZ"), (c, 150, "CZ"))
-        if state_name == "soh":
+        if state_name.startswith("soh"):
             metrics[f"{c}_SG51_OD51_A"] = d_ang((c, 51, "SG"), (c, 51, "OD"))
             metrics[f"{c}_OD51_CZ127_A"] = d_ang((c, 51, "OD"), (c, 127, "CZ"))
             v1 = xyz_nm[atom_idx[(c, 51, "CB")]] - xyz_nm[atom_idx[(c, 51, "SG")]]
@@ -269,6 +278,7 @@ def build_state(state_name: str, out_dir: Path, platform_name: str = "CPU") -> d
     t0 = time.perf_counter()
     os.environ.setdefault("OPENMM_CPU_THREADS", "8")
     random.seed(SEED)
+    chem_variant, extra_xml = STATE_SPECS[state_name]
 
     top, pos, repaired, sha_7kiz = reconstruct_7kiz_ab_heavy()
     raw_xyz = np.asarray(pos.value_in_unit(unit.nanometer))
@@ -282,7 +292,7 @@ def build_state(state_name: str, out_dir: Path, platform_name: str = "CPU") -> d
     ]
     ref_core_nm = raw_xyz[core_ref_idx].copy()
 
-    ff_files = list(FORCEFIELD_BASE) + ([str(SOH_XML)] if state_name == "soh" else [])
+    ff_files = list(FORCEFIELD_BASE) + ([str(extra_xml)] if extra_xml is not None else [])
     ff = app.ForceField(*ff_files)
     modeller = app.Modeller(top, pos)
 
@@ -293,7 +303,7 @@ def build_state(state_name: str, out_dir: Path, platform_name: str = "CPU") -> d
     for r in modeller.topology.residues():
         if r.name == "CYS":
             variants[r.index] = "CYS"
-            cys_map[f"{r.chain.id}:{r.id}"] = state_name.upper() if int(r.id) == 51 else "CYS"
+            cys_map[f"{r.chain.id}:{r.id}"] = chem_variant if int(r.id) == 51 else "CYS"
         elif r.name == "HIS":
             variants[r.index] = HIS_EXPLICIT[int(r.id)]
 
@@ -307,11 +317,11 @@ def build_state(state_name: str, out_dir: Path, platform_name: str = "CPU") -> d
     assert all(his_variants[f"{c}:{rid}"] == v for c in ("A", "B") for rid, v in HIS_EXPLICIT.items()), his_variants
 
     soh_placement = {}
-    if state_name == "cym":
+    if chem_variant == "CYM":
         hg_del = [a for r in modeller.topology.residues() if r.name == "CYS" and int(r.id) == 51 for a in r.atoms() if a.name == "HG"]
         assert len(hg_del) == 2
         modeller.delete(hg_del)
-    elif state_name == "soh":
+    elif chem_variant == "SOH":
         modeller, soh_placement = convert_cys51_to_soh(modeller)
 
     protein_atoms = modeller.topology.getNumAtoms()
@@ -348,7 +358,7 @@ def build_state(state_name: str, out_dir: Path, platform_name: str = "CPU") -> d
                 for a in r.atoms()
             )
             cys51_charges[f"{r.chain.id}:{r.id}"] = round(q_res, 6)
-            expected_q = -1.0 if state_name == "cym" else 0.0
+            expected_q = -1.0 if chem_variant == "CYM" else 0.0
             assert abs(q_res - expected_q) < 1e-4, f"Res51 charge mismatch on {r.chain.id}:51: {q_res}"
     assert abs(total_charge) < 1e-5, f"Non-neutral system charge: {total_charge}"
     counts = {name: sum(r.name == name for r in modeller.topology.residues()) for name in ("HOH", "NA", "CL")}
@@ -379,7 +389,7 @@ def build_state(state_name: str, out_dir: Path, platform_name: str = "CPU") -> d
     geom_min = measure_active_site(modeller.topology, st_min.getPositions(asNumpy=True).value_in_unit(unit.nanometer), ref_core_nm, state_name)
     geom_smoke = measure_active_site(modeller.topology, xyz_smoke, ref_core_nm, state_name)
 
-    if state_name == "soh":
+    if chem_variant == "SOH":
         for c in ("A", "B"):
             d_so = geom_smoke[f"{c}_SG51_OD51_A"]
             assert 1.55 < d_so < 1.85, f"Unexpected SG-OD bond length after smoke: {d_so} A"
@@ -411,7 +421,7 @@ def build_state(state_name: str, out_dir: Path, platform_name: str = "CPU") -> d
     prep = {
         "status": "passed",
         "case": state_name,
-        "cys51_variant": state_name.upper(),
+        "cys51_variant": chem_variant,
         "pdb_id": "7KIZ",
         "source_path": "challenges/prdx2/data/7KIZ.cif.gz",
         "source_sha256": sha_7kiz,
@@ -422,8 +432,8 @@ def build_state(state_name: str, out_dir: Path, platform_name: str = "CPU") -> d
         "cys51_residue_charges_e": cys51_charges,
         "histidine_variants": his_variants,
         "his83_rationale": "Explicitly set to HIP on A & B to match md/models/reduced and 7KIZ crystal dual-acceptor geometry (ND1->Asp46.OD2 2.54-2.60 A, NE2->Leu104.O 2.80-2.86 A).",
-        "soh_initial_placement": soh_placement if state_name == "soh" else None,
-        "forcefield": list(FORCEFIELD_BASE) + (["challenges/prdx2/analysis/states/params/SOH_ff14SB.xml"] if state_name == "soh" else []),
+        "soh_initial_placement": soh_placement if chem_variant == "SOH" else None,
+        "forcefield": list(FORCEFIELD_BASE) + ([str(extra_xml.relative_to(PRDX2.parents[1])).replace("\\", "/")] if extra_xml is not None else []),
         "atom_count": system.getNumParticles(),
         "protein_atoms": protein_atoms,
         "protein_charge_e": round(protein_charge, 4),
@@ -458,34 +468,41 @@ def build_state(state_name: str, out_dir: Path, platform_name: str = "CPU") -> d
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--states", nargs="+", default=["cys", "cym", "soh"], choices=["cys", "cym", "soh"])
+    ap.add_argument("--states", nargs="+", default=["cys_hip", "cym_hip", "soh", "soh_bbmatched"], choices=list(STATE_SPECS))
     ap.add_argument("--platform", default="CPU", choices=["CPU", "Reference", "OpenCL", "CUDA"])
     args = ap.parse_args()
 
     out_root = PRDX2 / "outputs" / "gemini" / "models"
+    summary_path = STATES_DIR / "validation_summary.json"
     results = {}
+    if summary_path.is_file():
+        prev = json.loads(summary_path.read_text(encoding="utf-8"))
+        results.update(prev.get("models", {}))
+
     for st in args.states:
         results[st] = build_state(st, out_root / st, platform_name=args.platform)
 
     his_sets = {json.dumps(r["histidine_variants"], sort_keys=True) for r in results.values()}
-    summary_path = STATES_DIR / "validation_summary.json"
     summary = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "script": str(Path(__file__).resolve().relative_to(PRDX2.parents[1])).replace("\\", "/"),
         "histidine_variants_identical_across_all_states": (len(his_sets) == 1),
         "soh_parameter_provenance": {
             "source_owner": "Charles Laughton (supplied in params/)",
+            "charge_method": "AM1-BCC (confirmed by user 2026-12-08)",
+            "bonded_source": "GAFF2 (per SOH.frcmod comments)",
             "files": {
                 "SOH.prepi": sha256_file(PARAMS_DIR / "SOH.prepi"),
                 "SOH.frcmod": sha256_file(PARAMS_DIR / "SOH.frcmod"),
                 "SOH_ff14SB.xml": sha256_file(SOH_XML),
+                "SOH_ff14SB_bbmatched.xml": sha256_file(SOH_BBMATCHED_XML),
             },
-            "notes": "Verbatim charges from SOH.prepi (sum=0.000000 e) and verbatim GAFF2 bond/angle/dihedral conversions from SOH.frcmod; CA mapped to protein-CX for ff14SB backbone torsions.",
+            "notes": "SOH_ff14SB.xml preserves AM1-BCC charges verbatim (sum=0.000000 e); SOH_ff14SB_bbmatched.xml fixes N,H,CA,HA,C,O to ff14SB CYS values and absorbs -0.042853 e on CB (-0.120369 e), keeping HB2/HB3/SG/OD/HD verbatim from AM1-BCC. Both map CA->protein-CX and CB->protein-2C.",
         },
         "models": results,
     }
     summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {summary_path} (his_identical={len(his_sets)==1})", flush=True)
+    print(f"Wrote {summary_path} (states={sorted(results)}, his_identical={len(his_sets)==1})", flush=True)
 
 
 if __name__ == "__main__":
