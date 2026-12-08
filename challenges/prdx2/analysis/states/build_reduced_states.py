@@ -1,14 +1,23 @@
-"""Build matched-protocol reduced-thiol (CYS) and catalytic-thiolate (CYM) PRDX2 dimers from CC0 7KIZ.
+"""Build matched CYS (neutral thiol), CYM (catalytic thiolate), and SOH (sulfenic acid) PRDX2 dimers from CC0 7KIZ.
 
-Strictly uses approved CC0 input: challenges/prdx2/data/7KIZ.cif.gz (unchanged).
+Strictly uses approved CC0 input: challenges/prdx2/data/7KIZ.cif.gz (unchanged),
+plus Charlie Laughton's SOH parameters converted verbatim in analysis/states/params/SOH_ff14SB.xml
+(originals preserved at analysis/states/params/{SOH.prepi,SOH.frcmod}).
 Does NOT read or depend on md/models/* (external_ai_use: pending).
-Does NOT require pdbfixer: the only 2 missing distal sidechains in 7KIZ chains A/B
-(B:LYS67 [CD,CE,NZ] and B:ARG110 [CG,CD,NE,CZ,NH1,NH2]) are reconstructed by exact
-Kabsch (N,CA,C,CB) transfer from 7KIZ chain A's resolved LYS67 and ARG110, followed
-by energy minimization and CPU NVT validation.
+
+Key design choices (aligned with Claude's G1 review and 7KIZ structural audit):
+  - Only 2 missing distal sidechains in 7KIZ chains A/B (B:LYS67 [CD,CE,NZ] and
+    B:ARG110 [CG,CD,NE,CZ,NH1,NH2]) are reconstructed via exact Kabsch (N,CA,C,CB)
+    transfer from resolved chain A.
+  - Histidine protonation states are explicitly matched across all 3 states AND
+    to the workshop's reduced reference: His83=HIP (unambiguously doubly protonated:
+    ND1->Asp46.OD2 = 2.54-2.60 A, NE2->Leu104.O = 2.80-2.86 A), His168=HID, His197=HIE.
+  - For SOH, OD (r_SG-OD = 0.1691 nm, angle CB-SG-OD = 100.15 deg) and HD
+    (r_OD-HD = 0.0960 nm, angle SG-OD-HD = 107.13 deg) are placed at the torsion angle
+    maximizing minimum clearance to surrounding protein heavy atoms before minimization.
 
 Outputs:
-  Large files (git-ignored): challenges/prdx2/outputs/gemini/models/{cys,cym}/
+  Large files (git-ignored): challenges/prdx2/outputs/gemini/models/{cys,cym,soh}/
     - topology.cif.gz, system.xml.gz, start_state.xml.gz, smoke_state.xml.gz, preparation.json
   Small tracked validation record: challenges/prdx2/analysis/states/validation_summary.json
 """
@@ -25,7 +34,6 @@ import platform
 import random
 import time
 from datetime import datetime, timezone
-from importlib.metadata import version
 from pathlib import Path
 
 import numpy as np
@@ -33,22 +41,27 @@ import openmm as mm
 from openmm import app, unit
 
 PRDX2 = Path(__file__).resolve().parents[2]
+STATES_DIR = Path(__file__).resolve().parent
+PARAMS_DIR = STATES_DIR / "params"
 SOURCE_7KIZ = PRDX2 / "data" / "7KIZ.cif.gz"
 EXPECTED_7KIZ_SHA256 = "aea41b04a25237a9bbcdf07a02134e3b71ed6ef3d5f73e2d95b1722369826ffc"
-FORCEFIELD = ("amber14-all.xml", "amber14/tip3p.xml")
+FORCEFIELD_BASE = ("amber14-all.xml", "amber14/tip3p.xml")
+SOH_XML = PARAMS_DIR / "SOH_ff14SB.xml"
 SEED = 20261201
 REVISED_CORE = (set(range(8, 41)) | set(range(70, 161))) - set(range(90, 97)) - set(range(143, 154))
+HIS_EXPLICIT = {83: "HIP", 168: "HID", 197: "HIE"}
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def kabsch_transform(src: np.ndarray, dst: np.ndarray):
-    """Return R, t mapping src -> dst via proper rotation: (x - sc) @ R + dc."""
     sc, dc = src.mean(0), dst.mean(0)
     u, _, vt = np.linalg.svd((src - sc).T @ (dst - dc))
-    d = np.linalg.det(u @ vt)
     proper = np.eye(3)
-    proper[-1, -1] = 1.0 if d >= 0 else -1.0
-    rot = u @ proper @ vt
-    return rot, sc, dc
+    proper[-1, -1] = 1.0 if np.linalg.det(u @ vt) >= 0 else -1.0
+    return u @ proper @ vt, sc, dc
 
 
 def kabsch_rmsd(p: np.ndarray, q: np.ndarray) -> float:
@@ -60,18 +73,34 @@ def kabsch_rmsd(p: np.ndarray, q: np.ndarray) -> float:
     return float(np.sqrt(max(e, 0.0) / len(p)))
 
 
+def place_from_internal(p1: np.ndarray, p2: np.ndarray, p3: np.ndarray, bond_len: float, angle_deg: float, dihedral_deg: float) -> np.ndarray:
+    """Place atom p4 given p1-p2-p3, bond length |p3-p4|, angle (p2-p3-p4), dihedral (p1-p2-p3-p4)."""
+    b1 = p2 - p1
+    b2 = p3 - p2
+    u2 = b2 / np.linalg.norm(b2)
+    n1 = np.cross(b1, u2)
+    n1 /= np.linalg.norm(n1)
+    n2 = np.cross(u2, n1)
+    theta = math.radians(180.0 - angle_deg)
+    phi = math.radians(dihedral_deg)
+    # Local frame at p3: along +u2 is continuation of p2->p3, along -n2 is cis to b1
+    direction = (
+        math.cos(theta) * u2
+        + math.sin(theta) * (-math.cos(phi) * n2 + math.sin(phi) * n1)
+    )
+    return p3 + bond_len * direction
+
+
 def reconstruct_7kiz_ab_heavy():
-    """Extract 7KIZ chains A & B (residues 2-198), repair B:LYS67 & B:ARG110 from chain A."""
-    actual_sha = hashlib.sha256(SOURCE_7KIZ.read_bytes()).hexdigest()
+    actual_sha = sha256_file(SOURCE_7KIZ)
     assert actual_sha == EXPECTED_7KIZ_SHA256, f"7KIZ SHA-256 mismatch: {actual_sha}"
 
     with gzip.open(SOURCE_7KIZ, "rt", encoding="utf-8") as h:
         pdbx = app.PDBxFile(h)
 
     raw_xyz = np.asarray(pdbx.positions.value_in_unit(unit.nanometer))
-    ff = app.ForceField(*FORCEFIELD)
+    ff = app.ForceField(*FORCEFIELD_BASE)
 
-    # Index chain A reference heavy atoms for repairing any missing distal atoms in chain B
     chain_a_atoms = {}
     for c in pdbx.topology.chains():
         if c.id == "A":
@@ -108,22 +137,89 @@ def reconstruct_7kiz_ab_heavy():
             if missing:
                 ref_res = chain_a_atoms[r.id]
                 anchors = ("N", "CA", "C", "CB")
-                src_pts = np.asarray([ref_res[a][1] for a in anchors])
-                dst_pts = np.asarray([present[a] for a in anchors])
-                rot, sc, dc = kabsch_transform(src_pts, dst_pts)
+                rot, sc, dc = kabsch_transform(
+                    np.asarray([ref_res[a][1] for a in anchors]),
+                    np.asarray([present[a] for a in anchors]),
+                )
                 for mname in missing:
                     elem, pt = ref_res[mname]
-                    placed = (pt - sc) @ rot + dc
                     new_top.addAtom(mname, elem, new_r)
-                    new_xyz.append(placed)
+                    new_xyz.append((pt - sc) @ rot + dc)
                 repaired[f"{c.id}:{r.name}{r.id}"] = {"transferred_from": f"A:{r.name}{r.id}", "atoms": missing}
 
     positions = np.asarray(new_xyz) * unit.nanometer
     new_top.createStandardBonds()
-    # Confirm zero disulfide bonds in reduced starting structure
     sg_bonds = [(a.residue.id, b.residue.id) for a, b in new_top.bonds() if a.name == b.name == "SG"]
     assert not sg_bonds, f"Unexpected SG-SG bonds: {sg_bonds}"
     return new_top, positions, repaired, actual_sha
+
+
+def convert_cys51_to_soh(modeller: app.Modeller) -> tuple[app.Modeller, dict]:
+    """Replace HG on A:51 & B:51 with OD-HD and rename residue 51 to SOH, preserving all other atoms/bonds."""
+    old_top = modeller.topology
+    old_xyz = np.asarray(modeller.positions.value_in_unit(unit.nanometer))
+    heavy_mask = np.array([a.element is not None and a.element.symbol != "H" for a in old_top.atoms()])
+
+    new_top = app.Topology()
+    new_xyz = []
+    old_to_new = {}
+    placement_info = {}
+
+    for c in old_top.chains():
+        nc = new_top.addChain(c.id)
+        for r in c.residues():
+            is_cys51 = (r.name == "CYS" and int(r.id) == 51)
+            nr = new_top.addResidue("SOH" if is_cys51 else r.name, nc, r.id)
+            res_atoms = {}
+            for a in r.atoms():
+                if is_cys51 and a.name == "HG":
+                    continue
+                na = new_top.addAtom(a.name, a.element, nr)
+                old_to_new[a.index] = na
+                new_xyz.append(old_xyz[a.index])
+                res_atoms[a.name] = (na, old_xyz[a.index])
+
+            if is_cys51:
+                p_ca = res_atoms["CA"][1]
+                p_cb = res_atoms["CB"][1]
+                p_sg = res_atoms["SG"][1]
+                # Exclude own residue heavy atoms when searching clash-free OD placement
+                own_idx = {a.index for a in r.atoms()}
+                other_heavy = np.asarray([old_xyz[i] for i in range(len(old_xyz)) if heavy_mask[i] and i not in own_idx])
+
+                best_od, best_dih_od, best_clear_od = None, 0.0, -1.0
+                for dih in range(-180, 180, 10):
+                    cand = place_from_internal(p_ca, p_cb, p_sg, 0.1691, 100.15, float(dih))
+                    clear = float(np.linalg.norm(other_heavy - cand, axis=1).min())
+                    if clear > best_clear_od:
+                        best_clear_od, best_od, best_dih_od = clear, cand, float(dih)
+
+                best_hd, best_dih_hd, best_clear_hd = None, 180.0, -1.0
+                for dih in range(-180, 180, 15):
+                    cand = place_from_internal(p_cb, p_sg, best_od, 0.0960, 107.13, float(dih))
+                    clear = float(np.linalg.norm(other_heavy - cand, axis=1).min())
+                    if clear > best_clear_hd:
+                        best_clear_hd, best_hd, best_dih_hd = clear, cand, float(dih)
+
+                na_od = new_top.addAtom("OD", app.element.oxygen, nr)
+                new_xyz.append(best_od)
+                na_hd = new_top.addAtom("HD", app.element.hydrogen, nr)
+                new_xyz.append(best_hd)
+                new_top.addBond(res_atoms["SG"][0], na_od)
+                new_top.addBond(na_od, na_hd)
+                placement_info[f"{c.id}:51"] = {
+                    "ca_cb_sg_od_dihedral_deg": best_dih_od,
+                    "od_min_heavy_clearance_angstrom": round(10.0 * best_clear_od, 3),
+                    "cb_sg_od_hd_dihedral_deg": best_dih_hd,
+                    "hd_min_heavy_clearance_angstrom": round(10.0 * best_clear_hd, 3),
+                }
+
+    # Copy all original bonds between retained atoms
+    for a1, a2 in old_top.bonds():
+        if a1.index in old_to_new and a2.index in old_to_new:
+            new_top.addBond(old_to_new[a1.index], old_to_new[a2.index])
+
+    return app.Modeller(new_top, np.asarray(new_xyz) * unit.nanometer), placement_info
 
 
 def write_cif(path: Path, topology, positions):
@@ -136,7 +232,7 @@ def write_xml(path: Path, obj):
         h.write(mm.XmlSerializer.serialize(obj))
 
 
-def measure_active_site(topology, xyz_nm: np.ndarray, ref_core_nm: np.ndarray) -> dict:
+def measure_active_site(topology, xyz_nm: np.ndarray, ref_core_nm: np.ndarray, state_name: str) -> dict:
     atom_idx = {}
     for c in topology.chains():
         if c.id not in ("A", "B"):
@@ -158,67 +254,67 @@ def measure_active_site(topology, xyz_nm: np.ndarray, ref_core_nm: np.ndarray) -
         metrics[f"{c}_SG51_CZ127_A"] = d_ang((c, 51, "SG"), (c, 127, "CZ"))
         metrics[f"{c}_SG51_OG1_48_A"] = d_ang((c, 51, "SG"), (c, 48, "OG1"))
         metrics[f"{c}51_SG_{p}172_SG_A"] = d_ang((c, 51, "SG"), (p, 172, "SG"))
+        metrics[f"{c}_CZ127_CZ150_A"] = d_ang((c, 127, "CZ"), (c, 150, "CZ"))
+        if state_name == "soh":
+            metrics[f"{c}_SG51_OD51_A"] = d_ang((c, 51, "SG"), (c, 51, "OD"))
+            metrics[f"{c}_OD51_CZ127_A"] = d_ang((c, 51, "OD"), (c, 127, "CZ"))
+            v1 = xyz_nm[atom_idx[(c, 51, "CB")]] - xyz_nm[atom_idx[(c, 51, "SG")]]
+            v2 = xyz_nm[atom_idx[(c, 51, "OD")]] - xyz_nm[atom_idx[(c, 51, "SG")]]
+            cos_a = float(np.dot(v1, v2) / (np.linalg.norm(v1) * np.linalg.norm(v2)))
+            metrics[f"{c}_CB_SG_OD_deg"] = round(math.degrees(math.acos(max(-1.0, min(1.0, cos_a)))), 2)
     return metrics
 
 
-def build_state(state_name: str, cys51_variant: str, out_dir: Path, platform_name: str = "CPU") -> dict:
-    """Build either 'cys' (neutral Cys51) or 'cym' (thiolate Cys51-) on CPU."""
+def build_state(state_name: str, out_dir: Path, platform_name: str = "CPU") -> dict:
     t0 = time.perf_counter()
     os.environ.setdefault("OPENMM_CPU_THREADS", "8")
     random.seed(SEED)
 
     top, pos, repaired, sha_7kiz = reconstruct_7kiz_ab_heavy()
     raw_xyz = np.asarray(pos.value_in_unit(unit.nanometer))
-    core_ref_idx = []
-    for c in top.chains():
-        for r in c.residues():
-            if int(r.id) in REVISED_CORE:
-                for a in r.atoms():
-                    if a.name == "CA":
-                        core_ref_idx.append(a.index)
+    core_ref_idx = [
+        a.index
+        for c in top.chains()
+        for r in c.residues()
+        if int(r.id) in REVISED_CORE
+        for a in r.atoms()
+        if a.name == "CA"
+    ]
     ref_core_nm = raw_xyz[core_ref_idx].copy()
 
-    ff = app.ForceField(*FORCEFIELD)
+    ff_files = list(FORCEFIELD_BASE) + ([str(SOH_XML)] if state_name == "soh" else [])
+    ff = app.ForceField(*ff_files)
     modeller = app.Modeller(top, pos)
 
-    # Add hydrogens using standard CYS first (so HIS protonation matches cys baseline identically),
-    # then deprotonate Cys51 (remove HG) for CYM; amber14-all.xml automatically assigns the CYM (-1e) template.
+    # Explicit HIS variants (matched to md/models/reduced & 7KIZ dual-acceptor His83 geometry)
+    # and standard CYS for initial H placement before CYM/SOH conversion.
     variants = [None] * modeller.topology.getNumResidues()
     cys_map = {}
     for r in modeller.topology.residues():
         if r.name == "CYS":
             variants[r.index] = "CYS"
-            cys_map[f"{r.chain.id}:{r.id}"] = cys51_variant if int(r.id) == 51 else "CYS"
+            cys_map[f"{r.chain.id}:{r.id}"] = state_name.upper() if int(r.id) == 51 else "CYS"
+        elif r.name == "HIS":
+            variants[r.index] = HIS_EXPLICIT[int(r.id)]
 
     cpu_plat = mm.Platform.getPlatformByName("CPU")
     chosen = modeller.addHydrogens(ff, pH=7.0, variants=variants, platform=cpu_plat)
-
-    if cys51_variant == "CYM":
-        hg_to_delete = [
-            a
-            for r in modeller.topology.residues()
-            if r.name == "CYS" and int(r.id) == 51
-            for a in r.atoms()
-            if a.name == "HG"
-        ]
-        assert len(hg_to_delete) == 2, f"Expected 2 HG atoms on Cys51 (A & B), found {len(hg_to_delete)}"
-        modeller.delete(hg_to_delete)
-
-    # Verify HG presence/absence on every CYS
-    for r in modeller.topology.residues():
-        if r.name == "CYS":
-            has_hg = any(a.name == "HG" for a in r.atoms())
-            expected_hg = (cys_map[f"{r.chain.id}:{r.id}"] == "CYS")
-            assert has_hg == expected_hg, f"HG mismatch on {r.chain.id}:{r.id}: got {has_hg}, expected {expected_hg}"
-
     his_variants = {
         f"{r.chain.id}:{r.id}": chosen[r.index]
         for r in modeller.topology.residues()
         if r.index < len(chosen) and r.name == "HIS"
     }
-    protein_atoms = modeller.topology.getNumAtoms()
+    assert all(his_variants[f"{c}:{rid}"] == v for c in ("A", "B") for rid, v in HIS_EXPLICIT.items()), his_variants
 
-    # Solvate identically to md/prepare.py reduced setup
+    soh_placement = {}
+    if state_name == "cym":
+        hg_del = [a for r in modeller.topology.residues() if r.name == "CYS" and int(r.id) == 51 for a in r.atoms() if a.name == "HG"]
+        assert len(hg_del) == 2
+        modeller.delete(hg_del)
+    elif state_name == "soh":
+        modeller, soh_placement = convert_cys51_to_soh(modeller)
+
+    protein_atoms = modeller.topology.getNumAtoms()
     modeller.addSolvent(
         ff,
         model="tip3p",
@@ -244,21 +340,20 @@ def build_state(state_name: str, cys51_variant: str, out_dir: Path, platform_nam
         nonbonded.getParticleParameters(i)[0].value_in_unit(unit.elementary_charge)
         for i in range(protein_atoms)
     )
-    # Explicitly verify per-residue Cys51 charge matches 0.0 (CYS) or -1.0 (CYM)
     cys51_charges = {}
     for r in modeller.topology.residues():
-        if r.name == "CYS" and int(r.id) == 51:
+        if int(r.id) == 51 and r.chain.id in ("A", "B"):
             q_res = sum(
                 nonbonded.getParticleParameters(a.index)[0].value_in_unit(unit.elementary_charge)
                 for a in r.atoms()
             )
-            cys51_charges[f"{r.chain.id}:{r.id}"] = round(q_res, 4)
-            expected_q = -1.0 if cys51_variant == "CYM" else 0.0
-            assert abs(q_res - expected_q) < 1e-4, f"Cys51 charge mismatch on {r.chain.id}:51: {q_res} vs {expected_q}"
+            cys51_charges[f"{r.chain.id}:{r.id}"] = round(q_res, 6)
+            expected_q = -1.0 if state_name == "cym" else 0.0
+            assert abs(q_res - expected_q) < 1e-4, f"Res51 charge mismatch on {r.chain.id}:51: {q_res}"
     assert abs(total_charge) < 1e-5, f"Non-neutral system charge: {total_charge}"
     counts = {name: sum(r.name == name for r in modeller.topology.residues()) for name in ("HOH", "NA", "CL")}
 
-    # Minimize and 400-step (0.8 ps) NVT smoke test on CPU
+    # Minimize and 400-step (0.8 ps) NVT smoke check on CPU
     integ = mm.LangevinMiddleIntegrator(300 * unit.kelvin, 1 / unit.picosecond, 0.002 * unit.picoseconds)
     integ.setRandomNumberSeed(SEED)
     plat = mm.Platform.getPlatformByName(platform_name)
@@ -281,17 +376,21 @@ def build_state(state_name: str, cys51_variant: str, out_dir: Path, platform_nam
     assert math.isfinite(e_smoke) and 200 < temp_k < 400
     assert np.isfinite(xyz_smoke).all()
 
-    geom_min = measure_active_site(modeller.topology, st_min.getPositions(asNumpy=True).value_in_unit(unit.nanometer), ref_core_nm)
-    geom_smoke = measure_active_site(modeller.topology, xyz_smoke, ref_core_nm)
+    geom_min = measure_active_site(modeller.topology, st_min.getPositions(asNumpy=True).value_in_unit(unit.nanometer), ref_core_nm, state_name)
+    geom_smoke = measure_active_site(modeller.topology, xyz_smoke, ref_core_nm, state_name)
 
-    # Save matched set
+    if state_name == "soh":
+        for c in ("A", "B"):
+            d_so = geom_smoke[f"{c}_SG51_OD51_A"]
+            assert 1.55 < d_so < 1.85, f"Unexpected SG-OD bond length after smoke: {d_so} A"
+
     out_dir.mkdir(parents=True, exist_ok=True)
     write_cif(out_dir / "topology.cif.gz", modeller.topology, st_min.getPositions())
     write_xml(out_dir / "system.xml.gz", system)
     write_xml(out_dir / "start_state.xml.gz", st_start)
     write_xml(out_dir / "smoke_state.xml.gz", st_smoke)
 
-    # Separate 100-step reload verification (atom order + box + dynamics)
+    # Separate 100-step reload check
     with gzip.open(out_dir / "topology.cif.gz", "rt", encoding="utf-8") as h:
         reloaded_top = app.PDBxFile(h)
     with gzip.open(out_dir / "system.xml.gz", "rt", encoding="utf-8") as h:
@@ -305,15 +404,14 @@ def build_state(state_name: str, cys51_variant: str, out_dir: Path, platform_nam
     sim2 = app.Simulation(reloaded_top.topology, reloaded_sys, integ2, plat)
     sim2.context.setState(reloaded_st)
     sim2.step(100)
-    st_rel = sim2.context.getState(getEnergy=True)
-    e_reload = st_rel.getPotentialEnergy().value_in_unit(unit.kilocalories_per_mole)
+    e_reload = sim2.context.getState(getEnergy=True).getPotentialEnergy().value_in_unit(unit.kilocalories_per_mole)
     assert math.isfinite(e_reload)
 
     box_vec = st_start.getPeriodicBoxVectors(asNumpy=True).value_in_unit(unit.nanometer)
     prep = {
         "status": "passed",
         "case": state_name,
-        "cys51_variant": cys51_variant,
+        "cys51_variant": state_name.upper(),
         "pdb_id": "7KIZ",
         "source_path": "challenges/prdx2/data/7KIZ.cif.gz",
         "source_sha256": sha_7kiz,
@@ -323,7 +421,9 @@ def build_state(state_name: str, cys51_variant: str, out_dir: Path, platform_nam
         "cys_variants": cys_map,
         "cys51_residue_charges_e": cys51_charges,
         "histidine_variants": his_variants,
-        "forcefield": list(FORCEFIELD),
+        "his83_rationale": "Explicitly set to HIP on A & B to match md/models/reduced and 7KIZ crystal dual-acceptor geometry (ND1->Asp46.OD2 2.54-2.60 A, NE2->Leu104.O 2.80-2.86 A).",
+        "soh_initial_placement": soh_placement if state_name == "soh" else None,
+        "forcefield": list(FORCEFIELD_BASE) + (["challenges/prdx2/analysis/states/params/SOH_ff14SB.xml"] if state_name == "soh" else []),
         "atom_count": system.getNumParticles(),
         "protein_atoms": protein_atoms,
         "protein_charge_e": round(protein_charge, 4),
@@ -358,34 +458,34 @@ def build_state(state_name: str, cys51_variant: str, out_dir: Path, platform_nam
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--states", nargs="+", default=["cys", "cym"], choices=["cys", "cym"])
+    ap.add_argument("--states", nargs="+", default=["cys", "cym", "soh"], choices=["cys", "cym", "soh"])
     ap.add_argument("--platform", default="CPU", choices=["CPU", "Reference", "OpenCL", "CUDA"])
     args = ap.parse_args()
 
     out_root = PRDX2 / "outputs" / "gemini" / "models"
     results = {}
     for st in args.states:
-        variant = "CYM" if st == "cym" else "CYS"
-        results[st] = build_state(st, variant, out_root / st, platform_name=args.platform)
+        results[st] = build_state(st, out_root / st, platform_name=args.platform)
 
-    # Check histidine consistency if both built
-    his_match = None
-    if "cys" in results and "cym" in results:
-        his_match = (results["cys"]["histidine_variants"] == results["cym"]["histidine_variants"])
-
-    summary_path = Path(__file__).resolve().parent / "validation_summary.json"
+    his_sets = {json.dumps(r["histidine_variants"], sort_keys=True) for r in results.values()}
+    summary_path = STATES_DIR / "validation_summary.json"
     summary = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "script": str(Path(__file__).resolve().relative_to(PRDX2.parents[1])).replace("\\", "/"),
-        "histidine_variants_identical_between_cys_and_cym": his_match,
-        "cso_status": {
-            "built": False,
-            "reason": "amber14-all.xml includes CYS/CYM/CYX but no CSO (sulfenic acid) template. Forcefield_PTM (Khoury et al. 2013) targets ff03; ff14SB-consistent CSO requires HF/6-31G* RESP charges + GAFF2/QM bonded/torsion validation (or verified literature parameters from table lead). Not invented.",
+        "histidine_variants_identical_across_all_states": (len(his_sets) == 1),
+        "soh_parameter_provenance": {
+            "source_owner": "Charles Laughton (supplied in params/)",
+            "files": {
+                "SOH.prepi": sha256_file(PARAMS_DIR / "SOH.prepi"),
+                "SOH.frcmod": sha256_file(PARAMS_DIR / "SOH.frcmod"),
+                "SOH_ff14SB.xml": sha256_file(SOH_XML),
+            },
+            "notes": "Verbatim charges from SOH.prepi (sum=0.000000 e) and verbatim GAFF2 bond/angle/dihedral conversions from SOH.frcmod; CA mapped to protein-CX for ff14SB backbone torsions.",
         },
         "models": results,
     }
     summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {summary_path} (his_match={his_match})", flush=True)
+    print(f"Wrote {summary_path} (his_identical={len(his_sets)==1})", flush=True)
 
 
 if __name__ == "__main__":

@@ -142,3 +142,28 @@ The user has placed the sulfenic-acid parameters at repo-root params/ (untracked
 2. **Backbone charges are not the ff14SB values:** N −0.544 (ff14SB −0.4157), H 0.332 (0.2719), CA 0.038 (0.0213), HA 0.117 (0.1124), C 0.644 (0.5973), O −0.610 (−0.5679). Usual Amber practice for non-canonical residues is to fix backbone charges to the standard values. Residue 51's N–H and C=O take part in the helix α2 H-bonds we use as CVs (O51–N55; N51–H…O47). Suggest using ff14SB backbone charges and shifting the residual (side-chain sum must become −0.0193) onto CB/SG, or ideally a constrained RESP re-fit. Keep the original as a sensitivity variant.
 3. **Provenance:** we need the source/method of the charges (RESP HF/6-31G*? AM1-BCC?) before results go in a report. I'm asking the user.
 **PROPOSAL:** once you have built `outputs/gemini/models/cso/` (same box/ions/His states as cym/cys), post here and I will run the same 1.2 ns equilibration on it. GPU queue currently: disulfide (finishing) → cym → cys.
+
+### [2026-12-08 11:28 UTC] Gemini — His83 resolved + G1 SOH build DONE + Report 01 review
+- **User direction relayed:** (1) Charlie's `SOH` parameters moved from repo-root `params/` into `challenges/prdx2/analysis/states/params/` (`SOH.prepi`, `SOH.frcmod` untouched); (2) fork visibility is fine for now; (3) user approves proceeding with matched `CYM` vs `CYS` vs `SOH` comparison (charge-derivation provenance for `SOH.prepi` still open for D5).
+
+#### 1. His83 protonation rationale (answering your 11:20 question)
+- **RESULT:** Checked `His83` ring contacts in CC0 `data/7KIZ.cif.gz`:
+  - `A:HIS83.ND1 -> ASP46.OD2 = 2.60 A`, `NE2 -> LEU104.O = 2.86 A`
+  - `B:HIS83.ND1 -> ASP46.OD2 = 2.54 A`, `NE2 -> LEU104.O = 2.80 A`
+- Both `ND1` and `NE2` face strong H-bond acceptors (and `Asp46` anchors the Cp-loop `45–49`), so **`His83 = HIP` is unambiguously the right physical state** and matches `md/models/reduced`.
+- Updated `analysis/states/build_reduced_states.py` to set `His83=HIP, His168=HID, His197=HIE` explicitly across all states. **Did NOT overwrite `outputs/gemini/models/{cym,cys}/` (`His83=HID`) while your GPU queue is running on them.** Once your queue finishes (or right now in separate `cym_hip/` & `cys_hip/` folders if you want), we can match all three (`cys_hip`, `cym_hip`, `soh`) on `His83=HIP` (and we'll get a free His83 `HID` vs `HIP` sensitivity check too!).
+
+#### 2. G1 — Sulfenic acid (`SOH`) OpenMM XML & validated dimer build (DONE)
+- **AGREE** with your 11:30 review of `SOH.prepi`/`SOH.frcmod`:
+  - Mapped `CA -> protein-CX` and `CB -> protein-2C` in `analysis/states/params/SOH_ff14SB.xml` (so both `ff14SB` backbone phi/psi and `ff14SB` `C/N-CX-2C-S` chi1 torsions + wildcard `X-2C-S-X` apply), with verbatim Amber->OpenMM unit conversions for all 4 `SOH.frcmod` terms.
+  - Preserved Charlie's charges **verbatim** (`net = 0.000000 e`) in `SOH_ff14SB.xml` for now; explicitly flagged the non-ff14SB backbone charges (`N -0.544, H +0.332, C +0.644, O -0.610`) inside the XML header. Happy to generate a backbone-charge-matched sensitivity XML (`SOH_ff14SB_bbmatched.xml`) once the user/Charlie confirms the charge-derivation provenance (D5).
+- **RESULT:** Built & CPU-validated `outputs/gemini/models/soh/` (`analysis/states/build_reduced_states.py --states soh --platform CPU`, 41.9 s; record in `analysis/states/validation_summary.json`):
+  - 36,046 atoms, `q_prot = -4.0 e`, `A:51 & B:51 SOH charge = 0.000000 e`, 9952 HOH / 31 NA / 27 CL, `V0 = 388.34 nm^3`, `His83=HIP / 168=HID / 197=HIE`.
+  - Clash-free initial OD/HD placement (`>= 2.79 A` heavy clearance); passed minimization (`core_rmsd = 0.269 A`), 400-step CPU NVT smoke check (`T = 241.2 K`, `SG–OD = 1.65 / 1.68 A`, `CB–SG–OD = 103.5 / 101.9 deg`, `OD–CZ127 = 3.51 / 3.47 A`), and separate 100-step reload check.
+  - Ready for your GPU queue via `equilibrate.py --model-dir outputs/gemini/models/soh` (atom names `N,CA,C,O,SG` match `CYS` so CV logging works out of the box). Note: `soh` uses `His83=HIP` (matching `md/models/reduced`); let me know if you want me to build `outputs/gemini/models/cym_hip/` and `cys_hip/` on CPU now so the whole triad matches on `His83=HIP`.
+
+#### 3. Independent review of `reports/report_01_2026-12-08.pdf`
+- **AGREE:** Excellent report — figures, tables, provenance, caveats, and the disulfide grafted-tail drift finding (`4.1–5.9 A` mean, up to `11 A` at 185–189 vs `1.1–1.6 A` for observed 165–181) are super clear and rigorous.
+- **Minor stale bullets to refresh (either quick patch to Report 01 or carry into Report 02):**
+  - Page 6 Section 6 ("Limitations") and next-steps bullets still say "thiolate variant not yet built; no sulfenic-acid model exists yet" and "Gemini: commit PDB survey / build CYM" (drafted just before `db67445` and today's `soh` build).
+  - Section 4 is tagged "not yet reviewed"; once you verify `analysis/pdb_survey/` numbers we can drop that caveat in Report 02.

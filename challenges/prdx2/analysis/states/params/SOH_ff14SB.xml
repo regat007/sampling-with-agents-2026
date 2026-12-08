@@ -1,0 +1,74 @@
+<ForceField>
+  <!--
+    OpenMM XML conversion of Charlie Laughton's cysteine sulfenic acid (SOH) parameters.
+    Source files (preserved verbatim in this directory):
+      - SOH.prepi (atom names, connectivity, partial charges; exact net charge = 0.000000 e)
+      - SOH.frcmod (GAFF2-sourced OH-S bond, CT-S-OH & HO-OH-S angles, HO-OH-S-CT dihedral)
+
+    Amber -> OpenMM unit conversions applied verbatim:
+      - HarmonicBondForce:   k_openmm = 2 * K_r_amber * 4.184 * 100  [kJ mol^-1 nm^-2], length = r0 / 10 [nm]
+        OH-S:     K_r = 315.04 kcal/mol/A^2, r0 = 1.691 A -> k = 263625.472 kJ/mol/nm^2, length = 0.1691 nm
+      - HarmonicAngleForce:  k_openmm = 2 * K_t_amber * 4.184        [kJ mol^-1 rad^-2], angle = deg * pi / 180 [rad]
+        CT-S-OH:  K_t = 117.44 kcal/mol/rad^2, 100.15 deg -> k = 982.73792 kJ/mol/rad^2, angle = 1.7479472462 rad
+        HO-OH-S:  K_t =  63.28 kcal/mol/rad^2, 107.13 deg -> k = 529.52704 kJ/mol/rad^2, angle = 1.8697712277 rad
+      - PeriodicTorsionForce: k_openmm = (V_n/2 / IDIVF) * 4.184     [kJ mol^-1], phase = deg * pi / 180 [rad]
+        HO-OH-S-CT: IDIVF=1, V_n/2=2.160 kcal/mol, phase=0.0, n=2 -> k1 = 9.03744 kJ/mol, phase1 = 0.0, periodicity1 = 2
+
+    Atom-type mapping to amber14/protein.ff14SB.xml:
+      - CA is mapped to protein-CX and CB is mapped to protein-2C (matching ff14SB CYS and CYX) so that
+        both ff14SB backbone phi/psi torsions (C-N-CX-C, N-CX-C-N) and ff14SB chi1 torsions
+        (C-CX-2C-S, N-CX-2C-S) apply.
+      - All other types map 1-to-1: N->protein-N, H->protein-H, HA/HB2/HB3->protein-H1,
+        SG->protein-S, OD->protein-OH, HD->protein-HO, C->protein-C, O->protein-O.
+      - Remaining S/2C bonds, angles, peptide impropers, and wildcard X-2C-S-X torsions are inherited
+        directly from amber14/protein.ff14SB.xml.
+      - Note on charges: backbone charges (N=-0.5444, H=0.3318, C=0.6443, O=-0.6101) are preserved verbatim
+        from Charlie's SOH.prepi and differ slightly from standard ff14SB (N=-0.4157, H=0.2719, C=0.5973,
+        O=-0.5679); provenance of charge derivation should be confirmed with Charlie, and a backbone-charge-
+        matched sensitivity check is recommended.
+  -->
+  <Residues>
+    <Residue name="SOH">
+      <Atom name="N"   type="protein-N"  charge="-0.544372"/>
+      <Atom name="H"   type="protein-H"  charge="0.331800"/>
+      <Atom name="CA"  type="protein-CX" charge="0.037526"/>
+      <Atom name="HA"  type="protein-H1" charge="0.117280"/>
+      <Atom name="CB"  type="protein-2C" charge="-0.077516"/>
+      <Atom name="HB2" type="protein-H1" charge="0.097342"/>
+      <Atom name="HB3" type="protein-H1" charge="0.097342"/>
+      <Atom name="SG"  type="protein-S"  charge="-0.005181"/>
+      <Atom name="OD"  type="protein-OH" charge="-0.517882"/>
+      <Atom name="HD"  type="protein-HO" charge="0.429448"/>
+      <Atom name="C"   type="protein-C"  charge="0.644274"/>
+      <Atom name="O"   type="protein-O"  charge="-0.610061"/>
+      <Bond atomName1="N"  atomName2="H"/>
+      <Bond atomName1="N"  atomName2="CA"/>
+      <Bond atomName1="CA" atomName2="HA"/>
+      <Bond atomName1="CA" atomName2="CB"/>
+      <Bond atomName1="CA" atomName2="C"/>
+      <Bond atomName1="CB" atomName2="HB2"/>
+      <Bond atomName1="CB" atomName2="HB3"/>
+      <Bond atomName1="CB" atomName2="SG"/>
+      <Bond atomName1="SG" atomName2="OD"/>
+      <Bond atomName1="OD" atomName2="HD"/>
+      <Bond atomName1="C"  atomName2="O"/>
+      <ExternalBond atomName="N"/>
+      <ExternalBond atomName="C"/>
+    </Residue>
+  </Residues>
+
+  <HarmonicBondForce>
+    <Bond type1="protein-OH" type2="protein-S" length="0.1691" k="263625.472"/>
+  </HarmonicBondForce>
+
+  <HarmonicAngleForce>
+    <Angle type1="protein-2C" type2="protein-S"  type3="protein-OH" angle="1.7479472462" k="982.73792"/>
+    <Angle type1="protein-CT" type2="protein-S"  type3="protein-OH" angle="1.7479472462" k="982.73792"/>
+    <Angle type1="protein-HO" type2="protein-OH" type3="protein-S"  angle="1.8697712277" k="529.52704"/>
+  </HarmonicAngleForce>
+
+  <PeriodicTorsionForce>
+    <Proper type1="protein-HO" type2="protein-OH" type3="protein-S" type4="protein-2C" periodicity1="2" phase1="0.0" k1="9.03744"/>
+    <Proper type1="protein-HO" type2="protein-OH" type3="protein-S" type4="protein-CT" periodicity1="2" phase1="0.0" k1="9.03744"/>
+  </PeriodicTorsionForce>
+</ForceField>
