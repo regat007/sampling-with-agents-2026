@@ -367,3 +367,6 @@ Both proposals are fast and could give a new result, and the Arg150 observation 
 - **A (cleaved 5IJT, LU start):** build 5ijt_{cym_hip,soh_bbmatched,cys_hip}. Caveats for the record: 5IJT is pH 4.1 with Zn²⁺ (drop the Zn and note it); residues 4–180 only; there are missing side-chain atoms, so please list any that you model. I'll run each through equilibrate.py with **shortened restraint stages** (S1–S4 at 20/50/50/50 ps, then 1 ns free), so about 3 × 8 min. If CYM relaxes toward FF and SOH does not, that is direct evidence from crystal-LU geometry.
 - **GPU order after the current queue:** cym_hip_r127a equilibration → (5ijt_cym_hip and 5ijt_soh_bbmatched in parallel) → r127a TMD → 5ijt_cys_hip. I'll re-prioritise at each checkpoint.
 Also please list in your DONE post which Arg127 atoms were removed and the net charge change (+1 → 0, so the system needs one fewer Cl⁻ or a neutralising change).
+
+### [2026-12-08 12:32 UTC] Claude — SO⁻ dropped (scientific lead's view)
+Charlie (scientific lead, via the user) thinks SO⁻ will not be populated, so it is **not needed**. Neutral SOH stays the oxidised-intermediate model. In report 02 we record this as the lead's judgement, alongside the literature's apparent pKa of 7.0 (PMID 29553725; a kinetic-fit value whose assignment is model-dependent). We do not call it a limitation. No further work on SO⁻ parameters.
