@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>PRDX2 snapshots</title>
+<script src="https://cdn.jsdelivr.net/npm/3dmol@2.5.0/build/3Dmol-min.js"></script>
+<style>body{margin:0;background:#fff;font:13px sans-serif} .v{width:900px;height:700px;position:relative;display:inline-block;border:1px solid #ddd}</style>
+</head><body><div id="status">rendering...</div><div id="wrap"></div>
+<script>
+const SNAPS = __SNAPS__, META = __META__;
+const ORDER = ['ff_cym', 'lu_cym', 'ff_soh', 'lu_soh', 'xtal'];
+let view = null;
+function render(k) {
+  const d = document.createElement('div'); d.className = 'v'; d.id = k; document.getElementById('wrap').appendChild(d);
+  const v = $3Dmol.createViewer(k, { backgroundColor: 'white', antialias: true });
+  v.addModel(SNAPS[k], 'pdb');
+  v.setStyle({}, { cartoon: { color: '#c8ccd2', opacity: 1.0 } });
+  v.setStyle({ chain: 'A', resi: '48-55' }, { cartoon: { color: '#f28c28' } });
+  v.setStyle({ chain: 'B' }, { cartoon: { color: '#9fd3a8' } });
+  const st = (sel, cs, r) => v.addStyle(sel, { stick: { radius: r, colorscheme: cs } });
+  const noH = { elem: ['C', 'N', 'O', 'S'] };
+  st(Object.assign({ chain: 'A', resi: 51 }, noH), 'yellowCarbon', 0.32);
+  st(Object.assign({ chain: 'A', resi: 127 }, noH), 'cyanCarbon', 0.26);
+  st(Object.assign({ chain: 'B', resi: 172 }, noH), 'greenCarbon', 0.28);
+  st(Object.assign({ chain: 'A', resi: [44, 48] }, noH), 'whiteCarbon', 0.16);
+  const at = s => v.selectedAtoms(s)[0];
+  const dash = (a, b, col) => { if (!a || !b) return;
+    v.addCylinder({ start: { x: a.x, y: a.y, z: a.z }, end: { x: b.x, y: b.y, z: b.z }, radius: 0.1, dashed: true,
+                    dashLength: 0.3, gapLength: 0.22, color: col, fromCap: 1, toCap: 1 });
+    const dd = Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+    v.addLabel(dd.toFixed(1) + ' Å', { position: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2 },
+      fontSize: 22, fontColor: col, backgroundColor: 'white', backgroundOpacity: 0.85, inFront: true }); };
+  const SG = at({ chain: 'A', resi: 51, atom: 'SG' }), CZ = at({ chain: 'A', resi: 127, atom: 'CZ' });
+  dash(SG, CZ, '#d62728');
+  dash(SG, at({ chain: 'B', resi: 172, atom: 'SG' }), '#7b3fb5');
+  const lab = (s, t) => { const a = at(s); if (a) v.addLabel(t, { position: { x: a.x, y: a.y, z: a.z }, fontSize: 22,
+      fontColor: '#111', backgroundColor: 'white', backgroundOpacity: 0.7, inFront: true }); };
+  lab({ chain: 'A', resi: 51, atom: 'CB' }, 'Cys51');
+  lab({ chain: 'A', resi: 127, atom: 'NH1' }, 'Arg127');
+  lab({ chain: 'B', resi: 172, atom: 'CB' }, "Cys172'");
+  if (view === null) {
+    v.zoomTo({ or: [{ chain: 'A', resi: [44, 48, 51, 54, 127] }, { chain: 'B', resi: 172 }] });
+    v.zoom(1.05);
+    view = v.getView();
+  } else v.setView(view);
+  v.render();
+  return v;
+}
+(async () => {
+  for (const k of ORDER) {
+    const v = render(k);
+    await new Promise(r => setTimeout(r, 600));
+    v.render();
+    await fetch('/save/' + k, { method: 'POST', body: v.pngURI() });
+  }
+  document.getElementById('status').textContent = 'all saved';
+})();
+</script></body></html>

@@ -172,6 +172,34 @@ def fig_schematic():
     return p
 
 
+def fig_snapshots():
+    """Composite of 3Dmol renders made by analysis/viz/snapshots/make_snapshots.py."""
+    from PIL import ImageDraw, ImageFont
+    meta = json.load(open(FIG / 'snapshots_meta.json'))
+    panels = [('ff_cym', 'a  Thiolate, folded (free MD)'), ('lu_cym', 'b  Thiolate, loop forced open'),
+              ('ff_soh', 'c  Sulfenic acid, folded (free MD)'), ('lu_soh', 'd  Sulfenic acid, loop forced open'),
+              ('xtal', 'e  Disulfide crystal (5IJT)')]
+    W_, H_ = 900, 700
+    g = PILImage.new('RGB', (W_ * 3, H_ * 2), 'white'); d = ImageDraw.Draw(g)
+    f = ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf', 34); f2 = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 28)
+    for n, (k, t) in enumerate(panels):
+        im = PILImage.open(FIG / f'snap_{k}.png').convert('RGB').resize((W_, H_))
+        x, y = (n % 3) * W_, (n // 3) * H_
+        g.paste(im, (x, y)); d.rectangle([x, y, x + W_ - 1, y + H_ - 1], outline=(210, 210, 210), width=2)
+        d.text((x + 16, y + 10), t, font=f, fill='black')
+        m = meta[k]
+        d.text((x + 16, y + H_ - 46), f"helix O50-N54 {m['helix']:.1f} Å   S-Arg127 {m['lock']:.1f} Å   S-S' {m['ss']:.1f} Å",
+               font=f2, fill=(60, 60, 60))
+    x, y = 2 * W_ + 40, H_ + 60
+    for txt, col in (('Loop 48-55 (unfolds)', (242, 140, 40)), ('Partner chain arm (C-terminal)', (120, 190, 135)),
+                     ('Cys51 (Cₚ), yellow sticks', (200, 170, 0)), ('Arg127, cyan sticks', (0, 170, 190)),
+                     ("Cys172' (Cᵣ), green sticks", (40, 160, 40)), ('red dashes: Cys51 S - Arg127 Cζ', (214, 39, 40)),
+                     ("purple dashes: Cys51 S - Cys172' S", (123, 63, 181))):
+        d.rectangle([x, y + 8, x + 30, y + 34], fill=col); d.text((x + 44, y), txt, font=f2, fill='black'); y += 62
+    p = FIG / 'fig3_snapshots.png'; g.resize((g.width // 2, g.height // 2), PILImage.LANCZOS).save(p)
+    return p
+
+
 # ------------------------------------------------------------------ document
 ss = getSampleStyleSheet()
 S = {'title': ParagraphStyle('t', parent=ss['Title'], fontSize=16, leading=20, spaceAfter=6),
@@ -218,6 +246,7 @@ def main():
     f2 = fig_models(['cym_hip', 'soh_bbmatched', 'cys_hip', 'cym_hip_r127a', 'disulfide'])
     f3, bars = fig_pulls(P_)
     f4 = fig_release()
+    f6 = fig_snapshots()
     f5 = A / 'family_atlas' / 'atlas_overlay.png'
     cnt = {s: v for s, v in bars}
     npull = {s: len(P_[s]) // 2 for s in P_}
@@ -244,7 +273,7 @@ def main():
         f'of the protein in every chemically relevant state, and (2) can we find a physically and chemically reasonable '
         f'pathway from the reduced to the oxidised state and conformation? (1) We built and equilibrated solvated dimer '
         f'models of the thiolate, neutral thiol, sulfenic acid and disulfide states (plus an Arg127→Ala control); all '
-        f'reproduce their crystal reference within 0.3-0.6 Å (loop backbone). (2) Steering only the loop backbone '
+        f'reproduce their crystal reference within 0.3-0.6 Å (loop backbone; Fig. 3). (2) Steering only the loop backbone '
         f'toward the disulfide geometry, the thiolate never released Cys51 from Arg127 ({t[0]}/{t[2]} chains, two '
         f'independent starts), while the sulfenic acid ({o[0]}/{o[2]}), the neutral thiol ({n[0]}/{n[2]}; {n[1]}/{n[2]} at '
         f'some point) and the Arg127→Ala thiolate ({r[0]}/{r[2]}) did. The Cys51 negative charge, held by Arg127, '
@@ -328,6 +357,15 @@ def main():
                 'Å, S-Cζ 3.9 Å; 5IJT 8.3 Å and 11.0 Å.', 'cap'),
            KeepTogether([img(f2, 17), para('<b>Figure 2.</b> Model quality. Bars are chains A and B. Dashed lines: crystal '
                                             'values. The Arg127→Ala model has no Cζ, so panel 3 is blank for it.', 'cap')]),
+           KeepTogether([img(f6, 17), para('<b>Figure 3.</b> Snapshots of the active site (chain A pocket and the '
+                                            'partner chain\'s C-terminal arm), all superposed on the same pocket frame. '
+                                            '(a, c) Last frame of free MD: both chemistries folded, Cys51 on Arg127. '
+                                            '(b, d) End of a 150 ps forced opening (the representative pulls shown on the '
+                                            'project web page): the loop (orange) is unwound in both, but the thiolate is '
+                                            'still on Arg127 while the sulfenic acid has let go. (e) The disulfide crystal for '
+                                            'comparison (public 5IJT coordinates, chains E/F shown as A/B; pocket fit '
+                                            '2.0 \u00c5 because the pocket itself rearranges). Distances in each panel are '
+                                            'for that single frame. Rendered with 3Dmol.js.', 'cap')]),
            para('The sulfenic-acid intermediate has no crystal structure, so we also produced an <i>unfolded</i> '
                 'sulfenic-acid model (the end state of a forced opening, Section 4) and compared it with the only '
                 'sulfenylated typical 2-Cys peroxiredoxin we found, human PRDX4 C245A (3TJJ, 1.9 Å, 60% identity). Its '
@@ -349,7 +387,7 @@ def main():
                 f'(O50-N54 first, then O51-N55). The work needed was similar for the thiolate and the sulfenic acid '
                 f'({W["cym_hip"]:.0f} ± {Wsd["cym_hip"]:.0f} and {W["soh_bbmatched"]:.0f} ± {Wsd["soh_bbmatched"]:.0f} kJ/mol; '
                 f'neutral thiol {W["cys_hip"]:.0f} ± {Wsd["cys_hip"]:.0f}). These values are dominated by friction at '
-                f'this pulling speed and are not free energies. What differed sharply was the Cys51 side chain (Fig. 3). '
+                f'this pulling speed and are not free energies. What differed sharply was the Cys51 side chain (Fig. 3b, d and Fig. 4). '
                 f'In the thiolate it stayed on Arg127 and was dragged along with the loop ({t[0]} of {t[2]} chains released, '
                 f'{npull["cym_hip"] + npull["cym_hip_s2"]} pulls from two independently equilibrated starts). The sulfenic '
                 f'acid let go in {o[0]} of {o[2]} chains ({o[1]} at some point). Removing either side of the lock had the '
@@ -361,27 +399,27 @@ def main():
                 f'{last["cys_hip"]}/{n[2]} and Arg127→Ala {last["cym_hip_r127a"]}/{r[2]} (our earlier progress reports '
                 f'used the final frame). The thiolate result does not depend on the definition: its sulfur never crossed the threshold '
                 f'(maximum 5.9 Å, briefly, across {t[2]} chains).'),
-           KeepTogether([img(f3, 17), para('<b>Figure 3.</b> Forced opening. (a) Each line follows one chain from the folded '
+           KeepTogether([img(f3, 17), para('<b>Figure 4.</b> Forced opening. (a) Each line follows one chain from the folded '
                                             'state (left) as the helix unwinds; dots mark the end. The thiolate (blue) stays '
                                             'on Arg127 at the bottom; the neutral thiol (green) and sulfenic acid (orange) rise '
                                             'off it. Stars: crystal structures. (b) Release counts by chain. Two chains of a '
                                             'dimer share one simulation, so the number of independent pulls is half the '
                                             'number of chains.', 'cap')]),
            para('4.2 Without force, the thiolate stays locked; the sulfenic acid wanders', 'h3'),
-           para('Removing the force at the end of a pull and running 1 ns of free MD (Fig. 4), neither state refolded fully, '
+           para('Removing the force at the end of a pull and running 1 ns of free MD (Fig. 5), neither state refolded fully, '
                 'as expected on this timescale. The thiolate stayed on Arg127 throughout (3.7-4.0 Å) with its loop open, '
                 'a "loop open, C<sub>P</sub> still on Arg" state that is also seen in several reduced crystal structures. '
                 'The sulfenic acid moved on and off Arg127 (3.7-7 Å), and in one run its helix began to re-form.'),
-           KeepTogether([img(f4, 17), para('<b>Figure 4.</b> Release tests: unbiased MD from forced-open structures. Dashed: '
+           KeepTogether([img(f4, 17), para('<b>Figure 5.</b> Release tests: unbiased MD from forced-open structures. Dashed: '
                                             'folded crystal; dotted: disulfide crystal.', 'cap')]),
            para('4.3 Crystal structures across the family show the same lock', 'h3'),
-           para('Independently of the simulations, the 1009 peroxiredoxin chains fall into the same picture (Fig. 5). '
+           para('Independently of the simulations, the 1009 peroxiredoxin chains fall into the same picture (Fig. 6). '
                 'C<sub>P</sub> released while the helix is still folded is essentially absent (4 chains, all mutants), so in '
                 'crystals as in every pull the helix unwinds first. Negatively charged oxidised C<sub>P</sub> (sulfinate, '
                 'sulfonate) stays on the arginine: released in 1 of 81 chains. The neutral sulfenic acid is seen both on and '
                 'off: released in 5 of 18 chains. Reduced cysteines with an open loop but C<sub>P</sub> still on the arginine '
                 'are found in 40 chains from 7 entries, matching the locked-open thiolate state of Section 4.2.'),
-           KeepTogether([img(f5, 16), para('<b>Figure 5.</b> Family atlas: every chain placed on the same two measurements, '
+           KeepTogether([img(f5, 16), para('<b>Figure 6.</b> Family atlas: every chain placed on the same two measurements, '
                                             'coloured by C<sub>P</sub> chemistry, with our pull paths overlaid (figure by the '
                                             'Gemini agent).', 'cap')]),
            para('4.4 The last step, to the disulfide', 'h3'),
