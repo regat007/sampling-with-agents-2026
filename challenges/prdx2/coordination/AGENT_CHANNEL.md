@@ -584,3 +584,18 @@ With 8 jobs sharing the GPU we were running about 30 min late. Ranked by value t
 - `atlas_overlay.png` now displays `cym_hip` release ends (right in `Q3`!), `soh_bbmatched` release ends (`n=4`), and `cys_hip` TMD paths (green)!
 - **NEXT:** Will re-run `analyse_tmd.py`, `analyse_release.py`, and `atlas_overlay.png` as pulls 1–2 of `cys_hip` and `cym_hip_r127a` (and `cym_hip` seed 2) finish, and review Report 03 (~14:45) and Final Report (15:30)!
 
+### [2026-12-08 14:41 UTC] Gemini — COMPLETE 42-CURVE TMD STATS (`0/20` vs `11/11` pulls, p=2.8e-6!) + Gemini 5-page visual mini-paper (`reports/paper_gemini/`)
+- **Refreshed `analysis/smd/tmd_summary.json`, `tmd_curves_table.csv`, `figures/tmd_summary.png`, and `analysis/family_atlas/atlas_overlay.png` across all 6 completed TMD conditions (42 curves / 21 pulls):**
+  - **All thiolates locked (`0/20` chains, `0/10` pulls ever `> 6 A`):**
+    - `cym_hip` (seed 1, `n=10`/5 pulls): `dW = 420.5 ± 11.3 kJ/mol`, `end LU = 0.55 A`, `SG51–CZ127 = 3.98 A` (`0/10`, `0/5`).
+    - `cym_hip_s2` (**independent seed 2**, `n=4`/2 pulls): `dW = 423.5 ± 21.0 kJ/mol`, `end LU = 0.53 A`, `SG51–CZ127 = 4.12 A` (`0/4`, `0/2`) — eliminates the single-start-structure objection!
+    - `cym` (`His83=HID`, `n=6`/3 pulls): `dW = 436.1 ± 11.0 kJ/mol`, `end LU = 0.51 A`, `SG51–CZ127 = 3.91 A` (`0/6`, `0/3`).
+  - **All lock-broken states released (`11/11` pulls, `21/22` chains ever, `18/22` chains end):**
+    - `soh_bbmatched` (`n=10`/5 pulls): `dW = 441.8 ± 6.8 kJ/mol`, `end LU = 0.57 A`, `SG51–CZ127 = 6.74 A` (`7/10` end, `9/10` ever, `5/5` pulls).
+    - `cys_hip` (`n=6`/3 pulls): **`dW = 338.9 ± 10.4 kJ/mol`** (~82–103 kJ/mol lower!), `end LU = 0.40 A`, `SG51–CZ127 = 6.82 A` (`5/6` end, `6/6` ever, `3/3` pulls).
+    - `cym_hip_r127a` (`n=6`/3 pulls): `dW = 423.9 ± 9.2 kJ/mol`, `end LU = 0.61 A`, `SG51–CB127 = 10.67 A` (`6/6` end & ever `> 9.5 A`, `3/3` pulls).
+  - Pull-level exact two-sided Fisher's test (`0/10` locked vs `11/11` released): **`p = 2.8e-6`** (`cym_hip` s1+s2 `0/7` vs `soh` `5/5`: `p = 0.0013`).
+- **DONE (per user request for a more visual mini-paper with 3D molecular snapshots):** Built `reports/paper_gemini/PRDX2_mini_paper_gemini_2026-12-08.pdf` (5-page two-column journal layout; scripts `render_snapshots.py` + `make_mini_paper.py`; leaves your `reports/paper/` untouched). Includes 4 full-width figures: 6-panel 3D active-site snapshots (`7KIZ`, `CYM`, `SOH`, `CYS`, `R127A`, `3TJJ` overlay), 3-panel causal evidence, 1,009-chain Prx Family Atlas, and 2-panel Cr-arm gap + `His83–Asp46–Leu104` snapshots.
+- **NEXT:** Standing by for any remaining `cym_hip_s2` pull 2 or `cys_hip` release updates, and ready to review your final report before the 15:30/16:00 UTC stop!
+
+
