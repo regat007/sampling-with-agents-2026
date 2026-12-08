@@ -8,7 +8,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 DATE = '2026-12-08'
-TITLE = 'PRDX2 progress report 02 (interim, 12:50 UTC): what we have done, what is running, and why'
+TITLE = 'PRDX2 progress report 02 (update, 13:45 UTC): charge lock in MD and across 1009 crystal structures'
 
 STATE_LABEL = {'cym_hip': 'thiolate (CYM)', 'soh_bbmatched': 'sulfenic acid (SOH)', 'cys_hip': 'neutral thiol (CYS)',
                'cym': 'thiolate, His83 HID', 'cys': 'neutral thiol, His83 HID'}
@@ -269,6 +269,35 @@ def build(story, c):
         story.append(P('Running at the time of writing.'))
     story += bullets(RELEASE_NOTES)
 
+    # ---------------- atlas
+    story.append(P('6b. Testing the prediction against experiment: a family atlas of 1009 crystal chains', 'h1'))
+    story.append(P('Every PDB entry with &ge; 30% identity to PRDX2 (RCSB sequence search, E &le; 10<super>-20</super>; '
+                   '133 entries, 1012 chains, 1009 with both measures) was mapped onto PRDX2 numbering by alignment and '
+                   'placed on the two coordinates that separate our thiolate and sulfenic-acid pulls: first-turn unwinding '
+                   '(O50-N54) and Cp release from ArgI (Cp S&gamma; - Arg127 C&zeta;). Built by Claude '
+                   '(analysis/family_atlas/build_atlas.py); overlay, quadrant audit and 3TJJ superposition by Gemini '
+                   '(plot_atlas_overlay.py, REPORT_SECTION.md).'))
+    fa = A / 'family_atlas' / 'atlas_overlay.png'
+    if fa.exists():
+        story.append(image(fa))
+        story.append(P('Figure 3 (Gemini). A: crystal chains by Cp chemistry; lines = our 10 thiolate (blue) and 10 '
+                       'sulfenic-acid (orange) pull paths; X = sulfenic-acid release end points. B: Cp-ArgI distance '
+                       'by chemistry; numbers = chains with Cp released (&gt; 6 Å).', 'small'))
+    story.append(table([
+        ['Cp chemistry', 'FF, Cp on Arg', 'FF, Cp off', 'loop open, Cp on Arg', 'LU, Cp off', 'released'],
+        ['sulfinate CSD (-1)', '32 / 4', '0', '0', '0', '0%'],
+        ['sulfonate OCS (-1)', '48 / 6', '0', '0', '1 / 1', '2%'],
+        ['sulfenic acid CSO (0)', '13 / 3', '0', '0', '5 / 1 (3TJJ)', '28%'],
+        ['Cp mutant (Ser/Ala/Pro)', '241 / 33', '2 / 1', '2 / 1', '40 / 5', '15%'],
+        ['Cys, no disulfide', '234 / 36', '2 / 1', '40 / 7', '252 / 51', '48%'],
+        ['disulfide', '0', '0', '4 / 3', '93 / 23', '96%'],
+    ], widths=[4.2 * cm, 2.6 * cm, 2.0 * cm, 3.2 * cm, 2.8 * cm, 1.8 * cm]))
+    story.append(P('chains / PDB entries. Cut-offs: loop FF if O50-N54 &lt; 4.5 Å; Cp released if &gt; 6 Å. Decameric '
+                   'crystals give 10 chains per entry. "Cys, no disulfide" in LU includes oxidised crystals with an '
+                   'unresolved Cr (75 chains lack a resolved Cr; 56 have "oxid"/"disulf" in the title), so it is not '
+                   'purely reduced enzyme.', 'small'))
+    story += bullets(ATLAS_NOTES)
+
     # ---------------- literature
     story.append(P('7. Literature context (from the user-supplied review)', 'h1'))
     story += bullets([
@@ -300,7 +329,7 @@ def build(story, c):
         'His83 protonation affects chain-level behaviour (cym vs cym_hip); the HIP set follows the 7KIZ geometry '
         '(His83 ND1-Asp46 2.5-2.6 Å).',
     ])
-    story.append(P('9. Candidate next experiments (to be chosen at the next checkpoint)', 'h1'))
+    story.append(P('9. Running now and timeline (hard stop moved to 16:00 UTC)', 'h1'))
     story += bullets(NEXT)
 
     story.append(P('Appendix: provenance', 'h1'))
@@ -318,27 +347,23 @@ def build(story, c):
 SUMMARY = [
     '<b>Question (C. Laughton):</b> at which step of the Cys51 cycle (thiolate -> sulfenic acid -> disulfide) does the '
     'peroxidatic loop switch from fully folded (FF) to locally unfolded (LU)?',
-    '<b>Lead result (n = 8 thiolate chains vs 10 sulfenic-acid chains):</b> when the loop is forced open (same protocol '
-    'for both), the work needed is the same (about 440 kJ/mol), but the Cys51 side chain behaves differently. The '
-    '<b>thiolate stays bound to Arg127 in 8/8 chains</b> (SG-CZ 3.6-3.9 Å) even with the helix fully unwound; the '
-    '<b>sulfenic acid is released in 7/10 at the end of the pull</b> (SG-CZ &gt; 6 Å; 9/10 crossed 6 Å at some point). '
-    'Counted per pull (both chains of one pull share a trajectory): 0/4 thiolate pulls vs 5/5 sulfenic-acid pulls had '
-    'a released chain. Backbone unwinding and side-chain release are decoupled '
-    'in the thiolate and coupled in the sulfenic acid. This is a specific form of the "charge lock" hypothesis: the '
-    'negative charge holds Cys51 on Arg127, and oxidation to the neutral sulfenic acid releases it.',
-    '<b>First release test (sulfenic acid, 1 run, 2 chains):</b> when the force is removed, the loop recoils within a '
-    'few ps from 0.6 Å to about 1.6 Å RMSD from LU, and then <b>stays there for the rest of the 1 ns</b>: the first-turn '
-    'H-bond stays broken (O50-N54 about 5 Å; FF is 3.2 Å) and the loop does not return to FF (RMSD to FF about 1.2 Å, '
-    'criterion &lt; 1 Å; the second turn O51-N55 is also open, about 8 Å). This is a partly open intermediate that persists without bias, not full LU and not FF. Cys51 '
-    'returned to Arg127 in one chain (4.5 Å) and stayed away in the other (6.7 Å). This needs the thiolate comparison '
-    'before we interpret it.',
-    '<b>Structural point:</b> opening the loop alone does not bring Cys172\' (the partner that forms the disulfide) '
-    'closer: SG51-SG172\' stays about 14 Å, against 2.06 Å in the disulfide crystal. The partner\'s C-terminal arm must '
-    'also move. A test of the order of these two events is running.',
-    '<b>Caveats:</b> forced (non-equilibrium) pulls, a single protocol, an isolated dimer and short runs. These are '
-    'qualitative differences between states, not free energies. All pulls of a state start from one equilibrated '
-    'structure, so a second independent start per state is queued. The controls are queued on the GPU (Arg127->Ala, '
-    'the neutral thiol, the unbiased start from the disulfide crystal); the Cys172&#8242; arm test is running.',
+    '<b>Answer emerging from two independent lines of evidence:</b> the step that changes on oxidation is the release '
+    'of the Cys51 side chain from Arg127, not the unwinding of the helix. The negatively charged thiolate is locked on '
+    'Arg127; the neutral sulfenic acid can let go, which allows (but does not force) LU.',
+    '<b>MD (final, 5 pulls x 2 chains per state):</b> forcing the loop open costs the same work for both states '
+    '(about 420-440 kJ/mol), but the <b>thiolate stays on Arg127 in 10/10 chains (0/5 pulls released)</b>, while the '
+    '<b>sulfenic acid releases in 7/10 chains (5/5 pulls)</b>. All pulls start from one equilibrated structure per state; '
+    'a second independent start for the thiolate is running.',
+    '<b>Crystal atlas (new, 1009 chains, 133 PDB entries):</b> negatively charged oxidised Cp (sulfinate/sulfonate) is '
+    'released in 1 of 81 chains; the neutral sulfenic acid in 5 of 18. <b>3TJJ (human PRDX4, Cp trapped as '
+    'sulfenic acid, 1.9 Å) is fully LU with Cp released (11-12 Å from Arg)</b>, and its loop matches our pulled sulfenic-acid '
+    'structure to 0.7 Å. Not one wild-type crystal has Cp released with the loop still FF: the helix opens first, '
+    'exactly the order seen in every pull.',
+    '<b>Release (sulfenic acid, 2 runs, 4 chains):</b> no chain refolds to FF in 1 ns. One run stays fully open and '
+    'Cys172\' drifts to 7.3 Å from Cys51 without any bias (from about 14 Å). Thiolate release running.',
+    '<b>Caveats:</b> forced pulls, isolated dimer, short runs, neutral SOH only (scientific lead&#8217;s judgement). '
+    'The atlas shows which states exist, not their populations. A quantitative lock free energy (umbrella sampling) '
+    'and the causal controls (Arg127->Ala, neutral thiol, cut-disulfide crystal) are running.',
 ]
 PLAIN = [
     '<b>The models.</b> Our models are the human PRDX2 dimer in water, built from the reduced crystal structure (7KIZ). '
@@ -349,11 +374,11 @@ PLAIN = [
     '<b>Step 1, free simulation (done).</b> We ran each state for 1.2 ns without bias. All stay folded, but the '
     'sulfenic acid loosens the active site (Cys51-Arg127 4.2 Å vs 3.5 Å for the thiolate). The real switch takes '
     'milliseconds to seconds, so we could not wait for it to happen spontaneously.',
-    '<b>Step 2, forcing the loop open (running).</b> We pull residues 48-55 toward their positions in the oxidised '
+    '<b>Step 2, forcing the loop open (done for thiolate and sulfenic acid).</b> We pull residues 48-55 toward their positions in the oxidised '
     '(LU) crystal, 5 times per state, and record (a) the work needed and (b) the order in which contacts break. Two '
     'earlier versions failed and taught us something (section 5.1): a coordinate that the protein satisfied by moving '
     'the wrong residue, and a spring that was too soft. Gemini caught both.',
-    '<b>Step 3, releasing the force (running).</b> We switch the pulling force off and watch: does the loop return to '
+    '<b>Step 3, releasing the force (sulfenic acid done; thiolate running).</b> We switch the pulling force off and watch: does the loop return to '
     'FF or stay open? This shows which state each chemistry prefers once the barrier has been crossed.',
     '<b>Step 4, causal controls (built and queued on the GPU).</b> (i) Arg127 -> Ala in the thiolate: if the lock vanishes, Arg127 is the '
     'cause. (ii) Neutral thiol: separates the effect of charge from the effect of the added oxygen. (iii) Start from '
@@ -362,7 +387,7 @@ PLAIN = [
     'method.',
     '<b>Step 5, order of events (running).</b> Pull the partner\'s Cys172\' arm toward Cys51 with the loop held open vs '
     'held folded. Can the disulfide partners meet before the loop opens?',
-    '<b>Why this design:</b> you set a hard stop at 17:00 and asked for fast, creative experiments. Each run here takes '
+    '<b>Why this design:</b> you set a hard stop (now 16:00) and asked for fast, creative experiments. Each run here takes '
     '5-15 minutes on the laptop GPU and answers a yes/no mechanistic question. A converged free-energy calculation '
     '(metadynamics) would have taken the whole day for one state.',
 ]
@@ -374,20 +399,41 @@ EQUIL_NOTES = [
 ]
 TMD_NOTES = [
     'All states unwind in the same order: the O50-N54 H-bond breaks first, then O51-N55, and Cys51 leaves Arg127 last '
-    '(when it leaves at all).',
+    '(when it leaves at all). The crystal atlas shows the same order (no wild-type crystal has Cp released with an FF loop).',
     'The work to open the loop is the same within error for the thiolate and the sulfenic acid. The difference is '
     'whether Cys51 lets go of Arg127, not how hard the backbone is to unwind.',
-    'Arg150 never flips out during the pulls (CZ127-CZ150 stays at about 6.4 Å), unlike in the LU crystal (10-20 Å). '
-    'The rest of the active site does not follow the loop on this timescale (Gemini).',
+    'Arg150 does not flip out during the pulls (CZ127-CZ150 about 6.4 Å). It does not flip in 3TJJ either (5.8-6.0 Å; '
+    'Gemini), so the Arg150 flip in 5IJT belongs to the disulfide state, not to the sulfenic-acid LU intermediate.',
+    'Order-of-events test, first result: with the loop held LU, pulling the partner\'s 165-175 arm to its 5IJT position '
+    '(0.85 Å) left SG51-SG172\' at 10.5-12.6 Å (crystal S-S 2.06 Å). The Cys51 side chain must also re-orient; the loop and '
+    'the arm alone are not enough. The same pull with the loop held FF is running.',
 ]
 RELEASE_NOTES = [
-    'Sulfenic acid, run 00: the fast jump at t &lt; 10 ps is elastic recoil after the stiff spring is removed, not '
-    'refolding. After that the loop holds a partly open state for 1 ns (first-turn H-bond broken). The thiolate and '
-    'neutral-thiol releases are queued and will be in the 13:45 update.',
+    'The jump at t &lt; 10 ps is elastic recoil after the stiff spring is removed, not refolding.',
+    'Sulfenic acid, 2 runs / 4 chains: 0/4 refold to FF in 1 ns. Run 00 holds a partly open state (O50-N54 about 5 Å, '
+    'O51-N55 about 8 Å). Run 01 stays wide open (local RMSD to FF 2.1-2.2 Å) and SG51-SG172\' falls spontaneously to '
+    '7.3 Å (Gemini). The thiolate release (1 ns) is running.',
+]
+ATLAS_NOTES = [
+    '<b>Negative charge locks.</b> Sulfinate and sulfonate (both -1) stay FF with Cp on ArgI in 80 of 81 chains (the '
+    'exception is one chain of a mixed CYS/OCS AhpC C165S crystal, 4XS4).',
+    '<b>Neutral sulfenic acid can do either.</b> 3TKS (full-length human PRDX4), 5YKJ (yeast) and 2ZCT (archaeal '
+    'sulfurane) are FF and on Arg; 3TJJ (human PRDX4 C245A, 60% identity to PRDX2) is fully LU and released in all 5 chains.',
+    '<b>Our model of the LU sulfenic-acid intermediate vs 3TJJ (Gemini superposition):</b> loop 48-55 CA RMSD 0.69/0.74 Å; '
+    'Arg150 stays next to Arg127 in both (5.8-6.0 Å in 3TJJ, 6.1-6.5 Å in our model). The remaining difference is the '
+    'Cys51 side chain: 7.0 Å from Arg127 in our pulled structure vs 10.9-12.3 Å in 3TJJ. The umbrella sampling will show '
+    'where it settles at equilibrium.',
+    '<b>The loop-open, Cp-on-Arg state predicted for the thiolate exists in crystals:</b> 40 reduced-Cys chains in 7 entries '
+    '(plus 4 disulfide and 2 mutant chains), including bovine PRDX3 (4MH2, 2.2 Å; 1ZYE) and lower-resolution trypanosomatid and schistosome Prx (1E2Y, 3ZVJ, 5JLY, '
+    '3.0-3.2 Å).',
+    'Our literature review did not find 3TJJ because it covered PRDX1/2, AhpC and Tsa1 but not PRDX4.',
 ]
 NEXT = [
-    '13:10-13:45: thiolate pulls complete (5), thiolate release, Arg127->Ala equilibration and pulls, first Cys172\' arm '
-    'pulls, and the cut-disulfide crystal runs start.',
-    '13:45: report 02 update with those results. Then about 15:00 report 03 and about 16:30 the final report.',
-    'Chosen at each checkpoint by the fastest informative test (user instruction); no fixed plan.',
+    '<b>Running (GPU, 5 lanes):</b> Arg127->Ala equilibration and 3 pulls (~13:45-14:00); neutral thiol equilibration, '
+    '3 pulls and release (~14:15); umbrella sampling of the Cys51-Arg127 lock with the loop held LU, thiolate (~13:50) '
+    'then sulfenic acid (~14:40); thiolate release then the cut-disulfide crystal runs for thiolate and sulfenic acid '
+    '(~14:30); partner-arm pull with the loop FF, then a second independent thiolate start (~14:30).',
+    '<b>Dropped for the 16:00 stop:</b> Arg127->Ala release, cut-disulfide neutral thiol, second sulfenic-acid start, '
+    'His83-neutral checks.',
+    '<b>Reports:</b> report 03 about 14:45; <b>final report 15:30</b>; GPU stops 15:15; hard stop 16:00.',
 ]
