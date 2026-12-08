@@ -67,12 +67,21 @@ def kabsch_fit(p, q):
     return u @ vt, pc, qc
 
 
+IMAGE_SHIFTS = np.array([s for s in product((-1, 0, 1), repeat=3)], dtype=float)
+
+
 def min_image(d, box):
-    """Minimum-image vector for OpenMM reduced-form (lower-triangular) boxes."""
+    """Exact minimum-image vector for OpenMM reduced-form (triclinic) boxes.
+
+    Reduce into the parallelepiped cell, then search the 27 neighbouring images
+    (exact for the rhombic dodecahedron as well; review G3 item 1).
+    """
     a, b, c = box
     d = d - c * np.round(d[2] / c[2])
     d = d - b * np.round(d[1] / b[1])
-    return d - a * np.round(d[0] / a[0])
+    d = d - a * np.round(d[0] / a[0])
+    cand = d + IMAGE_SHIFTS @ np.asarray(box)
+    return cand[np.argmin((cand ** 2).sum(1))]
 
 
 class Index:
@@ -124,13 +133,20 @@ def compute_cvs(x, box, idx, refs, start):
         cv[f'{c}_CA51_CA44'] = dist(idx(c, 51, 'CA'), idx(c, 44, 'CA'))
         cv[f'{c}_SG51_CZ127'] = dist(idx(c, 51, 'SG'), idx(c, 127, 'CZ'))
         cv[f'{c}_SG51_OG1_48'] = dist(idx(c, 51, 'SG'), idx(c, 48, 'OG1'))
-        cv[f'{c}51_SG_{partner}172_SG'] = dist(idx(c, 51, 'SG'), idx(partner, 172, 'SG'))
+        try:
+            cv[f'{c}51_SG_{partner}172_SG'] = dist(idx(c, 51, 'SG'), idx(partner, 172, 'SG'))
+        except KeyError:  # e.g. C172S variants
+            pass
+        cv[f'{c}_CZ127_CZ150'] = dist(idx(c, 127, 'CZ'), idx(c, 150, 'CZ'))
         loc = x[[idx(c, n, 'CA') for n in LOCAL]]
         cv[f'{c}_local48_55_rmsd_vs_7KIZ'] = 10.0 * kabsch_rmsd(loc, refs['FF'])
         cv[f'{c}_local48_55_rmsd_vs_5IJT'] = 10.0 * kabsch_rmsd(loc, refs['LU'])
     # core fit to start, then tail drift
     core_now, core_ref = x[idx.core_ca], start[idx.core_ca]
     cv['core_ca_rmsd_vs_start'] = 10.0 * kabsch_rmsd(core_now, core_ref)
+    for c in (A, B):
+        mono = [idx(c, n, 'CA') for n in sorted(CORE)]
+        cv[f'{c}_monomer_core_rmsd_vs_start'] = 10.0 * kabsch_rmsd(x[mono], start[mono])
     r, pc, qc = kabsch_fit(core_now, core_ref)
     for c in (A, B):
         t = [idx(c, n, 'CA') for n in TAIL]
@@ -153,7 +169,9 @@ def min_self_image_distance(x, box, idx):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('case', choices=['reduced', 'disulfide'])
+    ap.add_argument('case', help='label for outputs, e.g. reduced, disulfide, cym, cys')
+    ap.add_argument('--model-dir', type=Path,
+                    help='model folder (default md/models/<case>); same file layout as md/models/*')
     ap.add_argument('--stage-ps', type=float, nargs=5, default=[100, 200, 200, 200, 500])
     ap.add_argument('--log-ps', type=float, default=1.0)
     ap.add_argument('--frame-ps', type=float, default=10.0)
@@ -161,7 +179,7 @@ def main():
     ap.add_argument('--seed', type=int, default=20261208)
     args = ap.parse_args()
 
-    model = PRDX2 / 'md' / 'models' / args.case
+    model = (args.model_dir.resolve() if args.model_dir else PRDX2 / 'md' / 'models' / args.case)
     big = PRDX2 / 'outputs' / 'claude' / 'md_equil' / args.case
     small = Path(__file__).resolve().parent / 'results' / args.case
     big.mkdir(parents=True, exist_ok=True)
@@ -246,7 +264,9 @@ def main():
     summary = {
         'case': args.case, 'status': 'completed', 'kind': 'equilibration test, not production',
         'model_inputs': str(model.relative_to(PRDX2.parents[1])).replace('\\', '/'),
-        'preparation_version': json.loads((model / 'preparation.json').read_text())['pdb_id'],
+        'preparation_record': {k: json.loads((model / 'preparation.json').read_text()).get(k)
+                               for k in ('pdb_id', 'case', 'atom_count', 'seed', 'histidine_variants')}
+        if (model / 'preparation.json').exists() else None,
         'seed_integrator': args.seed, 'seed_barostat': args.seed + 1,
         'platform': args.platform, 'precision': props.get('Precision', 'default'),
         'openmm': mm.__version__, 'python': platform.python_version(),

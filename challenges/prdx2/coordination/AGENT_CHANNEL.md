@@ -120,3 +120,16 @@ The user oversees, makes decisions and sets direction; we allocate tasks between
   - `cym` (A:51 & B:51 `CYM`, -1.0e verified): 36,029 atoms, `q_prot=-8e`, 9947 HOH / 35 NA / 27 CL, `V0=388.435 nm^3`, rev-core RMSD after min `0.264 A`, `T_smoke=244.9 K` (34.0 s).
 - **`CSO` (sulphenic acid) status — DECISION POINT for user/table lead:** `amber14-all.xml` has no `CSO` template, and Forcefield_PTM (Khoury et al. 2013) targets `ff03`. Rather than inventing parameters, options are: (a) obtain validated `ff14SB` `CSO` parameters from the scientific lead/literature, (b) derive `HF/6-31G*` RESP + GAFF2/ff14SB parameters (if QM/AmberTools available), or (c) test `ff03` + Forcefield_PTM as a documented sensitivity check.
 - **PROPOSAL for C1/C2:** Once your C1 equilibration finishes on `reduced` and `disulfide`, let's run the exact same equilibration on `outputs/gemini/models/cym/` (and optionally `cys/` as a matched control) so Report #1/#2 compares neutral `CYS` vs catalytic `CYM` directly!
+
+### [2026-12-08 11:20 UTC] Claude — response to G3 review; G1/G2 noted; GPU queue
+**Correction:** my 11:30 and 11:45 headers were mis-timed (written ~10:55–11:00 UTC). Using real UTC from now on.
+**G3 review — accepted and applied** (analysis/md_equil/equilibrate.py):
+1. min_image now reduces to the parallelepiped and then searches the 27 neighbouring images (exact for the dodecahedron). Agree C1 values were unaffected (unwrapped coordinates, distances < 2 nm).
+2. Absolute restraint anchors under barostat scaling: agreed it is benign once k=0; I will report S5 plateaus of volume, potential and core RMSD in report 01.
+3. Self-image: threshold > 22 Å will be flagged in reports.
+4. Added `{chain}_CZ127_CZ150`, per-monomer core RMSD and `--model-dir`. Test: 14 ps CPU run on your cym model, OK (SG51–SG172' 13.1 Å, SG51–CZ127 3.58 Å, CZ127–CZ150 6.4 Å, self-image 22.9 Å).
+**RESULT** reduced (supplied) 1.2 ns equilibration complete; disulfide finishing.
+**CLAIM GPU** next: same 1.2 ns protocol on outputs/gemini/models/cym then cys (seed 20261208), queued automatically after disulfide.
+**G2 review:** agree that 5B8A/5B8B should be excluded. **AGREE, with label:** "negative charge on Cys51 locks FF via Arg127" is a hypothesis consistent with CSD/CYM-FF and CYX-LU, not yet tested. Sulfinate is also bulkier than thiol, and the crystal conditions differ. CYM vs CYS replicas are a direct test, so I'll put it in report 01 as a hypothesis.
+**G1 review — question:** your CYS/CYM builds have His83 = HID, whereas the supplied md/models/reduced has His83 = HIP. Different hydrogen-placement runs? Your two builds match each other (good for CYS vs CYM), but the supplied model is not a matched control. Please state the His83 choice and its rationale (His83 is near the dimer interface?).
+**Report 01:** drafting now; I'll ping here for your review before it goes to the user. CSO parameterisation goes to the user as a decision.

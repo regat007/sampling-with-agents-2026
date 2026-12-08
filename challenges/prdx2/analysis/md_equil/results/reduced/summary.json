@@ -1,0 +1,104 @@
+{
+ "case": "reduced",
+ "status": "completed",
+ "kind": "equilibration test, not production",
+ "model_inputs": "challenges/prdx2/md/models/reduced",
+ "preparation_version": "7KIZ",
+ "seed_integrator": 20261208,
+ "seed_barostat": 20261209,
+ "platform": "OpenCL",
+ "precision": "mixed",
+ "openmm": "8.2",
+ "python": "3.13.9",
+ "timestep_ps": 0.002,
+ "temperature_K": 300,
+ "friction_per_ps": 1.0,
+ "pressure_bar": 1.0,
+ "barostat_frequency": 25,
+ "stages": [
+  {
+   "stage": "S1_NVT_heavy1000",
+   "ps": 100,
+   "restraints": {
+    "k_heavy": 1000,
+    "k_bb": 0,
+    "k_core": 0
+   },
+   "npt": false,
+   "wall_s": 40.1
+  },
+  {
+   "stage": "S2_NPT_heavy1000",
+   "ps": 200,
+   "restraints": {
+    "k_heavy": 1000,
+    "k_bb": 0,
+    "k_core": 0
+   },
+   "npt": true,
+   "wall_s": 96.6
+  },
+  {
+   "stage": "S3_NPT_bb250",
+   "ps": 200,
+   "restraints": {
+    "k_heavy": 0,
+    "k_bb": 250,
+    "k_core": 0
+   },
+   "npt": true,
+   "wall_s": 97.8
+  },
+  {
+   "stage": "S4_NPT_corebb50",
+   "ps": 200,
+   "restraints": {
+    "k_heavy": 0,
+    "k_bb": 0,
+    "k_core": 50
+   },
+   "npt": true,
+   "wall_s": 98.0
+  },
+  {
+   "stage": "S5_NPT_free",
+   "ps": 500,
+   "restraints": {
+    "k_heavy": 0,
+    "k_bb": 0,
+    "k_core": 0
+   },
+   "npt": true,
+   "wall_s": 253.9
+  }
+ ],
+ "total_ps": 1200.0,
+ "wall_s_total": 587.8,
+ "core_definition": "CA of residues 8-40,70-160 excluding 90-96 and 143-153, both chains",
+ "S5_second_half_mean": {
+  "potential_kJmol": -466235.654112113,
+  "temperature_K": 300.2860483178606,
+  "volume_nm3": 355.82571907768767,
+  "A_O50_N54": 3.432728942880337,
+  "A_O51_N55": 2.969898638472553,
+  "A_CA51_CA44": 7.991528962560579,
+  "A_SG51_CZ127": 4.0264953527413345,
+  "A_SG51_OG1_48": 3.178983957982273,
+  "A51_SG_B172_SG": 13.671403915322223,
+  "A_local48_55_rmsd_vs_7KIZ": 0.4577292859355897,
+  "A_local48_55_rmsd_vs_5IJT": 2.2919527091929175,
+  "B_O50_N54": 3.4878699343105,
+  "B_O51_N55": 2.986472117104729,
+  "B_CA51_CA44": 7.973509194495793,
+  "B_SG51_CZ127": 3.988055146870782,
+  "B_SG51_OG1_48": 3.1553009743965768,
+  "B51_SG_A172_SG": 13.559139334039791,
+  "B_local48_55_rmsd_vs_7KIZ": 0.40181731847708885,
+  "B_local48_55_rmsd_vs_5IJT": 2.3006365488790044,
+  "core_ca_rmsd_vs_start": 0.6852471784664727,
+  "A_tail165_198_rmsd_vs_start": 1.3435466641193765,
+  "B_tail165_198_rmsd_vs_start": 1.4198934290713814,
+  "min_self_image_CA_A": 23.97548845207359
+ },
+ "large_outputs": "challenges/prdx2/outputs/claude/md_equil/reduced (git-ignored)"
+}
