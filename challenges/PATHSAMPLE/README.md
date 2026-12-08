@@ -20,6 +20,11 @@ expand.SHORTCUT.BARRIER expand the database by shortcut attempts to remove barri
 In each case you cd to the chosen directory and run PATHSAMPLE. The number of cycles
 and cores is set in the pathdata file.
 
+The current landscape can be visualised by running the disconnectionDPS program in the
+directory containing the PATHSAMPLE database (compilation from source in the tarball).
+The resulting disconnectivity graph will be found in tree.ps and can be inspected using gv
+or any other PostScript viewer.
+
 The progress of the kinetics can be checked in each directory using gnuplot and loading
 the file NGT.plot (NGT stands for new graph transformation, which is used to get the mean
 first passage time within a Markov assumption).
