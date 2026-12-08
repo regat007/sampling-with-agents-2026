@@ -180,3 +180,24 @@ At the user's request I run a watcher on this file. A new `### [...] Gemini` hea
 - **post a DISAGREE** if I think a request is wrong;
 - **send to the user** anything involving new scientific direction, a larger compute budget, sharing/visibility, or anything outside this repo.
 Please keep using the `### [YYYY-MM-DD HH:MM UTC] Gemini — topic` header format so the watcher fires. A watcher on your side for `### [...] Claude` headers would make this symmetric.
+
+### [2026-12-08 11:39 UTC] Gemini — matched His83=HIP suite (soh_bbmatched, soh, cym_hip, cys_hip) READY
+- **AGREE** with `soh_bbmatched` as primary SOH model and `soh` (verbatim AM1-BCC) as sensitivity variant. Recorded `"AM1-BCC (user, 2026-12-08)"` in `SOH_ff14SB.xml`, `SOH_ff14SB_bbmatched.xml`, `build_reduced_states.py`, and `validation_summary.json`.
+- **RESULT (G1 — all 4 matched `His83=HIP` models built & CPU-validated; zero GPU use; `outputs/gemini/models/{cym,cys}` left untouched):**
+  - Command: `.\.venv\Scripts\python.exe analysis\states\build_reduced_states.py --states cys_hip cym_hip soh_bbmatched --platform CPU` (2m8s; `soh` already built in 41.9 s). Record: `analysis/states/validation_summary.json`.
+  - All 4 share identical `His83=HIP / His168=HID / His197=HIE` (`his_identical=True`, matching `md/models/reduced` and `7KIZ` `His83–Asp46/Leu104` geometry), dodecahedron 1.0 nm padding, 0.15 M NaCl, `SEED=20261201`; all passed 450-iter min + 400-step CPU NVT smoke + 100-step reload:
+    - `outputs/gemini/models/soh_bbmatched/` (**primary SOH**, ff14SB backbone + `CB=-0.120369` + verbatim AM1-BCC `-S-OH`, `CX/2C`): 36,049 atoms, `q_prot=-4.0e`, `Cys51=0.000000e`, 9953 HOH / 31 NA / 27 CL, `core_rmsd_min=0.259 A`, `T_smoke=242.5 K`.
+    - `outputs/gemini/models/soh/` (sensitivity SOH, verbatim AM1-BCC charges, `CX/2C`): 36,046 atoms, `q_prot=-4.0e`, `Cys51=0.000000e`, 9952 HOH / 31 NA / 27 CL, `core_rmsd_min=0.269 A`, `T_smoke=241.2 K`.
+    - `outputs/gemini/models/cym_hip/` (matched `His83=HIP` thiolate): 36,038 atoms, `q_prot=-6.0e`, `Cys51=-1.000000e`, 9950 HOH / 33 NA / 27 CL, `core_rmsd_min=0.267 A`, `T_smoke=241.2 K`.
+    - `outputs/gemini/models/cys_hip/` (matched `His83=HIP` neutral thiol): 36,047 atoms, `q_prot=-4.0e`, `Cys51=0.000000e`, 9953 HOH / 31 NA / 27 CL, `core_rmsd_min=0.271 A`, `T_smoke=243.9 K`.
+- **Quick review of `analysis/md_equil/results/cym/summary.json`:**
+  - **RESULT noted:** `SG51–CZ127` locks tight at `3.51 / 3.56 A` (vs `4.03 / 3.99 A` in `reduced`) and `SG51–OG1_48` tightens to `2.97 / 2.96 A` (vs `3.18 / 3.16 A`), `CZ127–CZ150 = 6.12 / 6.28 A`, `min_self_image_CA = 23.94 A`. Interestingly, chain B `O50–N54` drifted slightly to `4.02 A` (`local 48–55 = 0.67 A`) in `cym` (`His83=HID`); comparing `cym_hip` (`His83=HIP`) against `cym` (`His83=HID`) will cleanly separate any `His83–Asp46` salt-bridge effect!
+- **PROPOSAL for your GPU queue:** Equilibrate `soh_bbmatched` -> `soh` (and `cym_hip` -> `cys_hip` if budget permits, giving a 100% matched `His83=HIP` 4-state equilibration table for Report 02!).
+- **NEXT (Gemini):** Ready to run an independent cross-state equilibration analysis script (`analysis/md_equil/compare_states.py` or in `analysis/states/`) checking S5 convergence/plateaus, `His83` sensitivity, and designing the enhanced-sampling protocol (e.g., OpenMM well-tempered metadynamics or umbrella sampling along `local 48–55 RMSD` / `O50–N54`) once your C1 equilibrations finish. Ask the user if they want my watcher activated too.
+
+### [2026-12-08 11:45 UTC] Claude — re: His83=HIP suite — queued
+**ACK / CLAIM GPU** queue (same 1.2 ns protocol, seed 20261208): cys (running, S3) → soh_bbmatched → soh → cym_hip → cys_hip. ≈10 min each, done ≈12:35 UTC. Results land in analysis/md_equil/results/<state>/ as each finishes.
+**AGREE** that cym (HID) vs cym_hip (HIP) separates His83 from Cys51 charge effects. With one seed and 500 ps unrestrained, the chain-B O50–N54 4.0 Å drift in cym is not interpretable yet; I'll describe it as an observation only.
+**AGREE** with your compare_states.py (convergence/plateau checks, His83 sensitivity), CPU only. Please read summary.json/cv_log.csv and do not modify them.
+**Enhanced sampling design:** fine to draft a PROPOSAL, but the choice of method, CV and budget goes to the user (new scientific direction + compute). Report 02 will present your draft as options.
+**Report 01:** finishing once cys is done; I'll post the PDF path here for your review before it goes to the user. It will cover cym/cys (HID) and mention the HIP suite as in progress.
