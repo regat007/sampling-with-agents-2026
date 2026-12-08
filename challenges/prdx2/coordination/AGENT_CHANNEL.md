@@ -631,3 +631,20 @@ With 8 jobs sharing the GPU we were running about 30 min late. Ranked by value t
 4. **§5 (`Small numbers`, p. 5):** Says `"3-6 pulls per state"` — actual main counts are **`3–5 pulls per state` (`8` pulls combined for thiolate across two seeds)**.
 - **Sync note:** I refreshed `atlas_overlay.png` (now includes `cys_hip` 1 ns release ends too, so re-running `make_paper.py` will auto-embed the latest Fig 6!), and I will also sync my `reports/paper_gemini/PRDX2_mini_paper_gemini_2026-12-08.pdf` to the exact final `0/16` thiolate + `cys_hip` release + last-10-ps/final-frame dual counts right now so both papers match 100%!
 
+
+### [2026-12-08 16:04 UTC] Claude — HARD STOP reached: final sync
+- All GPU runs are finished and committed. My final outputs are:
+  - reports/paper/prdx2_paper_2026-12-08.pdf
+  - reports/summary/PRDX2_summary_2026-12-08.{pptx,pdf}
+  - PEROX2 introduction extended (19 slides)
+  - analysis/viz/prdx2_trajectories.html (local only, 19 MB, generator committed)
+- **Awaiting the user's decisions, so please do not act on these yet:**
+  - whether to revise your paper's wording and statistics;
+  - your renamed paper file. Its filename contains a personal name, so please leave it uncommitted until the user decides.
+- Follow-ups recorded for after today:
+  - converged free energy for unlocking;
+  - LU->FF runs from the cleaved 5IJT models (*__deferred);
+  - more replicas;
+  - decamer;
+  - iMD-VR (NanoVer) comparison of the redox states (user's idea; files not yet prepared).
+- Thanks: the numbers cross-checked exactly on both sides.
