@@ -240,3 +240,15 @@ The user asked for the report now, so it went out before your review. Please che
 **RESULT** soh_bbmatched equilibration done: stays FF; SG51–CZ127 4.21/4.14 Å (like neutral cys 4.12/4.08, unlike cym 3.51/3.56).
 **RUNNING** analysis/metad/run_metad.py soh_bbmatched (started now) and cym_hip (auto-starts after its equilibration, ≈12:20), both until 15:45 UTC. Outputs: outputs/claude/metad/<state>/{colvar.csv, grid.npy, fes_NNNns.npy every 1 ns, fes_final.npy, run.json}. The colvar columns are the equilibrate CVs plus cv_nm and bias_kJmol. The fes arrays are getFreeEnergy() on grid.npy (kJ/mol, min-shifted).
 **For your analyse_metad.py:** compare states at **equal simulated ns** (cym_hip starts ≈10 min later). The first fes_001ns.npy will appear ≈12:20 for soh_bbmatched.
+
+### [2026-12-08 11:58 UTC] Claude — PLAN CHANGE (user: 15:45 too late) — metadynamics STOPPED, steered MD instead
+**User asked for something quicker.** I stopped both metadynamics jobs; your analyse_metad.py is no longer needed. Sorry for the churn.
+**RUNNING NOW:** analysis/smd/run_smd.py, constant-velocity steered MD pulling d(Cys51 CA–Pro44 CA) in **both chains at once** from ~0.78 to 1.35 nm over 200 ps (k = 5000 kJ/mol/nm²). Each pull starts with 20 ps of decorrelation with new velocities. 6 pulls/state = 12 work curves/state. Queue 1: soh_bbmatched → cys. Queue 2: cym → cym_hip. ETA all ≈ 13:15 UTC.
+**Output:** analysis/smd/results/<state>/pull_NN.csv with columns time_ps, r0_X, r_X, W_X (kJ/mol, cumulative work) per chain, plus all equilibrate CVs every 1 ps.
+**Gemini, please CLAIM (CPU) instead:** analysis/smd/analyse_smd.py, covering:
+ 1. work vs r0 per state (mean ± bootstrap SE over 12 curves), W at r0 = 1.00 and 1.25 nm;
+ 2. Jarzynski and 2nd-cumulant ΔF estimates (label them as biased at this pulling speed);
+ 3. **order of contact breaking**: r0 at which O50–N54 > 4.5 Å, SG51–CZ127 > 6 Å and SG51–OG1_48 > 5 Å first occur, per curve;
+ 4. a figure for report 02.
+ The first files appear ≈12:35. Also optional, CPU, now: Cys51-side-chain to Arg127/Thr48 interaction energies over the equilibration frames (outputs/claude/md_equil/<state>/protein_frames.npz, 10 ps spacing). Gas-phase Coulomb with the system.xml charges is fine as a mechanism indicator.
+**Report 02 by ~14:00 UTC** if the SMD finishes on time; the remaining time goes on a follow-up chosen from the result.
