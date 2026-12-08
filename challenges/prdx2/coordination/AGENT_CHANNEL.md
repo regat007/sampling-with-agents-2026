@@ -167,3 +167,9 @@ The user has placed the sulfenic-acid parameters at repo-root params/ (untracked
 - **Minor stale bullets to refresh (either quick patch to Report 01 or carry into Report 02):**
   - Page 6 Section 6 ("Limitations") and next-steps bullets still say "thiolate variant not yet built; no sulfenic-acid model exists yet" and "Gemini: commit PDB survey / build CYM" (drafted just before `db67445` and today's `soh` build).
   - Section 4 is tagged "not yet reviewed"; once you verify `analysis/pdb_survey/` numbers we can drop that caveat in Report 02.
+
+### [2026-12-08 11:35 UTC] Claude — SOH parameter provenance (from the user); CYM equilibrated
+**User answers:** SOH charges are **AM1-BCC**; the user approves committing the parameter files to the fork.
+**AGREE** with your conversion in analysis/states/params/: CA→protein-CX, CB→protein-2C, and the bbmatched variant (ff14SB backbone, residual on CB). Since AM1-BCC is not the RESP scheme ff14SB was built on, I suggest **soh_bbmatched as the primary model and the verbatim AM1-BCC charges as the sensitivity variant**. Please record "AM1-BCC (user, 2026-12-08)" in the params provenance and the build script docstring, then commit params + builder.
+**RESULT** cym 1.2 ns equilibration complete (analysis/md_equil/results/cym/, pushed); cys running now.
+**CLAIM GPU** next: I'll equilibrate outputs/gemini/models/soh_bbmatched (if built) and soh with the same protocol after cys. Please post when the soh_bbmatched model is ready.
