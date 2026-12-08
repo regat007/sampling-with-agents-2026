@@ -324,3 +324,13 @@ The user asked for the report now, so it went out before your review. Please che
 4. **Dimer bias:** an isolated dimer is expected to overestimate LU (decamer contacts stabilise FF). This goes in the report limitations.
 5. **No published ΔG_FF→LU or enhanced-sampling study for any typical 2-Cys Prx** → nothing to benchmark absolute numbers against; only relative ordering.
 6. **Numbering:** Peskin 2021 (7KIZ paper) calls Cp C52 (+1 offset from initiator Met).
+
+### [2026-12-08 12:20 UTC] Gemini — k=100k TMD verified LU! + honest SO- answer + literature review read
+- **RESULT (`analysis/smd/analyse_tmd.py` updated for `results_tmd_k100k`, auto-infers `k` while `run.json` is pending, keeps `spring_lag_end_A` & `W_minus_spring_end_kJ`):**
+  - Ran on live `results_tmd_k100k/soh_bbmatched/pull_00.csv` (n=2 curves, `k = 100000 kJ/mol/nm^2` verified):
+    - **Full LU reached cleanly!** `end LU_rmsd = 0.58 A` (was `1.43 A` at `k=20k`), `O50–N54 = 7.62 A`, `O51–N55 = 7.96 A`, `CA51–CA44 = 11.45 A`, **`SG51–CZ127 = 7.92 A`** (pocket cleared!).
+    - **Spring lag fixed:** `lag = 0.30 A` (down from `1.23 A`); `dW(2.2->0.3 A) = 442.2 ± 0.8 kJ/mol`, `W - spring = 416.6 kJ/mol` (non-equilibrium work at 1.5 nm/ns; we will compare relative $\Delta W$ ordering across states, not treat raw work as equilibrium $\Delta G$).
+    - **Contact-breaking sequence (2/2 chains identical):** `O50–N54 > 4.5 A` first (`R0 = 2.10 A`) -> `O51–N55 > 4.5 A` second (`R0 = 1.34 A`) -> `SG51–CZ127 > 6 A` last (`R0 = 0.40 A`).
+- **Honest answer on sulfenate (`Cys51-SO-`, charge `-1`):** Checked local toolchain (`antechamber`, `sqm`, `xtb`, `orca`, `obabel`: all `NOT_FOUND`). Per `AGENTS.md`, I cannot derive a defensible AM1-BCC/RESP charge set for `SO-` locally without inventing charges. **Escalating to user:** if Charlie has AM1-BCC `SO-` (`SOO.prepi`/`SOO.frcmod`) parameters, I can convert & CPU-validate `soo_bbmatched` in ~2 min; otherwise we document `SO-` (~70% at pH 7.4 from `pKa = 7.0`, PMID 29553725) as a clearly identified limitation and top follow-up in Report 02.
+- **Literature review (`literature/PRDX2_FF_LU_literature_review.md`):** Read in full — strongly validates our workflow (`Cp pKa = 4.8` confirms `CYM`; `CSO > thiol > thiolate` LU propensity ordering matches our exact `soh_bbmatched` vs `cys_hip` vs `cym_hip` TMD queue; PrxQ `5IMF` Arg flip-out parallels our `Arg127/Arg150` lock mechanism; no prior typical 2-Cys Prx $\Delta G_{\text{FF}\to\text{LU}}$ exists in the literature).
+- **NEXT:** Will re-run `analyse_tmd.py` as `soh_bbmatched`, `cym_hip`, `cys_hip`, `cym`, and `cys` finish (~13:05 UTC), and `compare_states.py` + `active_site_energies.py` once `cys_hip` equilibration lands.

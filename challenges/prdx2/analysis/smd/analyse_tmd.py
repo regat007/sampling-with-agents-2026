@@ -48,7 +48,7 @@ except ImportError:
 
 PRDX2 = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-RESULTS_DIR = HERE / "results_tmd"
+RESULTS_DIR = HERE / "results_tmd_k100k"
 FIG_DIR = HERE / "figures"
 
 KB_T = 0.00831446261815324 * 300.0  # 2.4943388 kJ/mol at 300 K
@@ -148,7 +148,18 @@ def analyze_state(state_dir: Path) -> dict | None:
     if not pull_files:
         return None
     run_meta = json.loads((state_dir / "run.json").read_text(encoding="utf-8")) if (state_dir / "run.json").is_file() else {}
-    k_tmd = float(run_meta.get("k_kJmol_nm2", 20000.0))
+    if "k_kJmol_nm2" in run_meta:
+        k_tmd = float(run_meta["k_kJmol_nm2"])
+    else:
+        # Infer k directly from pull_00.csv logged dW = -k * (R - R0) * dR0 (robust while run.json is pending)
+        with pull_files[0].open("r", encoding="utf-8", newline="") as h:
+            r0_rows = list(csv.DictReader(h))
+        c0 = next(c for c in ("A", "B", "E", "F") if f"R0_{c}" in r0_rows[0])
+        r0_arr = np.array([float(r[f"R0_{c0}"]) for r in r0_rows])
+        r_arr = np.array([float(r[f"R_{c0}"]) for r in r0_rows])
+        w_arr = np.array([float(r[f"W_{c0}"]) for r in r0_rows])
+        denom = -np.sum((r_arr[1:] - r0_arr[1:]) * np.diff(r0_arr))
+        k_tmd = round(float(w_arr[-1] / denom), 1) if abs(denom) > 1e-12 else 100000.0
 
     curves_record = []
     w_ex_grid, w_al_grid = [], []
@@ -404,8 +415,8 @@ def main():
     csv_path = HERE / "tmd_curves_table.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as h:
         w = csv.DictWriter(h, fieldnames=[
-            "state", "pull", "chain", "R_start_nm", "R_actual_end_nm",
-            "W_logged_final_kJ", "W_exact_final_kJ", "W_aligned_0p22_to_final_kJ",
+            "state", "pull", "chain", "R_start_nm", "R_actual_end_nm", "spring_lag_end_A", "spring_energy_end_kJ",
+            "W_logged_final_kJ", "W_exact_final_kJ", "W_minus_spring_end_kJ", "W_aligned_0p22_to_final_kJ",
             "brk_O50_N54_nm", "brk_O51_N55_nm", "brk_SG51_CZ127_nm", "brk_SG51_OG1_48_nm", "brk_CZ127_CZ150_nm",
             "end_local48_55_vs_LU_A", "end_O50_N54_A", "end_O51_N55_A", "end_SG51_CZ127_A", "end_CZ127_CZ150_A",
         ])
@@ -416,7 +427,9 @@ def main():
                 w.writerow({
                     "state": st_name, "pull": c["pull"], "chain": c["chain"],
                     "R_start_nm": c["R_start_nm"], "R_actual_end_nm": c["R_actual_end_nm"],
+                    "spring_lag_end_A": c["spring_lag_end_A"], "spring_energy_end_kJ": c["spring_energy_end_kJ"],
                     "W_logged_final_kJ": c["W_logged_final_kJ"], "W_exact_final_kJ": c["W_exact_final_kJ"],
+                    "W_minus_spring_end_kJ": c["W_minus_spring_end_kJ"],
                     "W_aligned_0p22_to_final_kJ": c["W_aligned_0p22_to_final_kJ"],
                     "brk_O50_N54_nm": c["breaks_R0_nm"]["O50_N54_gt_4p5A"],
                     "brk_O51_N55_nm": c["breaks_R0_nm"]["O51_N55_gt_4p5A"],
@@ -448,8 +461,10 @@ def main():
     for name, res in clean.items():
         sf = res["work_stats"]["final_R0_0p03nm"]["W_aligned_from_0p22nm"]
         es = res["end_state_LU_summary"]
+        lag_mean = float(np.mean([c["spring_lag_end_A"] for c in res["curves"]]))
+        w_nospr = float(np.mean([c["W_minus_spring_end_kJ"] for c in res["curves"]]))
         print(f"  {name:14s} (n={res['n_curves']:2d}) | dW(2.2->0.3A)={sf['mean_W_kJmol']:6.1f} +/- {sf['se_W_kJmol']:4.1f} kJ/mol "
-              f"| Jarz={sf['deltaF_jarzynski_biased_kJmol']:6.1f} (Neff={sf['jarzynski_N_eff']:.2f}) "
+              f"| W-spr={w_nospr:6.1f} | lag={lag_mean:4.2f} A | Jarz={sf['deltaF_jarzynski_biased_kJmol']:6.1f} (Neff={sf['jarzynski_N_eff']:.2f}) "
               f"| end LU_rmsd={es.get('local48_55_vs_LU_A',{}).get('mean')} A, O50-N54={es.get('O50_N54_A',{}).get('mean')} A, "
               f"SG51-CZ127={es.get('SG51_CZ127_A',{}).get('mean')} A")
 
