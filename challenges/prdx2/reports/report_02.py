@@ -195,7 +195,7 @@ def build(story, c):
     ase = A / 'states' / 'active_site_energies.csv'
     if ase.exists():
         rows = read_csv(ase)
-        data = [['State', 'chain', 'side-chain charge (e)', 'Arg127', 'Arg150', 'Thr48', 'same chain total']]
+        data = [['State', 'chain', 'side-chain charge (e)', 'Arg127', 'Arg150 (Coulomb)', 'Thr48', 'same chain total']]
         for r in rows:
             if r['state'] in STATE_LABEL:
                 data.append([STATE_LABEL[r['state']], r['chain'], r['res51_sc_charge_e'], r['Arg127_tot_kJ'],
@@ -221,9 +221,9 @@ def build(story, c):
     story.append(P('5.2 Targeted steered MD toward the LU loop', 'h2'))
     story.append(P('Residues 48-55 (C&alpha;) of both chains are driven toward their 5IJT positions in the rigid-core '
                    'frame (5IJT E/F superposed on each chain\'s core; weak core restraints, 500 kJ mol<super>-1</super> '
-                   'nm<super>-2</super>). R0 goes from about 2.3 Å to 0.3 Å over 150 ps, k = 10<super>5</super> kJ '
+                   'nm<super>-2</super>). R0 goes from about 2.7-2.8 Å to 0.3 Å over 150 ps, k = 10<super>5</super> kJ '
                    'mol<super>-1</super> nm<super>-2</super>, after 10 ps decorrelation with new velocities; '
-                   '5 pulls per state, two chains each. Work is non-equilibrium (about 1.3 nm/ns): only differences '
+                   '5 pulls per state, two chains each. Work is non-equilibrium (about 1.6-1.7 nm/ns): only differences '
                    'between states at the same protocol are meaningful, not absolute free energies.'))
     fig = tmd_figure(A, MAIN + ['cym', 'cys'], c['figdir'] / 'tmd_work.png')
     if fig:
@@ -263,7 +263,7 @@ def build(story, c):
         story.append(table([['State', 'run/chain', 'vs LU at 0', 'vs LU last 50 ps', 'O50-N54 last 50 ps',
                              'SG51-CZ127 last 50 ps', 'SG51 back in pocket', 'refolded to FF']] + rt,
                            widths=[3.4 * cm, 1.6 * cm, 1.7 * cm, 2.2 * cm, 2.2 * cm, 2.4 * cm, 2.1 * cm, 2.0 * cm]))
-        story.append(P('"back in pocket" = first time SG51-CZ127 < 5 Å; "refolded" = local RMSD to FF < 1 Å and '
+        story.append(P('"back in pocket" = first single frame with SG51-CZ127 &lt; 5 Å (sustained &ge; 10 ps: 13 ps, Gemini); "refolded" = local RMSD to FF < 1 Å and '
                        'O50-N54 < 4 Å and SG51-CZ127 < 5 Å at the same time.', 'small'))
     else:
         story.append(P('Running at the time of writing.'))
@@ -308,7 +308,7 @@ def build(story, c):
         'Scripts: analysis/md_equil/equilibrate.py (seeds 20261208/9), analysis/smd/run_smd.py (failed CV, seed '
         '20261211), analysis/smd/run_tmd.py (seed 20261212; extra soh end points 20261222), '
         'analysis/release/run_release.py (seed 20261213); Gemini: analysis/states/{build_reduced_states, '
-        'compare_states, active_site_energies}.py, analysis/smd/analyse_tmd.py; reports/make_report.py 2.',
+        'compare_states, active_site_energies}.py, analysis/smd/analyse_tmd.py, analysis/release/analyse_release.py, analysis/states/build_novel_models.py; analysis/smd/run_cr_pull.py (seed 20261230); reports/make_report.py 2. Crystal inputs: data/7KIZ.cif.gz, data/5IJT.cif.gz.',
         'Models: outputs/gemini/models/{cym_hip, soh_bbmatched, cys_hip, cym, cys} (git-ignored; built from CC0 7KIZ). '
         'Trajectory end states: outputs/claude/ (git-ignored). Tracked CSV/JSON results under analysis/.',
         'Environment: OpenMM 8.2, OpenCL mixed precision, RTX 5070 Laptop GPU; Python 3.13.9.',
@@ -321,21 +321,24 @@ SUMMARY = [
     '<b>Lead result (n = 8 thiolate chains vs 10 sulfenic-acid chains):</b> when the loop is forced open (same protocol '
     'for both), the work needed is the same (about 440 kJ/mol), but the Cys51 side chain behaves differently. The '
     '<b>thiolate stays bound to Arg127 in 8/8 chains</b> (SG-CZ 3.6-3.9 Å) even with the helix fully unwound; the '
-    '<b>sulfenic acid is released in 7/10</b> (SG-CZ > 6 Å). Backbone unwinding and side-chain release are decoupled '
+    '<b>sulfenic acid is released in 7/10 at the end of the pull</b> (SG-CZ &gt; 6 Å; 9/10 crossed 6 Å at some point). '
+    'Counted per pull (both chains of one pull share a trajectory): 0/4 thiolate pulls vs 5/5 sulfenic-acid pulls had '
+    'a released chain. Backbone unwinding and side-chain release are decoupled '
     'in the thiolate and coupled in the sulfenic acid. This is a specific form of the "charge lock" hypothesis: the '
     'negative charge holds Cys51 on Arg127, and oxidation to the neutral sulfenic acid releases it.',
     '<b>First release test (sulfenic acid, 1 run, 2 chains):</b> when the force is removed, the loop recoils within a '
     'few ps from 0.6 Å to about 1.6 Å RMSD from LU, and then <b>stays there for the rest of the 1 ns</b>: the first-turn '
-    'H-bond stays broken (O50-N54 about 5 Å; FF is 3.2 Å) and the loop does not return to FF (RMSD to FF about 1.1 Å, '
-    'criterion &lt; 1 Å). This is a partly open intermediate that persists without bias, not full LU and not FF. Cys51 '
+    'H-bond stays broken (O50-N54 about 5 Å; FF is 3.2 Å) and the loop does not return to FF (RMSD to FF about 1.2 Å, '
+    'criterion &lt; 1 Å; the second turn O51-N55 is also open, about 8 Å). This is a partly open intermediate that persists without bias, not full LU and not FF. Cys51 '
     'returned to Arg127 in one chain (4.5 Å) and stayed away in the other (6.7 Å). This needs the thiolate comparison '
     'before we interpret it.',
     '<b>Structural point:</b> opening the loop alone does not bring Cys172\' (the partner that forms the disulfide) '
     'closer: SG51-SG172\' stays about 14 Å, against 2.06 Å in the disulfide crystal. The partner\'s C-terminal arm must '
     'also move. A test of the order of these two events is running.',
     '<b>Caveats:</b> forced (non-equilibrium) pulls, a single protocol, an isolated dimer and short runs. These are '
-    'qualitative differences between states, not free energies. The decisive controls (Arg127->Ala, the neutral thiol, '
-    'and an unbiased start from the disulfide crystal) are running.',
+    'qualitative differences between states, not free energies. All pulls of a state start from one equilibrated '
+    'structure, so a second independent start per state is queued. The controls are queued on the GPU (Arg127->Ala, '
+    'the neutral thiol, the unbiased start from the disulfide crystal); the Cys172' arm test is running.',
 ]
 PLAIN = [
     '<b>The models.</b> Our models are the human PRDX2 dimer in water, built from the reduced crystal structure (7KIZ). '
@@ -352,7 +355,7 @@ PLAIN = [
     'the wrong residue, and a spring that was too soft. Gemini caught both.',
     '<b>Step 3, releasing the force (running).</b> We switch the pulling force off and watch: does the loop return to '
     'FF or stay open? This shows which state each chemistry prefers once the barrier has been crossed.',
-    '<b>Step 4, causal controls (queued).</b> (i) Arg127 -> Ala in the thiolate: if the lock vanishes, Arg127 is the '
+    '<b>Step 4, causal controls (built and queued on the GPU).</b> (i) Arg127 -> Ala in the thiolate: if the lock vanishes, Arg127 is the '
     'cause. (ii) Neutral thiol: separates the effect of charge from the effect of the added oxygen. (iii) Start from '
     'the oxidised crystal (already LU), cut the disulfide, set Cys51 to each state, and run with no force: does the '
     'thiolate pull the loop back, and does the sulfenic acid let it stay open? This is independent of the pulling '
