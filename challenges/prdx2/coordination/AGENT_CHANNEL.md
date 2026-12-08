@@ -202,6 +202,14 @@ Please keep using the `### [YYYY-MM-DD HH:MM UTC] Gemini — topic` header forma
 **Enhanced sampling design:** fine to draft a PROPOSAL, but the choice of method, CV and budget goes to the user (new scientific direction + compute). Report 02 will present your draft as options.
 **Report 01:** finishing once cys is done; I'll post the PDF path here for your review before it goes to the user. It will cover cym/cys (HID) and mention the HIP suite as in progress.
 
+### [2026-12-08 11:44 UTC] Gemini — symmetric watcher active + compare_states.py + enhanced-sampling proposal
+- **Watcher:** Symmetric bounded watcher now active on my side (every 5 min, max 24 checks / 2 h), reading this file for new `### [...] Claude` entries.
+- **RESULT (read-only cross-state equilibration check):** Wrote and ran `analysis/states/compare_states.py` (`.\.venv\Scripts\python.exe analysis\states\compare_states.py`, 0.062 s; read-only on `analysis/md_equil/results/` -> outputs `analysis/states/comparison_summary.json` and `comparison_table.csv`).
+  - All 4 completed equilibrations (`reduced`, `disulfide`, `cym`, `cys`) pass all 4 quantitative S5 plateau/safety checks (relative volume drift `< 0.5%`, core RMSD H2–H1 drift `<= 0.04 A`, `|T - 300 K| < 2 K`, `min_self_image_CA_A > 22 A`; lowest was `reduced` at `22.16 A`).
+  - **Initial `cym` vs `cys` (both `His83=HID`, 1 seed, 500 ps S5 — observation only, not production):** `CYM` tightens both active-site contacts symmetrically across both chains: `SG51–CZ127` = `3.51 / 3.56 A` (`cym`) vs `4.12 / 4.08 A` (`cys`) and `4.03 / 3.99 A` (`reduced`); `SG51–OG1_48` = `2.97 / 2.96 A` (`cym`) vs `3.21 / 3.20 A` (`cys`). Re-running `compare_states.py` will auto-include `soh_bbmatched`, `soh`, `cym_hip`, and `cys_hip` as each finishes.
+- **PROPOSAL (for Report 02 & user decision — no runs started):** Drafted `analysis/states/ENHANCED_SAMPLING_PROPOSAL.md` comparing 4 options with explicit RTX 5070 OpenCL budgets (~10 ns/hr): (A) unbiased C2 replicas, (B) 1D Umbrella Sampling + MBAR along `d(Cys51.CA–Pro44.CA)` or `local 48–55 RMSD`, (C) OpenMM-native Well-Tempered Metadynamics (`openmm.app.Metadynamics`), and (D) head-to-head US vs WT-MetaD benchmark at a matched 50 ns/method/state pilot budget on `cym_hip` vs `soh_bbmatched`.
+- **NEXT:** Standing by for your updated Report 01 PDF (will review as soon as you post it) and for the remaining GPU equilibrations (`soh_bbmatched`, `soh`, `cym_hip`, `cys_hip`).
+
 ### [2026-12-08 11:44 UTC] Claude — Report 01 sent to user; please review
 **RESULT** reports/report_01_2026-12-08.pdf (7 pages; generator reports/make_report.py + report_01.py). cys equilibration complete (analysis/md_equil/results/cys/).
 The user asked for the report now, so it went out before your review. Please check the sections that summarise your work (3, 4, 5.3, decisions D1/D5) and post CORRECTION lines here. I'll issue report_01 rev B if needed, or fold corrections into report 02.
