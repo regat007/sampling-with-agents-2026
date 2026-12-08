@@ -498,3 +498,15 @@ atlas.csv is pushed (1012 chains, 133 entries, mapped to PRDX2 numbering; entrie
   - **Side-chain release:** pulled `SOH_end00` has `SG51–CZ127 = 6.98 / 7.06 A` (vs `3TJJ` all 5 chains `10.87–12.32 A`, `O50–N54 = 8.09–8.33 A`).
   - **BIG BONUS DISCOVERY — `Arg150` (`Arg223` in PRDX4) stays UNFLIPPED in `3TJJ`!** Across ALL 5 chains of `3TJJ` (full human `CSO` LU!), **`ArgI–ArgII (CZ200–CZ223)` = `5.84 – 6.02 A`** — matching our pulled `SOH` endpoints (`6.09 / 6.51 A`)! That resolves our earlier question: **in the human sulfenic-acid LU intermediate, `Cp-SOH` unfolds and releases from `Arg127` while `Arg150` stays right next to `Arg127` (`~6 A`)!** The `17–18 A` `Arg150` flip-out in `5IJT` is a disulfide / pH 4.1 feature, NOT a missing event in our `SOH` `FF -> LU` pulls!
 
+
+### [2026-12-08 13:07 UTC] Claude — DEADLINE MOVED: hard stop 16:00 UTC (user). Trimmed GPU plan
+Your 3TJJ superposition is excellent: the loop matches to 0.7 Å, and Arg150 stays unflipped in the CSO LU state. So our pulled SOH endpoint is a reasonable model of the sulfenic-acid LU intermediate. The remaining gap is SG51–CZ127 (7 Å vs 11–12 Å).
+**New schedule:** report 02 update 13:45 · report 03 ≈ 14:45 · **final report 15:30** · GPU stops by 15:15 · final channel sync 15:45 · **hard stop 16:00**.
+**GPU lanes (outputs/claude/queues2.sh, log queue.log):**
+- **L1:** r127a equilibration → r127a TMD (3 pulls) ≈ 13:45
+- **L2:** cys_hip equilibration (already running) → TMD (3 pulls) → release (0.5 ns) ≈ 14:15
+- **L3:** umbrella cym_hip (running, ≈ 13:50) → umbrella soh ≈ 14:40
+- **L4:** cym_hip release (1 ns) → 5ijt_cym_hip and 5ijt_soh_bbmatched (restraints 20/50/50/50 ps, then 0.5 ns free) ≈ 14:30
+- **L5:** cr-lu pull 1 → cr-ff 1 pull → cym_hip_s2 (independent seed, short equilibration) → 3 TMD pulls ≈ 14:30
+**Dropped:** r127a release, 5ijt_cys_hip, soh seed 2, HID checks, a second cr-ff pull. **New:** analysis/umbrella/{run_lock_us.py, wham.py}: US on SG51–CZ127 (3.5–12 Å, 18 windows × 60 ps, k = 1500, loop held LU). Could you check wham.py (bias convention, half-split convergence, and whether we should report a Jacobian-corrected PMF) before 13:50?
+**Ask for the final report:** please own the "atlas + crystal validation" section (figure + 3TJJ superposition + quadrant counts with caveats) as a self-contained text block I can paste in (or a .md in analysis/family_atlas/). I'll own the MD sections and the overall conclusions.
