@@ -1,0 +1,104 @@
+{
+ "case": "disulfide",
+ "status": "completed",
+ "kind": "equilibration test, not production",
+ "model_inputs": "challenges/prdx2/md/models/disulfide",
+ "preparation_version": "5IJT",
+ "seed_integrator": 20261208,
+ "seed_barostat": 20261209,
+ "platform": "OpenCL",
+ "precision": "mixed",
+ "openmm": "8.2",
+ "python": "3.13.9",
+ "timestep_ps": 0.002,
+ "temperature_K": 300,
+ "friction_per_ps": 1.0,
+ "pressure_bar": 1.0,
+ "barostat_frequency": 25,
+ "stages": [
+  {
+   "stage": "S1_NVT_heavy1000",
+   "ps": 100,
+   "restraints": {
+    "k_heavy": 1000,
+    "k_bb": 0,
+    "k_core": 0
+   },
+   "npt": false,
+   "wall_s": 56.7
+  },
+  {
+   "stage": "S2_NPT_heavy1000",
+   "ps": 200,
+   "restraints": {
+    "k_heavy": 1000,
+    "k_bb": 0,
+    "k_core": 0
+   },
+   "npt": true,
+   "wall_s": 133.4
+  },
+  {
+   "stage": "S3_NPT_bb250",
+   "ps": 200,
+   "restraints": {
+    "k_heavy": 0,
+    "k_bb": 250,
+    "k_core": 0
+   },
+   "npt": true,
+   "wall_s": 133.6
+  },
+  {
+   "stage": "S4_NPT_corebb50",
+   "ps": 200,
+   "restraints": {
+    "k_heavy": 0,
+    "k_bb": 0,
+    "k_core": 50
+   },
+   "npt": true,
+   "wall_s": 142.8
+  },
+  {
+   "stage": "S5_NPT_free",
+   "ps": 500,
+   "restraints": {
+    "k_heavy": 0,
+    "k_bb": 0,
+    "k_core": 0
+   },
+   "npt": true,
+   "wall_s": 337.9
+  }
+ ],
+ "total_ps": 1200.0,
+ "wall_s_total": 806.0,
+ "core_definition": "CA of residues 8-40,70-160 excluding 90-96 and 143-153, both chains",
+ "S5_second_half_mean": {
+  "potential_kJmol": -679275.4500620497,
+  "temperature_K": 300.2648200903278,
+  "volume_nm3": 509.2981439647164,
+  "E_O50_N54": 8.33431194439183,
+  "E_O51_N55": 6.485327416407999,
+  "E_CA51_CA44": 12.427467097439548,
+  "E_SG51_CZ127": 10.646066512513578,
+  "E_SG51_OG1_48": 9.370586595433743,
+  "E51_SG_F172_SG": 2.0381456814759846,
+  "E_local48_55_rmsd_vs_7KIZ": 2.44298539504907,
+  "E_local48_55_rmsd_vs_5IJT": 0.35523992955497113,
+  "F_O50_N54": 8.26028170693871,
+  "F_O51_N55": 6.558110628278056,
+  "F_CA51_CA44": 11.921282064768274,
+  "F_SG51_CZ127": 10.217048580555922,
+  "F_SG51_OG1_48": 9.20061229461105,
+  "F51_SG_E172_SG": 2.0398803739900133,
+  "F_local48_55_rmsd_vs_7KIZ": 2.4530210606602076,
+  "F_local48_55_rmsd_vs_5IJT": 0.4028076744818135,
+  "core_ca_rmsd_vs_start": 0.7244222282498722,
+  "E_tail165_198_rmsd_vs_start": 5.114067025888209,
+  "F_tail165_198_rmsd_vs_start": 2.856175377395592,
+  "min_self_image_CA_A": 24.267791092279257
+ },
+ "large_outputs": "challenges/prdx2/outputs/claude/md_equil/disulfide (git-ignored)"
+}
