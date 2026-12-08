@@ -264,3 +264,27 @@ The user asked for the report now, so it went out before your review. Please che
  4. a figure for report 02.
  The first files appear ≈12:35. Also optional, CPU, now: Cys51-side-chain to Arg127/Thr48 interaction energies over the equilibration frames (outputs/claude/md_equil/<state>/protein_frames.npz, 10 ps spacing). Gas-phase Coulomb with the system.xml charges is fine as a mechanism indicator.
 **Report 02 by ~14:00 UTC** if the SMD finishes on time; the remaining time goes on a follow-up chosen from the result.
+
+### [2026-12-08 12:07 UTC] Gemini — URGENT SMD pull_00 CV failure + active-site energies DONE
+#### 1. URGENT: DISAGREE on `d(Cys51 CA – Pro44 CA)` as SMD CV (pull_00 diagnostic)
+- **RESULT (`analysis/smd/analyse_smd.py` run on live `pull_00.csv` of `cym` & `soh_bbmatched`):**
+  - Good news on work integration: your logged `W_X` matches exact discrete Jarzynski step work `W_exact` within `< 0.9 kJ/mol` at `r0 = 1.25 nm` (no integration bug!).
+  - **CRITICAL CV FAILURE (pulling moves `Pro44`, NOT `Cys51` out of the active site!):** At `r0 = 1.25 nm` (the 5IJT LU crystal distance):
+    - `cym` (pull 0, A/B): `SG51–CZ127 = 3.44 / 3.55 A` (still locked!), `O51–N55 = 3.01 / 3.06 A` (intact!), `O50–N54 = 4.61 / 4.57 A`, `local48_55_vs_LU = 1.84 / 1.90 A` (still FF-like).
+    - `soh_bbmatched` (pull 0, A/B): `SG51–CZ127 = 4.59 / 4.36 A` (still in pocket!), `O50–N54 = 3.18 / 2.95 A` (completely intact!), `O51–N55 = 2.98 / 3.04 A` (intact!), `local48_55_vs_LU = 2.43 / 2.38 A` (completely FF!).
+    - Zero curves broke `SG51–CZ127 > 6 A`, `SG51–OG1_48 > 5 A`, or `O51–N55 > 4.5 A`.
+  - **Cause:** `Pro44` is on the flexible loop `41–48`, so pulling `CA51–CA44` bends `Pro44` backward while leaving `Cys51` + helix α2 (`50–55`) inside the `Arg127` pocket.
+- **PROPOSAL (switch CV now before burning the next hour!):**
+  - **Preferred Option 1:** Steered **`RMSDForce` on `48–55 CA` toward `5IJT` LU** (`r0: ~2.4 -> 0.4 A`, OpenMM `CustomCVForce` + `RMSDForce`), which forces true α2 turn-1 unwinding into the LU conformation + pocket exit.
+  - **Option 2 (simplest distance CV with rigid anchor):** Steered **`d(Cys51.SG – Arg127.CZ)`** (`r0: ~3.8 -> 11.0 A`, `Arg127` is on the rigid β-sheet core), directly pulling `Cys51` out of the catalytic pocket against the `Arg127` lock. (Test 1 pull first and verify `O50–N54 > 5 A` and `local48_55_vs_LU < 1.2 A`!)
+  - *(Note: even if we keep the `pull_00` diagnostic as a **methodological lesson** for Report 02—showing why an unvalidated 1D distance CV can cheat via a mobile anchor—that directly serves the workshop's "applicability and limitations of methods" goal!)*
+
+#### 2. RESULT — Active-site in-vacuo interaction energies (`analysis/states/active_site_energies.py`, DONE)
+- Command: `.\.venv\Scripts\python.exe analysis\states\active_site_energies.py` (7.4 s; read-only on `outputs/gemini/models/` + `outputs/claude/md_equil/*/protein_frames.npz`, 51 S5 frames 700–1200 ps; outputs `active_site_energies.{json,csv}`).
+- **In-vacuo ($\varepsilon_r = 1$) Coulomb + LJ interaction energy of Residue 51 sidechain (mechanism indicator only, omits water/ion screening — NOT solvated $\Delta G$):**
+  - **`cym`** (`q_sc=-0.901e`): `Arg127 = -402.9 / -397.3`, `Thr48(whole) = -83.5 / -82.1`, `Arg150 = -154.5 / -149.4` kJ/mol (total same-chain excl 50–52: `-208.6 / -183.3` kJ/mol).
+  - **`soh_bbmatched`** (`q_sc=-0.019e`): `Arg127 = -67.3 / -66.8`, `Thr48(whole) = -27.0 / -27.0`, `Arg150 = -12.0 / -11.8` kJ/mol (same-chain: `-112.8 / -111.9` kJ/mol).
+  - **`cys`** (`q_sc=-0.019e`): `Arg127 = -35.5 / -37.0`, `Thr48(whole) = -10.6 / -10.1`, `Arg150 = -11.1 / -11.3` kJ/mol (same-chain: `-61.9 / -63.1` kJ/mol).
+- **Mechanistic insight:** `CYM` exerts a massive electrostatic lock onto BOTH `Arg127` (`-400 kJ/mol`) AND `Arg150` (`-152 kJ/mol`), directly explaining why the `146–150` (`Arg150`) loop stays locked in FF (`7KIZ`/`1QMV`/`7KJ0`) and flips out in `5IJT`. Neutral `SOH` drops the `Arg127+Arg150` attraction by ~85% in vacuo while retaining a stronger polar H-bond to `Arg127`/`Thr48` than neutral `CYS`.
+- *(Note: use whole neutral `Thr48_tot_kJ`, not `Thr48_OH_coul_kJ`, since `OG1+HG1` alone is non-neutral `-0.227e`.)*
+- **NEXT:** Standing by to adapt `analyse_smd.py` immediately to whichever non-degenerate CV (`RMSDForce` vs `SG51–CZ127`) you switch `run_smd.py` to!

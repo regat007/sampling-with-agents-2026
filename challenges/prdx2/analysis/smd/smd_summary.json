@@ -1,0 +1,448 @@
+{
+  "provenance": {
+    "generated_at_utc": "2026-12-08T12:05:06.998820Z",
+    "script": "challenges/prdx2/analysis/smd/analyse_smd.py",
+    "python": "3.13.9",
+    "runtime_seconds": 0.332,
+    "figure": "challenges/prdx2/analysis/smd/figures/smd_summary.png",
+    "work_note": "Both Claude's logged right-endpoint W_X and exact discrete Jarzynski step work W_exact = sum 0.5*k*[(r_b - r0_{b+1})^2 - (r_b - r0_b)^2] are reported, plus aligned work from r0=0.82 nm to eliminate r_start differences."
+  },
+  "states": {
+    "cym": {
+      "state": "cym",
+      "n_pulls": 1,
+      "n_curves": 2,
+      "k_kJmol_nm2": 5000.0,
+      "pull_ps": 200.0,
+      "r_start_mean_nm": 0.7867,
+      "work_stats": {
+        "r0_1p00_nm": {
+          "W_logged": {
+            "n_curves": 2,
+            "mean_W_kJmol": 45.2,
+            "se_W_kJmol": 15.12,
+            "std_W_kJmol": 21.39,
+            "min_W_kJmol": 30.08,
+            "max_W_kJmol": 60.33,
+            "deltaF_jarzynski_biased_kJmol": 31.81,
+            "deltaF_cumulant2_biased_kJmol": -46.51,
+            "dissipated_work_cum2_kJmol": 91.71,
+            "jarzynski_N_eff": 1.0,
+            "bias_warning": "Non-equilibrium upper-bound estimate at ~2.85 nm/ns; biased when W_diss >> kBT or N_eff ~ 1."
+          },
+          "W_exact_step": {
+            "n_curves": 2,
+            "mean_W_kJmol": 45.47,
+            "se_W_kJmol": 15.11,
+            "std_W_kJmol": 21.36,
+            "min_W_kJmol": 30.36,
+            "max_W_kJmol": 60.57,
+            "deltaF_jarzynski_biased_kJmol": 32.09,
+            "deltaF_cumulant2_biased_kJmol": -46.01,
+            "dissipated_work_cum2_kJmol": 91.47,
+            "jarzynski_N_eff": 1.0,
+            "bias_warning": "Non-equilibrium upper-bound estimate at ~2.85 nm/ns; biased when W_diss >> kBT or N_eff ~ 1."
+          },
+          "W_aligned_from_0p82nm": {
+            "n_curves": 2,
+            "mean_W_kJmol": 42.46,
+            "se_W_kJmol": 12.1,
+            "std_W_kJmol": 17.11,
+            "min_W_kJmol": 30.36,
+            "max_W_kJmol": 54.56,
+            "deltaF_jarzynski_biased_kJmol": 32.09,
+            "deltaF_cumulant2_biased_kJmol": -16.24,
+            "dissipated_work_cum2_kJmol": 58.7,
+            "jarzynski_N_eff": 1.0,
+            "bias_warning": "Non-equilibrium upper-bound estimate at ~2.85 nm/ns; biased when W_diss >> kBT or N_eff ~ 1."
+          }
+        },
+        "r0_1p25_nm": {
+          "W_logged": {
+            "n_curves": 2,
+            "mean_W_kJmol": 164.99,
+            "se_W_kJmol": 11.22,
+            "std_W_kJmol": 15.87,
+            "min_W_kJmol": 153.77,
+            "max_W_kJmol": 176.21,
+            "deltaF_jarzynski_biased_kJmol": 155.5,
+            "deltaF_cumulant2_biased_kJmol": 114.52,
+            "dissipated_work_cum2_kJmol": 50.47,
+            "jarzynski_N_eff": 1.0,
+            "bias_warning": "Non-equilibrium upper-bound estimate at ~2.85 nm/ns; biased when W_diss >> kBT or N_eff ~ 1."
+          },
+          "W_exact_step": {
+            "n_curves": 2,
+            "mean_W_kJmol": 165.62,
+            "se_W_kJmol": 11.45,
+            "std_W_kJmol": 16.2,
+            "min_W_kJmol": 154.16,
+            "max_W_kJmol": 177.07,
+            "deltaF_jarzynski_biased_kJmol": 155.89,
+            "deltaF_cumulant2_biased_kJmol": 113.01,
+            "dissipated_work_cum2_kJmol": 52.61,
+            "jarzynski_N_eff": 1.0,
+            "bias_warning": "Non-equilibrium upper-bound estimate at ~2.85 nm/ns; biased when W_diss >> kBT or N_eff ~ 1."
+          },
+          "W_aligned_from_0p82nm": {
+            "n_curves": 2,
+            "mean_W_kJmol": 162.61,
+            "se_W_kJmol": 8.45,
+            "std_W_kJmol": 11.94,
+            "min_W_kJmol": 154.16,
+            "max_W_kJmol": 171.05,
+            "deltaF_jarzynski_biased_kJmol": 155.89,
+            "deltaF_cumulant2_biased_kJmol": 134.01,
+            "dissipated_work_cum2_kJmol": 28.59,
+            "jarzynski_N_eff": 1.0,
+            "bias_warning": "Non-equilibrium upper-bound estimate at ~2.85 nm/ns; biased when W_diss >> kBT or N_eff ~ 1."
+          }
+        }
+      },
+      "contact_breaking_r0_nm": {
+        "O50_N54_gt_4p5A": {
+          "n_broken": 2,
+          "n_total": 2,
+          "mean_r0_nm": 1.0028,
+          "sd_r0_nm": 0.1825,
+          "median_r0_nm": 1.0028
+        },
+        "O51_N55_gt_4p5A": {
+          "n_broken": 0,
+          "n_total": 2,
+          "mean_r0_nm": null,
+          "sd_r0_nm": null,
+          "median_r0_nm": null
+        },
+        "SG51_CZ127_gt_6A": {
+          "n_broken": 0,
+          "n_total": 2,
+          "mean_r0_nm": null,
+          "sd_r0_nm": null,
+          "median_r0_nm": null
+        },
+        "SG51_OG1_48_gt_5A": {
+          "n_broken": 0,
+          "n_total": 2,
+          "mean_r0_nm": null,
+          "sd_r0_nm": null,
+          "median_r0_nm": null
+        }
+      },
+      "breaking_order_counts": {
+        "O50_N54_before_SG51_CZ127": {
+          "n_k1_before_k2": 0,
+          "n_both_broken": 0
+        },
+        "SG51_OG1_48_before_SG51_CZ127": {
+          "n_k1_before_k2": 0,
+          "n_both_broken": 0
+        },
+        "O50_N54_before_O51_N55": {
+          "n_k1_before_k2": 0,
+          "n_both_broken": 0
+        }
+      },
+      "lu_likeness_at_1p25nm": {
+        "local48_55_vs_LU_A": {
+          "mean": 1.868,
+          "sd": 0.04
+        },
+        "local48_55_vs_FF_A": {
+          "mean": 1.105,
+          "sd": 0.028
+        },
+        "O50_N54_A": {
+          "mean": 4.589,
+          "sd": 0.028
+        },
+        "O51_N55_A": {
+          "mean": 3.033,
+          "sd": 0.04
+        },
+        "SG51_CZ127_A": {
+          "mean": 3.494,
+          "sd": 0.071
+        },
+        "CZ127_CZ150_A": {
+          "mean": 5.908,
+          "sd": 0.218
+        }
+      },
+      "curves": [
+        {
+          "state": "cym",
+          "pull": 0,
+          "chain": "A",
+          "r_start_nm": 0.744,
+          "r_end_nm": 1.35,
+          "W_logged_1p00_kJ": 60.33,
+          "W_logged_1p25_kJ": 176.21,
+          "W_exact_1p00_kJ": 60.57,
+          "W_exact_1p25_kJ": 177.07,
+          "W_aligned_0p82_to_1p00_kJ": 54.56,
+          "W_aligned_0p82_to_1p25_kJ": 171.05,
+          "breaks_r0_nm": {
+            "O50_N54_gt_4p5A": 1.1318,
+            "O51_N55_gt_4p5A": null,
+            "SG51_CZ127_gt_6A": null,
+            "SG51_OG1_48_gt_5A": null
+          },
+          "state_at_r0_1p25nm": {
+            "local48_55_vs_LU_A": 1.84,
+            "local48_55_vs_FF_A": 1.085,
+            "O50_N54_A": 4.609,
+            "O51_N55_A": 3.005,
+            "SG51_CZ127_A": 3.444,
+            "CZ127_CZ150_A": 5.754
+          }
+        },
+        {
+          "state": "cym",
+          "pull": 0,
+          "chain": "B",
+          "r_start_nm": 0.8294,
+          "r_end_nm": 1.35,
+          "W_logged_1p00_kJ": 30.08,
+          "W_logged_1p25_kJ": 153.77,
+          "W_exact_1p00_kJ": 30.36,
+          "W_exact_1p25_kJ": 154.16,
+          "W_aligned_0p82_to_1p00_kJ": 30.36,
+          "W_aligned_0p82_to_1p25_kJ": 154.16,
+          "breaks_r0_nm": {
+            "O50_N54_gt_4p5A": 0.8737,
+            "O51_N55_gt_4p5A": null,
+            "SG51_CZ127_gt_6A": null,
+            "SG51_OG1_48_gt_5A": null
+          },
+          "state_at_r0_1p25nm": {
+            "local48_55_vs_LU_A": 1.896,
+            "local48_55_vs_FF_A": 1.125,
+            "O50_N54_A": 4.569,
+            "O51_N55_A": 3.061,
+            "SG51_CZ127_A": 3.545,
+            "CZ127_CZ150_A": 6.062
+          }
+        }
+      ]
+    },
+    "soh_bbmatched": {
+      "state": "soh_bbmatched",
+      "n_pulls": 1,
+      "n_curves": 2,
+      "k_kJmol_nm2": 5000.0,
+      "pull_ps": 200.0,
+      "r_start_mean_nm": 0.8478,
+      "work_stats": {
+        "r0_1p00_nm": {
+          "W_logged": {
+            "n_curves": 2,
+            "mean_W_kJmol": 30.58,
+            "se_W_kJmol": 4.56,
+            "std_W_kJmol": 6.45,
+            "min_W_kJmol": 26.02,
+            "max_W_kJmol": 35.14,
+            "deltaF_jarzynski_biased_kJmol": 27.69,
+            "deltaF_cumulant2_biased_kJmol": 22.24,
+            "dissipated_work_cum2_kJmol": 8.34,
+            "jarzynski_N_eff": 1.05,
+            "bias_warning": "Non-equilibrium upper-bound estimate at ~2.85 nm/ns; biased when W_diss >> kBT or N_eff ~ 1."
+          },
+          "W_exact_step": {
+            "n_curves": 2,
+            "mean_W_kJmol": 30.58,
+            "se_W_kJmol": 4.56,
+            "std_W_kJmol": 6.46,
+            "min_W_kJmol": 26.01,
+            "max_W_kJmol": 35.14,
+            "deltaF_jarzynski_biased_kJmol": 27.68,
+            "deltaF_cumulant2_biased_kJmol": 22.22,
+            "dissipated_work_cum2_kJmol": 8.35,
+            "jarzynski_N_eff": 1.05,
+            "bias_warning": "Non-equilibrium upper-bound estimate at ~2.85 nm/ns; biased when W_diss >> kBT or N_eff ~ 1."
+          },
+          "W_aligned_from_0p82nm": {
+            "n_curves": 2,
+            "mean_W_kJmol": 30.58,
+            "se_W_kJmol": 4.56,
+            "std_W_kJmol": 6.46,
+            "min_W_kJmol": 26.01,
+            "max_W_kJmol": 35.14,
+            "deltaF_jarzynski_biased_kJmol": 27.68,
+            "deltaF_cumulant2_biased_kJmol": 22.22,
+            "dissipated_work_cum2_kJmol": 8.35,
+            "jarzynski_N_eff": 1.05,
+            "bias_warning": "Non-equilibrium upper-bound estimate at ~2.85 nm/ns; biased when W_diss >> kBT or N_eff ~ 1."
+          }
+        },
+        "r0_1p25_nm": {
+          "W_logged": {
+            "n_curves": 2,
+            "mean_W_kJmol": 147.37,
+            "se_W_kJmol": 5.39,
+            "std_W_kJmol": 7.63,
+            "min_W_kJmol": 141.97,
+            "max_W_kJmol": 152.76,
+            "deltaF_jarzynski_biased_kJmol": 143.67,
+            "deltaF_cumulant2_biased_kJmol": 135.7,
+            "dissipated_work_cum2_kJmol": 11.67,
+            "jarzynski_N_eff": 1.03,
+            "bias_warning": "Non-equilibrium upper-bound estimate at ~2.85 nm/ns; biased when W_diss >> kBT or N_eff ~ 1."
+          },
+          "W_exact_step": {
+            "n_curves": 2,
+            "mean_W_kJmol": 147.76,
+            "se_W_kJmol": 5.42,
+            "std_W_kJmol": 7.66,
+            "min_W_kJmol": 142.35,
+            "max_W_kJmol": 153.18,
+            "deltaF_jarzynski_biased_kJmol": 144.05,
+            "deltaF_cumulant2_biased_kJmol": 136.01,
+            "dissipated_work_cum2_kJmol": 11.76,
+            "jarzynski_N_eff": 1.03,
+            "bias_warning": "Non-equilibrium upper-bound estimate at ~2.85 nm/ns; biased when W_diss >> kBT or N_eff ~ 1."
+          },
+          "W_aligned_from_0p82nm": {
+            "n_curves": 2,
+            "mean_W_kJmol": 147.76,
+            "se_W_kJmol": 5.42,
+            "std_W_kJmol": 7.66,
+            "min_W_kJmol": 142.35,
+            "max_W_kJmol": 153.18,
+            "deltaF_jarzynski_biased_kJmol": 144.05,
+            "deltaF_cumulant2_biased_kJmol": 136.01,
+            "dissipated_work_cum2_kJmol": 11.76,
+            "jarzynski_N_eff": 1.03,
+            "bias_warning": "Non-equilibrium upper-bound estimate at ~2.85 nm/ns; biased when W_diss >> kBT or N_eff ~ 1."
+          }
+        }
+      },
+      "contact_breaking_r0_nm": {
+        "O50_N54_gt_4p5A": {
+          "n_broken": 0,
+          "n_total": 2,
+          "mean_r0_nm": null,
+          "sd_r0_nm": null,
+          "median_r0_nm": null
+        },
+        "O51_N55_gt_4p5A": {
+          "n_broken": 0,
+          "n_total": 2,
+          "mean_r0_nm": null,
+          "sd_r0_nm": null,
+          "median_r0_nm": null
+        },
+        "SG51_CZ127_gt_6A": {
+          "n_broken": 0,
+          "n_total": 2,
+          "mean_r0_nm": null,
+          "sd_r0_nm": null,
+          "median_r0_nm": null
+        },
+        "SG51_OG1_48_gt_5A": {
+          "n_broken": 0,
+          "n_total": 2,
+          "mean_r0_nm": null,
+          "sd_r0_nm": null,
+          "median_r0_nm": null
+        }
+      },
+      "breaking_order_counts": {
+        "O50_N54_before_SG51_CZ127": {
+          "n_k1_before_k2": 0,
+          "n_both_broken": 0
+        },
+        "SG51_OG1_48_before_SG51_CZ127": {
+          "n_k1_before_k2": 0,
+          "n_both_broken": 0
+        },
+        "O50_N54_before_O51_N55": {
+          "n_k1_before_k2": 0,
+          "n_both_broken": 0
+        }
+      },
+      "lu_likeness_at_1p25nm": {
+        "local48_55_vs_LU_A": {
+          "mean": 2.409,
+          "sd": 0.035
+        },
+        "local48_55_vs_FF_A": {
+          "mean": 1.176,
+          "sd": 0.066
+        },
+        "O50_N54_A": {
+          "mean": 3.065,
+          "sd": 0.164
+        },
+        "O51_N55_A": {
+          "mean": 3.008,
+          "sd": 0.039
+        },
+        "SG51_CZ127_A": {
+          "mean": 4.476,
+          "sd": 0.165
+        },
+        "CZ127_CZ150_A": {
+          "mean": 5.679,
+          "sd": 0.013
+        }
+      },
+      "curves": [
+        {
+          "state": "soh_bbmatched",
+          "pull": 0,
+          "chain": "A",
+          "r_start_nm": 0.8647,
+          "r_end_nm": 1.35,
+          "W_logged_1p00_kJ": 26.02,
+          "W_logged_1p25_kJ": 141.97,
+          "W_exact_1p00_kJ": 26.01,
+          "W_exact_1p25_kJ": 142.35,
+          "W_aligned_0p82_to_1p00_kJ": 26.01,
+          "W_aligned_0p82_to_1p25_kJ": 142.35,
+          "breaks_r0_nm": {
+            "O50_N54_gt_4p5A": null,
+            "O51_N55_gt_4p5A": null,
+            "SG51_CZ127_gt_6A": null,
+            "SG51_OG1_48_gt_5A": null
+          },
+          "state_at_r0_1p25nm": {
+            "local48_55_vs_LU_A": 2.434,
+            "local48_55_vs_FF_A": 1.223,
+            "O50_N54_A": 3.181,
+            "O51_N55_A": 2.98,
+            "SG51_CZ127_A": 4.593,
+            "CZ127_CZ150_A": 5.688
+          }
+        },
+        {
+          "state": "soh_bbmatched",
+          "pull": 0,
+          "chain": "B",
+          "r_start_nm": 0.8308,
+          "r_end_nm": 1.35,
+          "W_logged_1p00_kJ": 35.14,
+          "W_logged_1p25_kJ": 152.76,
+          "W_exact_1p00_kJ": 35.14,
+          "W_exact_1p25_kJ": 153.18,
+          "W_aligned_0p82_to_1p00_kJ": 35.14,
+          "W_aligned_0p82_to_1p25_kJ": 153.18,
+          "breaks_r0_nm": {
+            "O50_N54_gt_4p5A": null,
+            "O51_N55_gt_4p5A": null,
+            "SG51_CZ127_gt_6A": null,
+            "SG51_OG1_48_gt_5A": null
+          },
+          "state_at_r0_1p25nm": {
+            "local48_55_vs_LU_A": 2.384,
+            "local48_55_vs_FF_A": 1.13,
+            "O50_N54_A": 2.949,
+            "O51_N55_A": 3.035,
+            "SG51_CZ127_A": 4.36,
+            "CZ127_CZ150_A": 5.67
+          }
+        }
+      ]
+    }
+  }
+}
