@@ -338,7 +338,7 @@ SUMMARY = [
     '<b>Caveats:</b> forced (non-equilibrium) pulls, a single protocol, an isolated dimer and short runs. These are '
     'qualitative differences between states, not free energies. All pulls of a state start from one equilibrated '
     'structure, so a second independent start per state is queued. The controls are queued on the GPU (Arg127->Ala, '
-    'the neutral thiol, the unbiased start from the disulfide crystal); the Cys172' arm test is running.',
+    'the neutral thiol, the unbiased start from the disulfide crystal); the Cys172&#8242; arm test is running.',
 ]
 PLAIN = [
     '<b>The models.</b> Our models are the human PRDX2 dimer in water, built from the reduced crystal structure (7KIZ). '
