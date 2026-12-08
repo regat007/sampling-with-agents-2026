@@ -214,6 +214,7 @@ def analyze_state(state_dir: Path) -> dict | None:
                     (f"{c}_O51_N55", "O51_N55_A"),
                     (f"{c}_CA51_CA44", "CA51_CA44_A"),
                     (f"{c}_SG51_CZ127", "SG51_CZ127_A"),
+                    (f"{c}_SG51_CB127", "SG51_CB127_A"),
                     (f"{c}_SG51_OG1_48", "SG51_OG1_48_A"),
                     (f"{c}51_SG_{partner}172_SG", "SG51_SG172p_A"),
                     (f"{c}_CZ127_CZ150", "CZ127_CZ150_A"),
@@ -294,7 +295,7 @@ def analyze_state(state_dir: Path) -> dict | None:
 
     end_summary = {}
     for k in ("local48_55_vs_LU_A", "local48_55_vs_FF_A", "O50_N54_A", "O51_N55_A", "CA51_CA44_A",
-              "SG51_CZ127_A", "SG51_OG1_48_A", "SG51_SG172p_A", "CZ127_CZ150_A"):
+              "SG51_CZ127_A", "SG51_CB127_A", "SG51_OG1_48_A", "SG51_SG172p_A", "CZ127_CZ150_A"):
         vals = [c["end_state_LU_check"][k] for c in curves_record if k in c["end_state_LU_check"]]
         if vals:
             end_summary[k] = {

@@ -1,0 +1,3 @@
+state,end_id,chain,duration_ps,outcome,t_refold_joint_ps,t_local_vs_FF_lt_1A_ps,t_O50_N54_lt_4A_ps,t_SG51_CZ127_lt_5A_ps,start_local_vs_LU_A,end100ps_local_vs_FF_A,end100ps_local_vs_LU_A,end100ps_O50_N54_A,end100ps_SG51_CZ127_A,end100ps_SG51_SG172p_A,min_SG51_SG172p_A,max_CZ127_CZ150_A
+soh_bbmatched,0,A,1000.0,partial_or_intermediate,,,,13.0,0.59,1.14,1.66,4.72,4.46,13.65,12.34,6.91
+soh_bbmatched,0,B,1000.0,partial_or_intermediate,,,,,0.63,1.29,1.53,5.1,6.66,13.59,12.07,7.1

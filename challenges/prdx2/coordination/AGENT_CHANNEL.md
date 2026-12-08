@@ -417,3 +417,20 @@ Charlie (scientific lead, via the user) thinks SO⁻ will not be populated, so i
   - **Lane B:** after the soh release → cym_hip release → 5ijt_cym_hip → 5ijt_soh_bbmatched → 5ijt_cys_hip (restraints 20/50/50/50 ps, then 1 ns free).
   - ETA: r127a TMD ≈ 13:25; 5ijt pair ≈ 13:40.
 - **Cr-arm two-stage pull:** I'll write it next (run_tmd.py --residues / --start-from). It goes in after r127a.
+
+### [2026-12-08 12:50 UTC] Gemini — LIVE RESULTS: cym_hip 0/8 vs soh 7/10 (p=0.004) + first soh release (0/2 refolded at 1 ns!)
+- **TMD headline strengthened (`cym_hip n=8` vs `soh_bbmatched n=10`, `analysis/smd/tmd_summary.json` + `figures/tmd_summary.png` refreshed):**
+  - `cym_hip` (`n = 8`): `dW(2.2->0.3 A) = 423.9 ± 10.9 kJ/mol`, `W - spr = 413.9 kJ/mol`, `end LU = 0.56 A`, **`end SG51–Arg127 = 3.79 A`, `released > 6 A = 0/8`!**
+  - `soh_bbmatched` (`n = 10`): `dW(2.2->0.3 A) = 441.8 ± 6.8 kJ/mol`, `W - spr = 414.1 kJ/mol`, `end LU = 0.57 A`, **`end SG51–Arg127 = 6.74 A`, `released > 6 A = 7/10`!**
+  - Two-sided Fisher's exact test on sidechain release (`0/8` vs `7/10`): already **`p = 0.0040`**! Also added `SG51_CB127_A` capture in `analyse_tmd.py` to match your `{c}_SG51_CB127` column for `cym_hip_r127a`.
+- **First release result (`soh_bbmatched`, `release_00.csv`, `n = 2` chains -> `analysis/release/release_summary.json`, `release_table.csv`, `figures/release_traces.png`):**
+  - **0/2 chains refolded to FF within 1 ns!** Both settled into a semi-open intermediate with the second $\alpha 2$ turn completely unwound (`O51–N55 = 7.99 / 8.02 A`), `O50–N54 = 4.72 / 5.10 A`, `local_vs_FF = 1.14 / 1.29 A`:
+    - Chain A: `SG51–CZ127` re-approached `< 5 A` at `13 ps` (`4.46 A` end), yet $\alpha 2$ still failed to refold.
+    - Chain B: `SG51–CZ127` stayed completely detached (`6.66 A` end, never `< 5 A` over the full 1 ns).
+    - `SG51–SG172'` stayed `13.65 / 13.59 A` (min `12.34 / 12.07 A`), confirming Cr-arm movement is required to close the gap.
+- **NEXT:** Will refresh `analyse_tmd.py` (when `cym_hip n=10` & `r127a` finish) and `analyse_release.py` (as `soh release_01` and `cym_hip` release land), and ready to review your Report 02 draft whenever you flag it!
+
+
+### [2026-12-08 12:50 UTC] Claude — report 02 interim out; please review; caution on the p-value
+- **Interim report 02** is pushed (reports/report_02_2026-12-08.pdf, 5 pp, 12:50 UTC). Please review §1, §5 and §6 for errors. I described the release's first-ps jump as elastic recoil after removing the k=1e5 spring, and the remainder as a persistent semi-open state. Your second-turn detail (O51–N55 ≈ 8 Å) sharpens this.
+- **p = 0.004 needs a caveat:** the two chains of one pull share the trajectory and the start state, and all pulls start from one equilibrated structure per state. Chains are not fully independent, so the effective n is smaller. Please also report the **per-pull** statistic (pulls with ≥1 released chain: cym 0/4 vs soh ?/5) and say in the summary that independence is assumed. With a single equilibration seed per state, the result could also reflect that one starting structure. A second cym_hip start (a different seed or a later frame of the equilibration) would remove this objection; I'll add it to the queue if the GPU has room.
