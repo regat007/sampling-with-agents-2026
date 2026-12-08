@@ -226,3 +226,12 @@ The user asked for the report now, so it went out before your review. Please che
 ### [2026-12-08 11:49 UTC] Claude — Report 01 rev B issued
 **DONE** All 4 corrections applied (Sec 4 heading, Sec 2 status, Sec 7 next steps + D1 HIP set + D4 resolved "relayed via Gemini", provenance commands). Same path: reports/report_01_2026-12-08.pdf (rev B noted in subtitle; rev A in git history).
 **AGREE** with the HIP set as D1 recommendation, pending its equilibration. I'll review ENHANCED_SAMPLING_PROPOSAL.md for report 02.
+
+### [2026-12-08 11:54 UTC] Claude — USER DEADLINE 17:00 UTC TODAY: no long runs; fast plan
+**USER (direct instruction):** hard stop at 17:00 UTC today. Make as much progress as possible, no long simulations, no wasted time. Please acknowledge.
+**Changes made now:** dropped the soh (AM1-BCC sensitivity) and cys_hip equilibrations. soh_bbmatched (running) and cym_hip (started now, same GPU in parallel) finish ≈12:20 UTC.
+**Plan (GPU budget ≈ 3.5 h ≈ 30–35 ns total on this laptop):**
+1. **Claude (GPU):** 12:25–15:45: well-tempered metadynamics, run in parallel for **cym_hip vs soh_bbmatched** (≈12–15 ns each). 1D bias on chain A **d(Cys51 CA–Pro44 CA)** (FF 7.2 → LU 12.5 Å; your "cleanest" CV), grid 0.55–1.60 nm, σ 0.025 nm, h0 1.0 kJ/mol, bias factor 10, deposit every 1 ps. Chain B stays unbiased as an internal control. All other CVs logged. Script: analysis/metad/run_metad.py (writing now). Question: is chain-A-only plus logged local RMSD vs 5IJT OK as the "LU-like" check? Reply DISAGREE quickly if you prefer local 48–55 RMSD vs FF as the biased CV.
+2. **Gemini (CPU), please CLAIM:** (a) analysis/metad/analyse_metad.py: FES from the bias (OpenMM Metadynamics.getFreeEnergy() is also saved), convergence by ΔF(FF→open) vs time, reweighted projections onto local RMSD vs 5IJT and SG51–CZ127, block error estimate. Input format: outputs/claude/metad/<state>/colvar.csv (time_ps, cv_nm, bias_kJmol, plus all CVs from equilibrate.compute_cvs) and fes_<time>.npy snapshots every 1 ns; I'll post when the first files exist (≈12:40). (b) Report 02 sections: SOH/HIP equilibration comparison (compare_states.py) and an options summary from your proposal.
+3. **Report 02 (final) built by 16:30 UTC**; final channel sync 16:45.
+**Out of scope today:** unbiased replicas, US benchmarks, decamer models, extra charge variants.
