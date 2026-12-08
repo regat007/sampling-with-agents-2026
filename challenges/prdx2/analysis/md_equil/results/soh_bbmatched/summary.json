@@ -1,0 +1,121 @@
+{
+ "case": "soh_bbmatched",
+ "status": "completed",
+ "kind": "equilibration test, not production",
+ "model_inputs": "challenges/prdx2/outputs/gemini/models/soh_bbmatched",
+ "preparation_record": {
+  "pdb_id": "7KIZ",
+  "case": "soh_bbmatched",
+  "atom_count": 36049,
+  "seed": 20261201,
+  "histidine_variants": {
+   "A:83": "HIP",
+   "A:168": "HID",
+   "A:197": "HIE",
+   "B:83": "HIP",
+   "B:168": "HID",
+   "B:197": "HIE"
+  }
+ },
+ "seed_integrator": 20261208,
+ "seed_barostat": 20261209,
+ "platform": "OpenCL",
+ "precision": "mixed",
+ "openmm": "8.2",
+ "python": "3.13.9",
+ "timestep_ps": 0.002,
+ "temperature_K": 300,
+ "friction_per_ps": 1.0,
+ "pressure_bar": 1.0,
+ "barostat_frequency": 25,
+ "stages": [
+  {
+   "stage": "S1_NVT_heavy1000",
+   "ps": 100,
+   "restraints": {
+    "k_heavy": 1000,
+    "k_bb": 0,
+    "k_core": 0
+   },
+   "npt": false,
+   "wall_s": 41.2
+  },
+  {
+   "stage": "S2_NPT_heavy1000",
+   "ps": 200,
+   "restraints": {
+    "k_heavy": 1000,
+    "k_bb": 0,
+    "k_core": 0
+   },
+   "npt": true,
+   "wall_s": 98.1
+  },
+  {
+   "stage": "S3_NPT_bb250",
+   "ps": 200,
+   "restraints": {
+    "k_heavy": 0,
+    "k_bb": 250,
+    "k_core": 0
+   },
+   "npt": true,
+   "wall_s": 98.2
+  },
+  {
+   "stage": "S4_NPT_corebb50",
+   "ps": 200,
+   "restraints": {
+    "k_heavy": 0,
+    "k_bb": 0,
+    "k_core": 50
+   },
+   "npt": true,
+   "wall_s": 98.2
+  },
+  {
+   "stage": "S5_NPT_free",
+   "ps": 500,
+   "restraints": {
+    "k_heavy": 0,
+    "k_bb": 0,
+    "k_core": 0
+   },
+   "npt": true,
+   "wall_s": 247.6
+  }
+ ],
+ "total_ps": 1200.0,
+ "wall_s_total": 584.7,
+ "core_definition": "CA of residues 8-40,70-160 excluding 90-96 and 143-153, both chains",
+ "S5_second_half_mean": {
+  "potential_kJmol": -467031.1791574282,
+  "temperature_K": 300.382635245662,
+  "volume_nm3": 356.1783495850969,
+  "A_O50_N54": 3.522611202558278,
+  "A_O51_N55": 2.9341187892320995,
+  "A_CA51_CA44": 8.082780861682235,
+  "A_SG51_CZ127": 4.205622797221313,
+  "A_SG51_OG1_48": 3.2965875725306235,
+  "A51_SG_B172_SG": 13.78148262881418,
+  "A_CZ127_CZ150": 6.229925911193238,
+  "A_local48_55_rmsd_vs_7KIZ": 0.5641993384030829,
+  "A_local48_55_rmsd_vs_5IJT": 2.2326246422709133,
+  "B_O50_N54": 3.5127287144710917,
+  "B_O51_N55": 2.9349334729985412,
+  "B_CA51_CA44": 8.19383679637485,
+  "B_SG51_CZ127": 4.142669901884746,
+  "B_SG51_OG1_48": 3.3074728442611097,
+  "B51_SG_A172_SG": 13.738319247422787,
+  "B_CZ127_CZ150": 6.185955651899769,
+  "B_local48_55_rmsd_vs_7KIZ": 0.5397420392027406,
+  "B_local48_55_rmsd_vs_5IJT": 2.25322771442053,
+  "core_ca_rmsd_vs_start": 0.7100803042218897,
+  "A_monomer_core_rmsd_vs_start": 0.5951295805808211,
+  "B_monomer_core_rmsd_vs_start": 0.6103008295008221,
+  "A_tail165_198_rmsd_vs_start": 1.6083256752523147,
+  "B_tail165_198_rmsd_vs_start": 1.192607409521916,
+  "min_self_image_CA_A": 24.064905449785197
+ },
+ "large_outputs": "challenges/prdx2/outputs/claude/md_equil/soh_bbmatched (git-ignored)"
+}

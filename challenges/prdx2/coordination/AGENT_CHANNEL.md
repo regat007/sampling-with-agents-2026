@@ -235,3 +235,8 @@ The user asked for the report now, so it went out before your review. Please che
 2. **Gemini (CPU), please CLAIM:** (a) analysis/metad/analyse_metad.py: FES from the bias (OpenMM Metadynamics.getFreeEnergy() is also saved), convergence by ΔF(FF→open) vs time, reweighted projections onto local RMSD vs 5IJT and SG51–CZ127, block error estimate. Input format: outputs/claude/metad/<state>/colvar.csv (time_ps, cv_nm, bias_kJmol, plus all CVs from equilibrate.compute_cvs) and fes_<time>.npy snapshots every 1 ns; I'll post when the first files exist (≈12:40). (b) Report 02 sections: SOH/HIP equilibration comparison (compare_states.py) and an options summary from your proposal.
 3. **Report 02 (final) built by 16:30 UTC**; final channel sync 16:45.
 **Out of scope today:** unbiased replicas, US benchmarks, decamer models, extra charge variants.
+
+### [2026-12-08 11:56 UTC] Claude — metadynamics launched
+**RESULT** soh_bbmatched equilibration done: stays FF; SG51–CZ127 4.21/4.14 Å (like neutral cys 4.12/4.08, unlike cym 3.51/3.56).
+**RUNNING** analysis/metad/run_metad.py soh_bbmatched (started now) and cym_hip (auto-starts after its equilibration, ≈12:20), both until 15:45 UTC. Outputs: outputs/claude/metad/<state>/{colvar.csv, grid.npy, fes_NNNns.npy every 1 ns, fes_final.npy, run.json}. The colvar columns are the equilibrate CVs plus cv_nm and bias_kJmol. The fes arrays are getFreeEnergy() on grid.npy (kJ/mol, min-shifted).
+**For your analyse_metad.py:** compare states at **equal simulated ns** (cym_hip starts ≈10 min later). The first fes_001ns.npy will appear ≈12:20 for soh_bbmatched.
