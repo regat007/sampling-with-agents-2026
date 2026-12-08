@@ -156,7 +156,6 @@ def fig_release():
     for a, key, t in ((ax[0], 'lock', 'a  Cys51 S - Arg127 Cζ (Å)'), (ax[1], 'helix', 'b  Helix H-bond O50-N54 (Å)')):
         a.axhline(FF[key], color='k', ls='--', lw=0.7); a.axhline(LU[key], color='k', ls=':', lw=0.7)
         a.set_title(t, fontsize=9, loc='left'); a.set_xlabel('time after force removed (ps)')
-    ax[0].text(990, 12.2, 'thiolate (blue) 2 chains, 1 ns; sulfenic acid (orange) 4 chains, 1 ns; neutral thiol (green) 4 chains, 1 ns', fontsize=7, ha='right')
     ax[0].set_ylim(2.5, 13)
     fig.tight_layout(); p = FIG / 'fig4_release.png'; fig.savefig(p, dpi=200); plt.close(fig)
     return p
@@ -370,7 +369,7 @@ def main():
                 'sulfenic-acid model (the end state of a forced opening, Section 4) and compared it with the only '
                 'sulfenylated typical 2-Cys peroxiredoxin we found, human PRDX4 C245A (3TJJ, 1.9 Å, 60% identity). Its '
                 'loop backbone matches ours to 0.69-0.74 Å and, like ours, its C<sub>P</sub> is off the arginine '
-                '(10.9-12.3 Å). <b>Answer to Question 1:</b> yes, for the folded thiolate, thiol and sulfenic acid and '
+                '(10.9-12.3 Å), and in both Arg150 (Arg223 in PRDX4) stays in place (5.8-6.0 Å in 3TJJ, 6.1-6.5 Å in ours). <b>Answer to Question 1:</b> yes, for the folded thiolate, thiol and sulfenic acid and '
                 'the unfolded disulfide, to within 0.3-0.7 Å of the loop backbone in each reference. Limitations: the '
                 'sulfenic-acid charges come from a semi-empirical model (AM1-BCC), the protonation states (His83, Cys51) '
                 'are fixed assumptions, the termini of the disulfide model are grafted, and we model the dimer rather than '
@@ -398,7 +397,8 @@ def main():
                 f'10 ps gives thiolate {last["cym_hip"]}/{t[2]}, sulfenic acid {last["soh_bbmatched"]}/{o[2]}, neutral thiol '
                 f'{last["cys_hip"]}/{n[2]} and Arg127→Ala {last["cym_hip_r127a"]}/{r[2]} (our earlier progress reports '
                 f'used the final frame). The thiolate result does not depend on the definition: its sulfur never crossed the threshold '
-                f'(maximum 5.9 Å, briefly, across {t[2]} chains).'),
+                f'(maximum 5.9 Å, briefly, across {t[2]} chains). A check with His83 singly protonated (HID; 5 pulls, 10 chains) '
+                f'released one thiolate chain (1/10, ending at 6.6 Å), so the thiolate lock is strong but not absolute.'),
            KeepTogether([img(f3, 17), para('<b>Figure 4.</b> Forced opening. (a) Each line follows one chain from the folded '
                                             'state (left) as the helix unwinds; dots mark the end. The thiolate (blue) stays '
                                             'on Arg127 at the bottom; the neutral thiol (green) and sulfenic acid (orange) rise '
@@ -410,15 +410,16 @@ def main():
                 'as expected on this timescale. The thiolate stayed on Arg127 throughout (3.7-4.0 Å) with its loop open, '
                 'a "loop open, C<sub>P</sub> still on Arg" state that is also seen in several reduced crystal structures. '
                 'The sulfenic acid moved on and off Arg127 (3.7-7 Å), and in one run its helix began to re-form. The neutral thiol (2 runs, 4 chains) behaved like the sulfenic acid: Cys51 moved on and off Arg127 (3.2-8.9 Å), ending near it in two chains (4.6-4.7 Å) and off it in two (6.3-7.4 Å), and in one chain the helix partly re-formed.'),
-           KeepTogether([img(f4, 17), para('<b>Figure 5.</b> Release tests: unbiased MD from forced-open structures. Dashed: '
+           KeepTogether([img(f4, 17), para('<b>Figure 5.</b> Release tests: unbiased MD from forced-open structures. Thiolate (blue) 2 chains, '
+                                            'sulfenic acid (orange) 4 chains, neutral thiol (green) 4 chains, 1 ns each. Dashed: '
                                             'folded crystal; dotted: disulfide crystal.', 'cap')]),
            para('4.3 Crystal structures across the family show the same lock', 'h3'),
            para('Independently of the simulations, the 1009 peroxiredoxin chains fall into the same picture (Fig. 6). '
                 'C<sub>P</sub> released while the helix is still folded is essentially absent (4 chains, all mutants), so in '
                 'crystals as in every pull the helix unwinds first. Negatively charged oxidised C<sub>P</sub> (sulfinate, '
                 'sulfonate) stays on the arginine: released in 1 of 81 chains. The neutral sulfenic acid is seen both on and '
-                'off: released in 5 of 18 chains. Reduced cysteines with an open loop but C<sub>P</sub> still on the arginine '
-                'are found in 40 chains from 7 entries, matching the locked-open thiolate state of Section 4.2.'),
+                'off: released in 5 of 18 chains. Non-disulfide cysteines with an open loop but C<sub>P</sub> still on the arginine '
+                'are found in 40 chains from 7 entries (including bovine PRDX3 at 2.2 Å; some are inhibitor-bound or lower resolution), matching the locked-open thiolate state of Section 4.2.'),
            KeepTogether([img(f5, 16), para('<b>Figure 6.</b> Family atlas: every chain placed on the same two measurements, '
                                             'coloured by C<sub>P</sub> chemistry, with our pull paths overlaid (figure by the '
                                             'Gemini agent).', 'cap')]),
@@ -438,7 +439,7 @@ def main():
            para('<b>No free energies.</b> Umbrella sampling of the S-Arg127 distance (18 windows × 35 ps per state, loop '
                 'held open) did not isolate the lock: in all windows the side chain lagged its target by 0.5-1.8 Å '
                 'because the held backbone strained it, giving unphysical barriers (80-200 kJ/mol) that differed two-fold '
-                'between chains. We report it as an attempted, inconclusive calculation. <b>Small numbers.</b> 3-6 pulls '
+                'between chains. We report it as an attempted, inconclusive calculation. <b>Small numbers.</b> 3-5 pulls '
                 'per state, 1 ns release runs, two equilibration seeds for the thiolate and one for the others. '
                 '<b>Model assumptions.</b> Fixed protonation, AM1-BCC sulfenic-acid charges, dimer not decamer, no '
                 'sulfenate (S-O<sup>−</sup>), on the judgement that it is not populated. <b>Next.</b> A converged free-energy '
