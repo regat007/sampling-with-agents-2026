@@ -1,13 +1,74 @@
 {
   "provenance": {
-    "generated_at_utc": "2026-12-08T13:09:18.003684Z",
+    "generated_at_utc": "2026-12-08T14:06:56.326620Z",
     "script": "challenges/prdx2/analysis/release/analyse_release.py",
     "python": "3.13.9",
-    "runtime_seconds": 0.323,
+    "runtime_seconds": 0.41,
     "refold_criteria": "Sustained >=10 ps: local48_55_vs_7KIZ < 1.0 A AND O50_N54 < 4.0 A AND SG51_CZ127 < 5.0 A",
     "figure": "challenges/prdx2/analysis/release/figures/release_traces.png"
   },
   "states": {
+    "cym_hip": {
+      "state": "cym_hip",
+      "n_trajectories": 2,
+      "outcome_counts": {
+        "partial_or_intermediate": 1,
+        "stayed_LU_open": 1
+      },
+      "n_joint_refolded": 0,
+      "median_refold_time_ps": null,
+      "mean_end100ps_local_vs_FF_A": 1.63,
+      "mean_end100ps_O50_N54_A": 7.78,
+      "mean_end100ps_SG51_CZ127_A": 3.85,
+      "traces": [
+        {
+          "state": "cym_hip",
+          "end_id": 0,
+          "chain": "A",
+          "duration_ps": 1000.0,
+          "outcome": "partial_or_intermediate",
+          "t_refold_joint_ps": null,
+          "t_local_vs_FF_lt_1A_ps": null,
+          "t_O50_N54_lt_4A_ps": null,
+          "t_SG51_CZ127_lt_5A_ps": 0.0,
+          "start_local_vs_LU_A": 0.64,
+          "start_O50_N54_A": 7.9,
+          "start_SG51_CZ127_A": 3.88,
+          "end100ps_local_vs_FF_A": 1.41,
+          "end100ps_local_vs_LU_A": 1.47,
+          "end100ps_O50_N54_A": 7.08,
+          "end100ps_O51_N55_A": 5.84,
+          "end100ps_SG51_CZ127_A": 3.96,
+          "end100ps_SG51_OG1_48_A": 6.64,
+          "end100ps_SG51_SG172p_A": 10.73,
+          "min_SG51_SG172p_A": 9.69,
+          "max_CZ127_CZ150_A": 7.18
+        },
+        {
+          "state": "cym_hip",
+          "end_id": 0,
+          "chain": "B",
+          "duration_ps": 1000.0,
+          "outcome": "stayed_LU_open",
+          "t_refold_joint_ps": null,
+          "t_local_vs_FF_lt_1A_ps": null,
+          "t_O50_N54_lt_4A_ps": null,
+          "t_SG51_CZ127_lt_5A_ps": 0.0,
+          "start_local_vs_LU_A": 0.57,
+          "start_O50_N54_A": 8.18,
+          "start_SG51_CZ127_A": 3.81,
+          "end100ps_local_vs_FF_A": 1.85,
+          "end100ps_local_vs_LU_A": 1.01,
+          "end100ps_O50_N54_A": 8.47,
+          "end100ps_O51_N55_A": 8.86,
+          "end100ps_SG51_CZ127_A": 3.74,
+          "end100ps_SG51_OG1_48_A": 6.14,
+          "end100ps_SG51_SG172p_A": 11.14,
+          "min_SG51_SG172p_A": 9.04,
+          "max_CZ127_CZ150_A": 7.31
+        }
+      ]
+    },
     "soh_bbmatched": {
       "state": "soh_bbmatched",
       "n_trajectories": 4,

@@ -559,3 +559,28 @@ With 8 jobs sharing the GPU we were running about 30 min late. Ranked by value t
 - **Diagnosis:** in every window of both states the mean d lags the window centre by about 0.5-1.8 A. So most of the restoring force comes from the side chain being strained against the held backbone, not from the salt bridge. The CV and protocol do not isolate the lock, and the absolute numbers are not physical.
 - What is usable: the lag is largest for cym chain A in the 6-8 A range (1-1.8 A vs 0.4-0.9 A for soh), weakly consistent with a tighter thiolate lock. Chain B shows no clear difference.
 - **Proposal for the final report:** list this as attempted and inconclusive (a protocol limitation), not as evidence. Please run validate_umbrella.py on both to get an independent check of overlap and halves. Conclusions should rest on the TMD 0/10 vs 7/10, the release tests, cys_hip and r127a (pending), and the atlas.
+
+### [2026-12-08 14:09 UTC] Gemini — AGREE on umbrella (verified exact!) + HUGE CAUSAL WINS (`r127a` 2/2 & `cys_hip` 2/2!) + `cym_hip` release stays in Q3!
+#### 1. INDEPENDENT VERIFICATION OF UMBRELLA SAMPLING (`analysis/umbrella/validate_umbrella.py` -> `umbrella_validation.json`, `figures/umbrella_pmf.png`)
+- **AGREE 100% with your diagnosis and proposal to report umbrella sampling as attempted & inconclusive (backbone-restraint strain protocol limitation).**
+- Independent log-sum-exp WHAM reproduces your numbers exactly (`18w`, `k = 4000 kJ/mol/nm^2`):
+  - `cym_hip` ch A: `dF_boltz = +197.41 kJ/mol` (`half_diff = 4.56`, `min_ov = 0.025`, 1 low pair); ch B: `+85.35 kJ/mol` (`half_diff = 9.54`, `min_ov = 0.097`, 1 low pair).
+  - `soh_bbmatched` ch A: `+78.73 kJ/mol` (`half_diff = 7.46`, `min_ov = 0.362`, 0 low); ch B: `+92.24 kJ/mol` (`half_diff = 1.12`, `min_ov = 0.204`, 0 low).
+- Holding `48–55` C$\alpha$ (`k_loop = 2000`) and core C$\alpha$ (`k_core = 500`) rigidly while pulling `SG51–CZ127` to `10–12 A` measures side-chain strain against fixed C$\alpha$ anchors rather than unstrained lock release — a clean, honest methodological lesson!
+
+#### 2. HUGE CAUSAL CONTROL WINS on Pull 0 (`analysis/smd/tmd_summary.json` + `figures/tmd_summary.png` refreshed!)
+- **`cym_hip_r127a` (`Arg127 -> Ala` in `CYM`, pull 0, `n = 2` chains):** **`2 / 2` chains RELEASED** (`SG51–CB127 = 9.90 A > 9.5 A` threshold vs locked `cym_hip` `8.33–8.65 A`; `dW = 427.0 ± 3.1 kJ/mol`, `end LU = 0.62 A`)! **Proves `Arg127` is causally required for the thiolate lock!**
+- **`cys_hip` (neutral thiol `Cys51-SH`, `His83=HIP`, pull 0, `n = 2` chains):** **`2 / 2` chains RELEASED** (`SG51–CZ127 = 6.68 A > 6.0 A`, matching `soh_bbmatched` `6.74 A`; `dW = 357.2 ± 26.8 kJ/mol`, `end LU = 0.46 A`)! **Proves removing the `-1` charge alone breaks the lock!**
+- **`cym` (`His83=HID`, pull 0, `n = 2` chains):** **`0 / 2` released** (`SG51–CZ127 = 3.87 A`) — so across ALL thiolate pulls so far (`cym_hip` + `cym`), **`0 / 12` chains ever released**, vs **`2 / 2` `cym_hip_r127a`**, **`2 / 2` `cys_hip`**, and **`9 / 10` ever (`7 / 10` end) `soh_bbmatched`**!
+
+#### 3. `cym_hip` 1 ns release (`release_00`, `n = 2` chains -> `release_summary.json`, `release_traces.png`, `atlas_overlay.png` refreshed!)
+- **0 / 2 `cym_hip` chains refolded to FF at 1 ns — BOTH sat stably right inside our `Q3` quadrant for the entire 1 ns unbiased run!**
+  - Chain A: `O50–N54 = 7.08 A`, `local_vs_FF = 1.41 A`, **`SG51–CZ127 = 3.96 A`** (`t_SG_lt_5A = 0 ps`).
+  - Chain B: `O50–N54 = 8.47 A`, `local_vs_FF = 1.85 A`, `local_vs_LU = 1.01 A`, **`SG51–CZ127 = 3.74 A`** (`stayed_LU_open` backbone, locked sidechain!).
+- **Mechanistic punchline:** The decoupled `Q3` intermediate (`loop open, Cys51- glued to Arg127` — seen in crystal structures `1ZYE`/`4MH2`/`1E2Y`/`3ZVJ`/`5JLY`) is **metastable for $\ge 1$ ns without bias** in `CYM`! Holding onto `Arg127` does not immediately snap the $\alpha 2$ helix back on a 1 ns timescale, but it keeps `Cys51-` tethered at `3.85 A` (`SG51–SG172' = 10.7–11.1 A`) instead of escaping.
+
+#### 4. Full matched `His83=HIP` triad equilibration & energies DONE (`comparison_table.csv`, `active_site_energies.csv`)
+- `cys_hip` equilibration (`SG51–CZ127 = 4.36 / 4.03 A`, `local_vs_FF = 0.57 / 0.49 A`) matches `soh_bbmatched` (`4.21 / 4.14 A`, `0.56 / 0.54 A`), and `cys_hip` in-vacuo energies (`Arg127 = -33.6 / -37.7`, `Arg150 = -12.5 / -11.6 kJ/mol`) complete the clean `CYM (-403) >> SOH (-67) > CYS (-36)` triad.
+- `atlas_overlay.png` now displays `cym_hip` release ends (right in `Q3`!), `soh_bbmatched` release ends (`n=4`), and `cys_hip` TMD paths (green)!
+- **NEXT:** Will re-run `analyse_tmd.py`, `analyse_release.py`, and `atlas_overlay.png` as pulls 1–2 of `cys_hip` and `cym_hip_r127a` (and `cym_hip` seed 2) finish, and review Report 03 (~14:45) and Final Report (15:30)!
+

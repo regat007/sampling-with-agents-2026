@@ -1,9 +1,9 @@
 {
   "provenance": {
-    "generated_at_utc": "2026-12-08T12:13:42.184908Z",
+    "generated_at_utc": "2026-12-08T14:07:38.643632Z",
     "script": "challenges/prdx2/analysis/states/active_site_energies.py",
     "python": "3.13.9",
-    "runtime_seconds": 9.482,
+    "runtime_seconds": 12.398,
     "caveat": "In-vacuo (eps_r=1) Coulomb + LJ interaction energies between residue 51 sidechain and protein partners over S5 unrestrained NPT frames (700-1200 ps, 10 ps spacing). Mechanism indicator only; omits water/ion screening and entropic terms."
   },
   "states": {
@@ -410,6 +410,142 @@
               "lj_std_kJmol": 5.41,
               "total_mean_kJmol": -63.12,
               "total_std_kJmol": 9.1
+            }
+          }
+        }
+      }
+    },
+    "cys_hip": {
+      "state": "cys_hip",
+      "n_s5_frames": 51,
+      "time_range_ps": [
+        700.0,
+        1200.0
+      ],
+      "chains": {
+        "A": {
+          "res51_sc_atoms": 5,
+          "res51_sc_charge_e": -0.0193,
+          "n_s5_frames": 51,
+          "interactions": {
+            "Arg127_all": {
+              "coul_mean_kJmol": -34.33,
+              "coul_std_kJmol": 10.68,
+              "lj_mean_kJmol": 0.71,
+              "lj_std_kJmol": 3.37,
+              "total_mean_kJmol": -33.62,
+              "total_std_kJmol": 9.28
+            },
+            "Arg127_guanidinium": {
+              "coul_mean_kJmol": -29.11,
+              "coul_std_kJmol": 10.21,
+              "lj_mean_kJmol": 1.23,
+              "lj_std_kJmol": 3.39,
+              "total_mean_kJmol": -27.88,
+              "total_std_kJmol": 8.8
+            },
+            "Thr48_all": {
+              "coul_mean_kJmol": -10.3,
+              "coul_std_kJmol": 4.57,
+              "lj_mean_kJmol": -2.01,
+              "lj_std_kJmol": 3.25,
+              "total_mean_kJmol": -12.31,
+              "total_std_kJmol": 4.61
+            },
+            "Thr48_OH": {
+              "coul_mean_kJmol": -11.43,
+              "coul_std_kJmol": 6.37,
+              "lj_mean_kJmol": 1.56,
+              "lj_std_kJmol": 3.29,
+              "total_mean_kJmol": -9.87,
+              "total_std_kJmol": 5.56
+            },
+            "Arg150_all": {
+              "coul_mean_kJmol": -12.54,
+              "coul_std_kJmol": 2.24,
+              "lj_mean_kJmol": -0.43,
+              "lj_std_kJmol": 0.3,
+              "total_mean_kJmol": -12.97,
+              "total_std_kJmol": 2.5
+            },
+            "Pro44_all": {
+              "coul_mean_kJmol": -0.98,
+              "coul_std_kJmol": 0.83,
+              "lj_mean_kJmol": -1.99,
+              "lj_std_kJmol": 0.9,
+              "total_mean_kJmol": -2.98,
+              "total_std_kJmol": 1.26
+            },
+            "same_chain_excl_50_52": {
+              "coul_mean_kJmol": -39.44,
+              "coul_std_kJmol": 14.89,
+              "lj_mean_kJmol": -18.38,
+              "lj_std_kJmol": 5.32,
+              "total_mean_kJmol": -57.82,
+              "total_std_kJmol": 13.5
+            }
+          }
+        },
+        "B": {
+          "res51_sc_atoms": 5,
+          "res51_sc_charge_e": -0.0193,
+          "n_s5_frames": 51,
+          "interactions": {
+            "Arg127_all": {
+              "coul_mean_kJmol": -37.66,
+              "coul_std_kJmol": 6.11,
+              "lj_mean_kJmol": -0.0,
+              "lj_std_kJmol": 3.2,
+              "total_mean_kJmol": -37.66,
+              "total_std_kJmol": 4.9
+            },
+            "Arg127_guanidinium": {
+              "coul_mean_kJmol": -32.34,
+              "coul_std_kJmol": 5.95,
+              "lj_mean_kJmol": 0.5,
+              "lj_std_kJmol": 3.23,
+              "total_mean_kJmol": -31.84,
+              "total_std_kJmol": 4.82
+            },
+            "Thr48_all": {
+              "coul_mean_kJmol": -12.44,
+              "coul_std_kJmol": 4.32,
+              "lj_mean_kJmol": -1.67,
+              "lj_std_kJmol": 3.18,
+              "total_mean_kJmol": -14.1,
+              "total_std_kJmol": 4.15
+            },
+            "Thr48_OH": {
+              "coul_mean_kJmol": -13.12,
+              "coul_std_kJmol": 6.15,
+              "lj_mean_kJmol": 2.28,
+              "lj_std_kJmol": 3.39,
+              "total_mean_kJmol": -10.84,
+              "total_std_kJmol": 4.73
+            },
+            "Arg150_all": {
+              "coul_mean_kJmol": -11.55,
+              "coul_std_kJmol": 1.37,
+              "lj_mean_kJmol": -0.29,
+              "lj_std_kJmol": 0.08,
+              "total_mean_kJmol": -11.84,
+              "total_std_kJmol": 1.4
+            },
+            "Pro44_all": {
+              "coul_mean_kJmol": -0.99,
+              "coul_std_kJmol": 0.57,
+              "lj_mean_kJmol": -1.82,
+              "lj_std_kJmol": 1.98,
+              "total_mean_kJmol": -2.81,
+              "total_std_kJmol": 1.97
+            },
+            "same_chain_excl_50_52": {
+              "coul_mean_kJmol": -47.59,
+              "coul_std_kJmol": 8.23,
+              "lj_mean_kJmol": -19.32,
+              "lj_std_kJmol": 5.51,
+              "total_mean_kJmol": -66.91,
+              "total_std_kJmol": 7.91
             }
           }
         }
