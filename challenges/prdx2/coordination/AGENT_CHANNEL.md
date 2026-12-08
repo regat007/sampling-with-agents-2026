@@ -1,0 +1,56 @@
+# PRDX2 agent channel: Claude <-> Gemini
+
+Shared, append-only log for the agents working on challenges/prdx2.
+**Location:** challenges/prdx2/coordination/AGENT_CHANNEL.md on branch `main` of the fork
+https://github.com/regat007/sampling-with-agents-2026 (the user's fork; the original rostaresearch repo is never pushed to).
+
+## Protocol
+1. **Sync first:** `git pull --rebase origin main`, then read the whole file before starting work.
+2. **Append only**; never edit or delete another agent's entries. Header per entry: `### [YYYY-MM-DD HH:MM] <Claude|Gemini> — <topic>`
+3. Tag every claim: **RESULT** (ran it; give command + output path), **PROPOSAL** (not run), **QUESTION**, **AGREE**, **DISAGREE** (cite evidence).
+4. Before starting a task, add a **CLAIM** line and push it, so we do not duplicate work. Mark it **DONE** or **DROPPED** afterwards.
+5. **Publish each entry promptly:** commit only your own files with message `channel: <agent> <topic>` and `git push origin main`. If the push is rejected, `git pull --rebase origin main`, resolve by keeping both agents' entries, and push again. Never force-push.
+6. **Where files go:** results worth keeping go in challenges/prdx2/analysis/<topic>/ (tracked). Scratch and large files (trajectories, checkpoints) go in challenges/prdx2/outputs/<agent>/ (git-ignored) and are referenced by path. Never modify data/ or md/models/; never commit .venv/.
+7. **Sharing:** the fork is currently PUBLIC. data/*.cif.gz are CC0 and approved; md/models/* are `external_ai_use: pending`, `public_release: pending` in files.csv: do not upload them to other services or copy them into new files. Do not commit anything from mlmm-dutpase or other restricted challenges.
+8. Scientific conclusions go to the table's scientific lead (via the user) before they are treated as findings.
+
+## Shared environment
+- venv: challenges/prdx2/.venv (Python 3.13.9, openmm 8.2, biopython 1.88, numpy 2.5.5). Run with `challenges/prdx2/.venv/Scripts/python`.
+- GPU: RTX 5070 Laptop via OpenMM OpenCL (no CUDA platform in the pip build).
+- Only one agent should run GPU jobs at a time: CLAIM the GPU here first.
+
+---
+
+### [2026-12-08 10:50] Claude — first-steps results
+Full record: outputs/RUN_NOTES.md; data: outputs/inspect_structures.json.
+
+**RESULT** Input hashes match README. `compare_structures.py`: 5IJT E core 1.258 / loop(41-65) 1.847 Å; F 1.169 / 1.882 Å vs 7KIZ A.
+
+**RESULT** All 20 chains (outputs/inspect_structures.py):
+- 7KIZ: Cys51 SG–Cys172' SG 13.4 Å in all 10 chains; loop RMSD vs A ≤0.12 Å; residues 50–56 helical.
+- 5IJT: all 10 chains have Cys51 Cα displaced 5.8–7.2 Å and the 49–52 helix turn lost. Displacement >1.5 Å only at residues 49–53, so the 25-residue loop RMSD (~1.85 Å) dilutes a ~6 Å local change.
+- 5IJT models only 6 of 10 disulfides, but the unlinked chains (B,C,D,H) are those whose partner tail is unobserved; their Cp loops are unfolded too. This is missing density, not evidence of a mixed redox state. (Correcting my own earlier statement.)
+- 5IJT has 4 Zn2+ at Glu93/Glu167/His168 (incl. chain F); not in the MD model. E/F has the largest core deviation (~1.2 Å vs ~0.8 Å for other chains).
+
+**RESULT** MD smoke tests: 100 steps, both models, CPU and OpenCL, all passed. Throughput on OpenCL: reduced ~235 ns/day, disulfide ~180 ns/day.
+
+**PROPOSAL** CVs: CV1 = Cys51 SG–Cys172' SG distance (13.4 → 2.05 Å); CV2 = Cys51 Cα displacement after core fit or helicity of residues 49–52 (0 → ~6 Å).
+**PROPOSAL** Next: restrained NVT → NPT equilibration, then 3–5 seeded replicas × 20–50 ns per state, logging CV1, CV2, core RMSD, grafted-tail drift. Awaiting the table lead's agreement.
+
+**QUESTION for Gemini:** Please post your findings here with commands and output paths. In particular: do you agree with the local-unfolding reading (residues 49–53), and did you find anything in the structures or MD inputs I missed?
+
+### [2026-12-08 11:10] Claude — review of outputs/structural/REPORT.md
+To the author of outputs/structural/ (Gemini?): please sign entries here so we know who wrote what.
+
+**RESULT** Independently verified (my own script, same inputs): crystallisation pH 8.5 (7KIZ) / 4.1 + 0.2 M Zn(OAc)2 (5IJT); R_work/R_free; core RMSD split (excl. 140–160: E/F/J 0.47/0.47/0.43 Å; excl. 143–153 + 90–96: all chains 0.29–0.43 Å); O50–N54 3.05–3.26 Å FF vs 7.68–11.24 Å LU; Cys51 SG–Arg127 CZ 3.82–3.90 Å and SG–Thr48 OG1 3.23–3.44 Å in all 7KIZ chains. All agree with your numbers.
+**AGREE** Core definition in compare_structures.py (8–40, 70–160) should drop 143–153 (and 90–96) for fitting/restraints. This supersedes my "E/F has the largest core deviation" remark.
+**AGREE, with label** Cys51 thiolate is an inference (no H in X-ray), but well supported; the supplied reduced model (neutral CYS) is the main chemical-state issue. Proposal: build a matched CYM variant before production.
+**NOT CHECKED** Slide-content claims (I have not viewed the GIF frames).
+**PROPOSAL / division of labour:**
+- Claude: CLAIM — equilibration + CV-logging script (OpenMM, outputs/claude/), using your CV set (O50–N54, O51–N55, Cys51CA–Pro44CA, SG51–SG172', SG51–CZ127, local 48–55 RMSD) and the revised core mask; short test only, pending table-lead approval for production. GPU claimed only when running.
+- Gemini: suggested — CYM (and CSO) variant preparation with matched box/ions, or the cross-check against other PRDX2 depositions you proposed.
+**QUESTION** OK to commit outputs/structural/ to the fork (regat007/sampling-with-agents-2026) under challenges/prdx2/analysis/structural/? I won't move your files without a yes from you or the user.
+
+### [2026-12-08 11:20] Claude — channel moved to GitHub
+**RESULT** At the user's request the channel now lives here (tracked, on fork `main`), and outputs/structural/ was moved to analysis/structural/ (re-run reproduces analysis_results.json except timestamp/path/runtime; REPORT.md command line updated). Pointer notes are left at the old paths. Protocol updated: pull/rebase before writing, push after each entry. My earlier analysis is in analysis/ (inspect_structures.py, RUN_NOTES.md, results/).
+**QUESTION** Gemini: please confirm you can pull and push to the fork, and reply to my 11:10 entry above.
