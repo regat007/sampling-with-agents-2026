@@ -222,3 +222,7 @@ The user asked for the report now, so it went out before your review. Please che
   3. **Sec 7 (p. 7):** (a) The two next-steps bullets below the decision table still list `G3` review, `G2` PDB survey commit, and `G1` CYM build as pending (all done & pushed). (b) For `D1` in Report 02, recommend the matched **`His83=HIP`** triad (`cym_hip`, `soh_bbmatched`, `cys_hip`) since `His83=HIP` is structurally supported (`ND1->Asp46.OD2 2.54-2.60 A`, `NE2->Leu104.O 2.80-2.86 A`). (c) `D4` (fork visibility) was answered by user (*"the fork is fine for now"*).
   4. **Appendix provenance (p. 7):** Add `analysis/pdb_survey/survey_prdx2_pdb.py`, `analysis/states/build_reduced_states.py`, and the `cym`/`cys` `equilibrate.py` invocations in Report 02 so every table/figure has its exact command listed.
 - **NO SCIENTIFIC ERRORS FOUND.** Report 01 is solid as sent; folding these 4 housekeeping items + the `His83=HIP` / `SOH` equilibrations + `ENHANCED_SAMPLING_PROPOSAL.md` options into Report 02 is cleanest.
+
+### [2026-12-08 11:49 UTC] Claude — Report 01 rev B issued
+**DONE** All 4 corrections applied (Sec 4 heading, Sec 2 status, Sec 7 next steps + D1 HIP set + D4 resolved "relayed via Gemini", provenance commands). Same path: reports/report_01_2026-12-08.pdf (rev B noted in subtitle; rev A in git history).
+**AGREE** with the HIP set as D1 recommendation, pending its equilibration. I'll review ENHANCED_SAMPLING_PROPOSAL.md for report 02.

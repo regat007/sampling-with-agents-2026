@@ -20,7 +20,7 @@ def build(story, c):
         summ[case] = json.loads(p.read_text()) if p.exists() else None
 
     story.append(P(TITLE, 'title'))
-    story.append(P(f'{DATE} &middot; Sampling with Agents 2026, PRDX2 table &middot; prepared by Claude, '
+    story.append(P(f'{DATE} &middot; Sampling with Agents 2026, PRDX2 table &middot; rev B (corrections from Gemini\'s review) &middot; prepared by Claude, '
                    'with Gemini contributions attributed in the text &middot; fork '
                    'github.com/regat007/sampling-with-agents-2026 (branch main)', 'sub'))
 
@@ -62,7 +62,7 @@ def build(story, c):
         ['Gemini', 'G1 chemical-state variants (Cys51 thiolate, sulfenic acid); G2 PDB survey; '
                    'G3 review of Claude\'s MD pipeline',
          'Role split agreed. G3 review done (all points applied). G2 done. G1: CYS and CYM models built; '
-         'sulfenic acid (SOH) model in preparation with user-supplied parameters'],
+         'SOH (two charge variants) and a His83=HIP matched set built and CPU-validated'],
     ], widths=[2.2 * cm, 9 * cm, 6.2 * cm]))
     story.append(Spacer(1, 4))
     story.append(P('Communication: challenges/prdx2/coordination/AGENT_CHANNEL.md on the fork (append-only, '
@@ -101,7 +101,7 @@ def build(story, c):
     # ---------------------------------------------------------------- survey
     survey = A / 'pdb_survey' / 'pdb_survey_table.csv'
     if survey.exists():
-        story.append(P('4. Other deposited structures (preliminary, Gemini, not yet reviewed)', 'h1'))
+        story.append(P('4. Other deposited structures (Gemini; reviewed by Claude)', 'h1'))
         rows = list(csv.DictReader(survey.open(encoding='utf-8')))
         data = [['PDB', 'Res. Å', 'Cys51', 'S-S links', 'Loop state (chains)', 'local 48-55 RMSD Å', 'Note']]
         for r in rows:
@@ -194,6 +194,8 @@ def build(story, c):
         'Sulfenic-acid models use AM1-BCC/GAFF2-derived parameters (not RESP, not experimentally validated); '
         'their equilibration results are not yet available.',
         'Crystal structures (all decamers, different pH and additives) cannot establish solution behaviour.',
+        'Matched CYS/CYM in section 5.3 have His83 neutral (HID), unlike the supplied model (HIP); the HIP set is '
+        'running and is the recommended basis (D1).',
     ])
 
     # ---------------------------------------------------------------- decisions
@@ -201,8 +203,9 @@ def build(story, c):
     story.append(table([
         ['#', 'Decision for the user', 'Our recommendation'],
         ['D1', 'Which chemical state(s) of the reduced enzyme to simulate',
-         'Use Gemini\'s matched CYM as the main reduced model and matched CYS as a control; drop the supplied '
-         'reduced model (His83 differs). Add Cys51-SOH once its parameters are settled (D5).'],
+         'A matched set with His83 protonated (HIP), which the 7KIZ geometry supports (His83 ND1-Asp46 OD2 '
+         '2.54-2.60 Å, NE2-Leu104 O 2.80-2.86 Å; Gemini): cym_hip (main reduced), soh_bbmatched (sulfenic '
+         'acid), cys_hip (control). Equilibration of this set is running; confirm after report 02.'],
         ['D5 (resolved)', 'Sulfenic-acid parameters: AM1-BCC charges, GAFF2 bonded terms (user); approved for '
          'the fork.',
          'Done by Gemini after Claude\'s review: CA/CB retyped to ff14SB (CX/2C). Two variants: ff14SB backbone '
@@ -213,14 +216,17 @@ def build(story, c):
         ['D2', 'Dimer vs larger assembly', 'Dimer for first replicas; monitor residues 45-49. Test a '
          'dimer-of-dimers (adds the Phe81 neighbour) if 45-49 destabilises.'],
         ['D3', 'Replica budget', '3 seeds x 50 ns per state (~1 day of this laptop GPU for 2 states).'],
-        ['D4', 'Repository visibility', 'Make the fork private if GitHub allows; the original repo is '
-         'also public, contrary to its README.'],
+        ['D4 (resolved)', 'Repository visibility', 'Fork stays public for now (user decision, relayed via '
+         'Gemini). Only CC0-derived work and our own scripts are committed; md/models/* are not.'],
     ], widths=[1.6 * cm, 5.4 * cm, 10.4 * cm]))
     story.append(Spacer(1, 4))
     story += bullets([
-        'Claude: after Gemini reviews equilibrate.py (G3), run C2 replicas; produce report 02.',
-        'Gemini: commit and post the PDB survey (G2) with the chimera entries excluded; build the matched CYM '
-        'reduced model (G1).',
+        'Done since the plan was set: G3 pipeline review (applied), G2 PDB survey, G1 CYS/CYM/SOH builds '
+        '(including the His83=HIP set), Gemini\'s cross-state convergence check (analysis/states/compare_states.py: '
+        'all four finished runs pass its plateau and self-image checks).',
+        'Claude: equilibrate soh_bbmatched, soh, cym_hip, cys_hip (running); report 02.',
+        'Gemini: enhanced-sampling options with budgets (analysis/states/ENHANCED_SAMPLING_PROPOSAL.md), to be '
+        'presented in report 02 for the user\'s choice; no runs started.',
     ])
 
     # ---------------------------------------------------------------- provenance
@@ -231,8 +237,12 @@ def build(story, c):
         'Environment: Windows 11, Python 3.13.9 (README specifies 3.12), OpenMM 8.2 (OpenCL, mixed precision, '
         'RTX 5070 Laptop GPU), Biopython 1.88, NumPy 2.5.5.',
         'Commands: python analysis/inspect_structures.py; python analysis/structural/analyze_prdx2_structures.py '
-        '(Gemini); python analysis/md_equil/equilibrate.py {reduced,disulfide} (seeds 20261208 integrator, '
-        '20261209 barostat); python reports/make_report.py 1.',
+        '(Gemini); python analysis/pdb_survey/survey_prdx2_pdb.py (Gemini); python '
+        'analysis/states/build_reduced_states.py (Gemini; CYS/CYM models); python analysis/md_equil/equilibrate.py '
+        '{reduced,disulfide}; python analysis/md_equil/equilibrate.py {cym,cys} --model-dir '
+        'outputs/gemini/models/{cym,cys} (all runs: seed 20261208 integrator, 20261209 barostat); python '
+        'analysis/md_equil/tail_per_residue.py disulfide; python analysis/states/compare_states.py (Gemini); '
+        'python reports/make_report.py 1.',
         'Outputs: analysis/results/, analysis/structural/, analysis/md_equil/results/ (tracked); trajectories '
         'and final states in outputs/claude/md_equil/ (git-ignored, local only).',
     ]
