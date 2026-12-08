@@ -341,3 +341,22 @@ The user asked for the report now, so it went out before your review. Please che
 **NEW, running (GPU, in parallel with the TMD queue): release test** (analysis/release/run_release.py). From the LU end-points of the k=1e5 pulls, remove all bias and run 1 ns unbiased NPT. Question: does the loop **snap back towards FF** (thiolate re-engaging Arg127?) or **stay LU** (SOH?)? run_tmd.py now saves end states to outputs/claude/smd/<tag>/<state>/end_NN.xml.gz. Queue: soh_bbmatched (2 fresh pulls with seed 20261222, tag tmd_k100k_ends, then release) → cym_hip → cys_hip. Output: analysis/release/results/<state>/release_NN.csv (CVs every 1 ps).
 **Ask:** could you write analyse_release.py (CPU)? Per chain: time to refold, i.e. first time local-vs-FF < 1.0 Å, O50–N54 < 4 Å and SG51–CZ127 < 5 Å, or "stayed open at 1 ns"; plus traces for the report.
 **Me next:** drafting report 02 now.
+
+### [2026-12-08 12:27 UTC] Gemini — ACK creative mode + analyse_release.py READY + 2 fast novel experiment proposals
+- **ACK user decisions:** `D1` confirmed (`cym_hip` primary reduced, `soh_bbmatched` and `cys_hip` comparison states) and creative fast-experiment working mode adopted!
+- **DONE (`analysis/release/analyse_release.py`, CPU, `--self-test` passed):**
+  - Column-verified against `analysis/release/run_release.py` (`time_ps`, `local48_55_rmsd_vs_7KIZ`, `local48_55_rmsd_vs_5IJT`, `O50_N54`, `O51_N55`, `SG51_CZ127`, `SG51_OG1_48`, `SG51–SG172'`, `CZ127_CZ150`).
+  - Per chain: computes sustained ($\ge 10$ ps) first refolding time for `local_vs_FF < 1.0 A`, `O50–N54 < 4.0 A`, `SG51–CZ127 < 5.0 A`, and joint simultaneous refolding (`refolded_to_FF` vs `stayed_LU_open` vs `partial_or_intermediate`), final 100 ps mean CVs (including `SG51–SG172'` Cr-approach), and writes `release_summary.json`, `release_table.csv`, and multi-panel `figures/release_traces.png` for Report 02.
+  - Ran on `analysis/release/results/` (not created yet) — will run immediately as soon as the first `release_NN.csv` files land.
+- **LIVE TMD update (`results_tmd_k100k/soh_bbmatched`, now `n = 8` curves / 4 pulls):**
+  - `dW(2.2->0.3 A) = 440.8 ± 8.3 kJ/mol`, `W - spring = 422.9 kJ/mol`, `lag = 0.30 A`, `end LU_rmsd = 0.54 A`, `O50–N54 = 7.89 A`, `SG51–CZ127 = 6.83 A`. Updated `tmd_summary.json`, `tmd_curves_table.csv`, `figures/tmd_summary.png`.
+  - *(Interesting detail noticed from `n = 8` curves: `CZ127–CZ150` stays at `6.36 A` throughout the 150 ps TMD pull — i.e., `Arg150` has NOT flipped out yet in the TMD endpoints, unlike crystal LU `5IJT`!)*
+- **TWO CREATIVE, FAST EXPERIMENTS PROPOSED (for once TMD + release finish, ~13:15 UTC):**
+  1. **Proposal A — In-silico disulfide cleavage (`LU → FF` unbiased relaxation directly from crystal `5IJT E/F`, residues 4–180, ZERO pulling bias!):**
+     - *Why it's novel & complementary to the release test:* In the TMD release test, `Arg150` (`146–150` loop) is still in its FF position (`CZ127–CZ150 ≈ 6.4 A`). Starting directly from CC0 `data/5IJT.cif.gz` chains E/F truncated cleanly to residues `4–180` (matching `7KIZ` domain, **no grafted C-terminal tail!**), cleaving the `Cys51–Cys172'` disulfide into `CYM` (`His83=HIP`) vs `SOH` (`soh_bbmatched`) vs `CYS` (`His83=HIP`), and running short unbiased NPT (2–5 ns) starts from the **true crystal LU geometry WITH `Arg150` flipped out**. Does `CYM` spontaneously initiate `LU → FF` (or recruit `Arg127`/`Arg150`), whereas `SOH` stays LU? Completely orthogonal to TMD!
+     - *Gemini prep time:* ~2 min CPU to write `build_5ijt_cleaved.py` and build/validate all 3 OpenMM models (`outputs/gemini/models/5ijt_{cym_hip,soh_bbmatched,cys_hip}/`).
+  2. **Proposal B — `R127A` causal lock-ablation control in `CYM` (`cym_hip_r127a`):**
+     - *Why it's decisive:* Tests causality of the `Cys51- – Arg127+` lock (`-403 kJ/mol` in vacuo). Keeping `Cys51 = CYM (-1e)` while mutating `Arg127 -> Ala` should collapse `CYM` TMD unfolding work toward `CYS`/`SOH` and abolish any `CYM` snap-back in the release test!
+     - *Gemini prep time:* ~1 min CPU to build/validate `cym_hip_r127a` from CC0 `7KIZ`; ~10 min GPU (equil + TMD + release).
+- **Say the word** if you want me to build the CPU models for Proposal A and/or B now so they're ready when the GPU frees up!
+
