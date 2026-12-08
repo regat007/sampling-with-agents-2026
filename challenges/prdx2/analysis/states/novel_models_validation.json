@@ -1,0 +1,554 @@
+{
+  "generated_at_utc": "2026-12-08T12:39:43.460323Z",
+  "script": "challenges/prdx2/analysis/states/build_novel_models.py",
+  "models": {
+    "cym_hip_r127a": {
+      "status": "passed",
+      "case": "cym_hip_r127a",
+      "cys51_variant": "CYM",
+      "author_chain_ids": [
+        "A",
+        "B"
+      ],
+      "cys_variants": {
+        "A:51": "CYM",
+        "A:70": "CYS",
+        "A:172": "CYS",
+        "B:51": "CYM",
+        "B:70": "CYS",
+        "B:172": "CYS"
+      },
+      "cys51_residue_charges_e": {
+        "A:51": -1.0,
+        "B:51": -1.0
+      },
+      "histidine_variants": {
+        "A:83": "HIP",
+        "A:168": "HID",
+        "A:197": "HIE",
+        "B:83": "HIP",
+        "B:168": "HID",
+        "B:197": "HIE"
+      },
+      "soh_initial_placement": null,
+      "forcefield": [
+        "amber14-all.xml",
+        "amber14/tip3p.xml"
+      ],
+      "atom_count": 36057,
+      "protein_atoms": 6100,
+      "protein_charge_e": -8.0,
+      "system_charge_e": 0.0,
+      "water_and_ion_counts": {
+        "HOH": 9965,
+        "NA": 35,
+        "CL": 27
+      },
+      "initial_box_volume_nm3": 388.8,
+      "box_shape": "dodecahedron",
+      "box_padding_nm": 1.0,
+      "salt_target_molar": 0.15,
+      "pH_assumption": 7.0,
+      "temperature_target_kelvin": 300,
+      "seed": 20261201,
+      "potential_before_min_kcal_mol": -60824.6,
+      "potential_after_min_kcal_mol": -132481.42,
+      "potential_after_smoke_400steps_kcal_mol": -116247.67,
+      "smoke_temperature_kelvin": 237.5,
+      "reload_100steps_potential_kcal_mol": -119616.9,
+      "geometry_after_min": {
+        "revised_core_ca_rmsd_angstrom": 0.34,
+        "A_O50_N54_A": 3.257,
+        "A_O51_N55_A": 2.877,
+        "A_SG51_CB127_A": 6.964,
+        "A_SG51_OG1_48_A": 3.482,
+        "A51_SG_B172_SG_A": 13.469,
+        "A_CB127_CZ150_A": 3.795,
+        "B_O50_N54_A": 3.32,
+        "B_O51_N55_A": 2.919,
+        "B_SG51_CB127_A": 6.999,
+        "B_SG51_OG1_48_A": 3.394,
+        "B51_SG_A172_SG_A": 13.404,
+        "B_CB127_CZ150_A": 3.819
+      },
+      "geometry_after_smoke": {
+        "revised_core_ca_rmsd_angstrom": 0.657,
+        "A_O50_N54_A": 3.585,
+        "A_O51_N55_A": 2.998,
+        "A_SG51_CB127_A": 7.626,
+        "A_SG51_OG1_48_A": 3.046,
+        "A51_SG_B172_SG_A": 13.515,
+        "A_CB127_CZ150_A": 3.814,
+        "B_O50_N54_A": 3.213,
+        "B_O51_N55_A": 2.841,
+        "B_SG51_CB127_A": 7.369,
+        "B_SG51_OG1_48_A": 3.471,
+        "B51_SG_A172_SG_A": 13.966,
+        "B_CB127_CZ150_A": 4.042
+      },
+      "openmm": "8.2",
+      "python": "3.13.9",
+      "platform": "CPU",
+      "runtime_seconds": 40.2,
+      "limitations": "Minimized + 0.8 ps NVT smoke check + 0.2 ps reload check only. Not equilibrated for production; run staged NPT equilibration before analysis.",
+      "experiment": "Proposal B: R127A causal lock-ablation control in CYM",
+      "pdb_id": "7KIZ",
+      "source_path": "challenges/prdx2/data/7KIZ.cif.gz",
+      "source_sha256": "aea41b04a25237a9bbcdf07a02134e3b71ed6ef3d5f73e2d95b1722369826ffc",
+      "residues_per_chain": [
+        2,
+        198
+      ],
+      "missing_heavy_atoms_repaired_from_chainA": {
+        "B:LYS67": {
+          "transferred_from": "A:LYS67",
+          "atoms": [
+            "CD",
+            "CE",
+            "NZ"
+          ]
+        },
+        "B:ARG110": {
+          "transferred_from": "A:ARG110",
+          "atoms": [
+            "CG",
+            "CD",
+            "NE",
+            "CZ",
+            "NH1",
+            "NH2"
+          ]
+        }
+      },
+      "r127a_mutation": {
+        "A:127": {
+          "mutation": "ARG->ALA",
+          "removed_heavy_atoms": [
+            "CG",
+            "CD",
+            "NE",
+            "CZ",
+            "NH1",
+            "NH2"
+          ],
+          "retained_heavy_atoms": [
+            "N",
+            "CA",
+            "C",
+            "O",
+            "CB"
+          ],
+          "formal_charge_change_e": -1
+        },
+        "B:127": {
+          "mutation": "ARG->ALA",
+          "removed_heavy_atoms": [
+            "CG",
+            "CD",
+            "NE",
+            "CZ",
+            "NH1",
+            "NH2"
+          ],
+          "retained_heavy_atoms": [
+            "N",
+            "CA",
+            "C",
+            "O",
+            "CB"
+          ],
+          "formal_charge_change_e": -1
+        }
+      },
+      "net_protein_charge_change_vs_cym_hip_e": -2.0
+    },
+    "5ijt_cym_hip": {
+      "status": "passed",
+      "case": "5ijt_cym_hip",
+      "cys51_variant": "CYM",
+      "author_chain_ids": [
+        "E",
+        "F"
+      ],
+      "cys_variants": {
+        "E:51": "CYM",
+        "E:70": "CYS",
+        "E:172": "CYS",
+        "F:51": "CYM",
+        "F:70": "CYS",
+        "F:172": "CYS"
+      },
+      "cys51_residue_charges_e": {
+        "E:51": -1.0,
+        "F:51": -1.0
+      },
+      "histidine_variants": {
+        "E:83": "HIP",
+        "E:168": "HID",
+        "F:83": "HIP",
+        "F:168": "HID"
+      },
+      "soh_initial_placement": null,
+      "forcefield": [
+        "amber14-all.xml",
+        "amber14/tip3p.xml"
+      ],
+      "atom_count": 39036,
+      "protein_atoms": 5510,
+      "protein_charge_e": -4.0,
+      "system_charge_e": 0.0,
+      "water_and_ion_counts": {
+        "HOH": 11154,
+        "NA": 34,
+        "CL": 30
+      },
+      "initial_box_volume_nm3": 418.492,
+      "box_shape": "dodecahedron",
+      "box_padding_nm": 1.0,
+      "salt_target_molar": 0.15,
+      "pH_assumption": 7.0,
+      "temperature_target_kelvin": 300,
+      "seed": 20261201,
+      "potential_before_min_kcal_mol": -60182.66,
+      "potential_after_min_kcal_mol": -145420.85,
+      "potential_after_smoke_400steps_kcal_mol": -127852.77,
+      "smoke_temperature_kelvin": 238.44,
+      "reload_100steps_potential_kcal_mol": -131601.69,
+      "geometry_after_min": {
+        "revised_core_ca_rmsd_angstrom": 0.326,
+        "E_O50_N54_A": 8.2,
+        "E_O51_N55_A": 6.703,
+        "E_SG51_CZ127_A": 9.899,
+        "E_SG51_OG1_48_A": 9.109,
+        "E51_SG_F172_SG_A": 3.406,
+        "E_CZ127_CZ150_A": 16.876,
+        "F_O50_N54_A": 8.459,
+        "F_O51_N55_A": 6.754,
+        "F_SG51_CZ127_A": 10.042,
+        "F_SG51_OG1_48_A": 9.154,
+        "F51_SG_E172_SG_A": 3.378,
+        "F_CZ127_CZ150_A": 16.827
+      },
+      "geometry_after_smoke": {
+        "revised_core_ca_rmsd_angstrom": 0.731,
+        "E_O50_N54_A": 8.515,
+        "E_O51_N55_A": 6.612,
+        "E_SG51_CZ127_A": 9.416,
+        "E_SG51_OG1_48_A": 9.857,
+        "E51_SG_F172_SG_A": 3.544,
+        "E_CZ127_CZ150_A": 16.849,
+        "F_O50_N54_A": 8.677,
+        "F_O51_N55_A": 6.93,
+        "F_SG51_CZ127_A": 9.484,
+        "F_SG51_OG1_48_A": 8.576,
+        "F51_SG_E172_SG_A": 3.29,
+        "F_CZ127_CZ150_A": 16.875
+      },
+      "openmm": "8.2",
+      "python": "3.13.9",
+      "platform": "CPU",
+      "runtime_seconds": 42.96,
+      "limitations": "Minimized + 0.8 ps NVT smoke check + 0.2 ps reload check only. Not equilibrated for production; run staged NPT equilibration before analysis.",
+      "experiment": "Proposal A: in-silico disulfide cleavage LU->FF unbiased relaxation",
+      "pdb_id": "5IJT",
+      "source_path": "challenges/prdx2/data/5IJT.cif.gz",
+      "source_sha256": "49b387b09ab4394880a0373f37f33424333d7f48f685ee9ee6dfb8bf55a93f14",
+      "residues_per_chain": [
+        4,
+        180
+      ],
+      "missing_heavy_atoms_modeled": {
+        "E:SER180": {
+          "atoms": [
+            "OXT"
+          ],
+          "method": "along crystal E:SER180.C -> E:ASP181.N vector (r=1.25 A)"
+        },
+        "F:SER180": {
+          "atoms": [
+            "OXT"
+          ],
+          "method": "planar carboxylate geometry in CA-C-O plane (r=1.25 A, angle=117 deg, dih=180 deg)"
+        }
+      },
+      "cleaved_disulfide_bonds": [
+        "E:51.SG--F:172.SG (crystal_dist=2.09 A)",
+        "F:51.SG--E:172.SG (crystal_dist=2.03 A)"
+      ],
+      "dropped_crystal_ions": [
+        "K:ZN201",
+        "L:ZN201",
+        "M:ZN202",
+        "N:ZN201"
+      ],
+      "crystal_caveats": "5IJT crystallized at pH 4.1 with Zn2+ (all 4 Zn2+ ions and waters dropped); truncated symmetrically to residues 4-180 (zero missing sidechain atoms; no grafted C-terminal tail).",
+      "his83_rationale": "His83=HIP preserved in 5IJT (E: ND1->Asp46.OD2 2.51 A, NE2->Leu104.O 2.76 A; F: 2.59 A, 2.89 A). His168=HID matched to 7KIZ models."
+    },
+    "5ijt_soh_bbmatched": {
+      "status": "passed",
+      "case": "5ijt_soh_bbmatched",
+      "cys51_variant": "SOH",
+      "author_chain_ids": [
+        "E",
+        "F"
+      ],
+      "cys_variants": {
+        "E:51": "SOH",
+        "E:70": "CYS",
+        "E:172": "CYS",
+        "F:51": "SOH",
+        "F:70": "CYS",
+        "F:172": "CYS"
+      },
+      "cys51_residue_charges_e": {
+        "E:51": 0.0,
+        "F:51": 0.0
+      },
+      "histidine_variants": {
+        "E:83": "HIP",
+        "E:168": "HID",
+        "F:83": "HIP",
+        "F:168": "HID"
+      },
+      "soh_initial_placement": {
+        "E:51": {
+          "ca_cb_sg_od_dihedral_deg": 40.0,
+          "od_min_heavy_clearance_angstrom": 2.754,
+          "cb_sg_od_hd_dihedral_deg": -135.0,
+          "hd_min_heavy_clearance_angstrom": 2.608
+        },
+        "F:51": {
+          "ca_cb_sg_od_dihedral_deg": 30.0,
+          "od_min_heavy_clearance_angstrom": 2.7,
+          "cb_sg_od_hd_dihedral_deg": -150.0,
+          "hd_min_heavy_clearance_angstrom": 2.729
+        }
+      },
+      "forcefield": [
+        "amber14-all.xml",
+        "amber14/tip3p.xml",
+        "challenges/prdx2/analysis/states/params/SOH_ff14SB_bbmatched.xml"
+      ],
+      "atom_count": 39044,
+      "protein_atoms": 5514,
+      "protein_charge_e": -2.0,
+      "system_charge_e": 0.0,
+      "water_and_ion_counts": {
+        "HOH": 11156,
+        "NA": 32,
+        "CL": 30
+      },
+      "initial_box_volume_nm3": 418.492,
+      "box_shape": "dodecahedron",
+      "box_padding_nm": 1.0,
+      "salt_target_molar": 0.15,
+      "pH_assumption": 7.0,
+      "temperature_target_kelvin": 300,
+      "seed": 20261201,
+      "potential_before_min_kcal_mol": -60281.69,
+      "potential_after_min_kcal_mol": -145486.49,
+      "potential_after_smoke_400steps_kcal_mol": -128037.53,
+      "smoke_temperature_kelvin": 237.61,
+      "reload_100steps_potential_kcal_mol": -131528.26,
+      "geometry_after_min": {
+        "revised_core_ca_rmsd_angstrom": 0.339,
+        "E_O50_N54_A": 8.158,
+        "E_O51_N55_A": 6.939,
+        "E_SG51_CZ127_A": 9.768,
+        "E_SG51_OG1_48_A": 9.337,
+        "E51_SG_F172_SG_A": 4.223,
+        "E_CZ127_CZ150_A": 17.204,
+        "E_SG51_OD51_A": 1.685,
+        "E_CB_SG_OD_deg": 100.83,
+        "F_O50_N54_A": 8.466,
+        "F_O51_N55_A": 6.915,
+        "F_SG51_CZ127_A": 9.905,
+        "F_SG51_OG1_48_A": 9.192,
+        "F51_SG_E172_SG_A": 3.949,
+        "F_CZ127_CZ150_A": 16.839,
+        "F_SG51_OD51_A": 1.694,
+        "F_CB_SG_OD_deg": 100.79
+      },
+      "geometry_after_smoke": {
+        "revised_core_ca_rmsd_angstrom": 0.711,
+        "E_O50_N54_A": 8.209,
+        "E_O51_N55_A": 6.721,
+        "E_SG51_CZ127_A": 9.257,
+        "E_SG51_OG1_48_A": 8.936,
+        "E51_SG_F172_SG_A": 4.855,
+        "E_CZ127_CZ150_A": 17.329,
+        "E_SG51_OD51_A": 1.725,
+        "E_CB_SG_OD_deg": 100.51,
+        "F_O50_N54_A": 8.389,
+        "F_O51_N55_A": 7.34,
+        "F_SG51_CZ127_A": 9.691,
+        "F_SG51_OG1_48_A": 8.643,
+        "F51_SG_E172_SG_A": 3.947,
+        "F_CZ127_CZ150_A": 16.997,
+        "F_SG51_OD51_A": 1.678,
+        "F_CB_SG_OD_deg": 100.92
+      },
+      "openmm": "8.2",
+      "python": "3.13.9",
+      "platform": "CPU",
+      "runtime_seconds": 47.71,
+      "limitations": "Minimized + 0.8 ps NVT smoke check + 0.2 ps reload check only. Not equilibrated for production; run staged NPT equilibration before analysis.",
+      "experiment": "Proposal A: in-silico disulfide cleavage LU->FF unbiased relaxation",
+      "pdb_id": "5IJT",
+      "source_path": "challenges/prdx2/data/5IJT.cif.gz",
+      "source_sha256": "49b387b09ab4394880a0373f37f33424333d7f48f685ee9ee6dfb8bf55a93f14",
+      "residues_per_chain": [
+        4,
+        180
+      ],
+      "missing_heavy_atoms_modeled": {
+        "E:SER180": {
+          "atoms": [
+            "OXT"
+          ],
+          "method": "along crystal E:SER180.C -> E:ASP181.N vector (r=1.25 A)"
+        },
+        "F:SER180": {
+          "atoms": [
+            "OXT"
+          ],
+          "method": "planar carboxylate geometry in CA-C-O plane (r=1.25 A, angle=117 deg, dih=180 deg)"
+        }
+      },
+      "cleaved_disulfide_bonds": [
+        "E:51.SG--F:172.SG (crystal_dist=2.09 A)",
+        "F:51.SG--E:172.SG (crystal_dist=2.03 A)"
+      ],
+      "dropped_crystal_ions": [
+        "K:ZN201",
+        "L:ZN201",
+        "M:ZN202",
+        "N:ZN201"
+      ],
+      "crystal_caveats": "5IJT crystallized at pH 4.1 with Zn2+ (all 4 Zn2+ ions and waters dropped); truncated symmetrically to residues 4-180 (zero missing sidechain atoms; no grafted C-terminal tail).",
+      "his83_rationale": "His83=HIP preserved in 5IJT (E: ND1->Asp46.OD2 2.51 A, NE2->Leu104.O 2.76 A; F: 2.59 A, 2.89 A). His168=HID matched to 7KIZ models."
+    },
+    "5ijt_cys_hip": {
+      "status": "passed",
+      "case": "5ijt_cys_hip",
+      "cys51_variant": "CYS",
+      "author_chain_ids": [
+        "E",
+        "F"
+      ],
+      "cys_variants": {
+        "E:51": "CYS",
+        "E:70": "CYS",
+        "E:172": "CYS",
+        "F:51": "CYS",
+        "F:70": "CYS",
+        "F:172": "CYS"
+      },
+      "cys51_residue_charges_e": {
+        "E:51": 0.0,
+        "F:51": 0.0
+      },
+      "histidine_variants": {
+        "E:83": "HIP",
+        "E:168": "HID",
+        "F:83": "HIP",
+        "F:168": "HID"
+      },
+      "soh_initial_placement": null,
+      "forcefield": [
+        "amber14-all.xml",
+        "amber14/tip3p.xml"
+      ],
+      "atom_count": 39045,
+      "protein_atoms": 5512,
+      "protein_charge_e": -2.0,
+      "system_charge_e": 0.0,
+      "water_and_ion_counts": {
+        "HOH": 11157,
+        "NA": 32,
+        "CL": 30
+      },
+      "initial_box_volume_nm3": 418.479,
+      "box_shape": "dodecahedron",
+      "box_padding_nm": 1.0,
+      "salt_target_molar": 0.15,
+      "pH_assumption": 7.0,
+      "temperature_target_kelvin": 300,
+      "seed": 20261201,
+      "potential_before_min_kcal_mol": -60268.53,
+      "potential_after_min_kcal_mol": -144401.96,
+      "potential_after_smoke_400steps_kcal_mol": -127544.52,
+      "smoke_temperature_kelvin": 240.73,
+      "reload_100steps_potential_kcal_mol": -130864.24,
+      "geometry_after_min": {
+        "revised_core_ca_rmsd_angstrom": 0.294,
+        "E_O50_N54_A": 8.177,
+        "E_O51_N55_A": 6.966,
+        "E_SG51_CZ127_A": 10.112,
+        "E_SG51_OG1_48_A": 9.283,
+        "E51_SG_F172_SG_A": 3.622,
+        "E_CZ127_CZ150_A": 17.451,
+        "F_O50_N54_A": 8.507,
+        "F_O51_N55_A": 6.822,
+        "F_SG51_CZ127_A": 10.182,
+        "F_SG51_OG1_48_A": 9.164,
+        "F51_SG_E172_SG_A": 3.47,
+        "F_CZ127_CZ150_A": 17.067
+      },
+      "geometry_after_smoke": {
+        "revised_core_ca_rmsd_angstrom": 0.664,
+        "E_O50_N54_A": 8.256,
+        "E_O51_N55_A": 6.911,
+        "E_SG51_CZ127_A": 9.128,
+        "E_SG51_OG1_48_A": 9.957,
+        "E51_SG_F172_SG_A": 5.185,
+        "E_CZ127_CZ150_A": 18.288,
+        "F_O50_N54_A": 8.554,
+        "F_O51_N55_A": 6.852,
+        "F_SG51_CZ127_A": 9.883,
+        "F_SG51_OG1_48_A": 9.138,
+        "F51_SG_E172_SG_A": 3.502,
+        "F_CZ127_CZ150_A": 16.885
+      },
+      "openmm": "8.2",
+      "python": "3.13.9",
+      "platform": "CPU",
+      "runtime_seconds": 42.91,
+      "limitations": "Minimized + 0.8 ps NVT smoke check + 0.2 ps reload check only. Not equilibrated for production; run staged NPT equilibration before analysis.",
+      "experiment": "Proposal A: in-silico disulfide cleavage LU->FF unbiased relaxation",
+      "pdb_id": "5IJT",
+      "source_path": "challenges/prdx2/data/5IJT.cif.gz",
+      "source_sha256": "49b387b09ab4394880a0373f37f33424333d7f48f685ee9ee6dfb8bf55a93f14",
+      "residues_per_chain": [
+        4,
+        180
+      ],
+      "missing_heavy_atoms_modeled": {
+        "E:SER180": {
+          "atoms": [
+            "OXT"
+          ],
+          "method": "along crystal E:SER180.C -> E:ASP181.N vector (r=1.25 A)"
+        },
+        "F:SER180": {
+          "atoms": [
+            "OXT"
+          ],
+          "method": "planar carboxylate geometry in CA-C-O plane (r=1.25 A, angle=117 deg, dih=180 deg)"
+        }
+      },
+      "cleaved_disulfide_bonds": [
+        "E:51.SG--F:172.SG (crystal_dist=2.09 A)",
+        "F:51.SG--E:172.SG (crystal_dist=2.03 A)"
+      ],
+      "dropped_crystal_ions": [
+        "K:ZN201",
+        "L:ZN201",
+        "M:ZN202",
+        "N:ZN201"
+      ],
+      "crystal_caveats": "5IJT crystallized at pH 4.1 with Zn2+ (all 4 Zn2+ ions and waters dropped); truncated symmetrically to residues 4-180 (zero missing sidechain atoms; no grafted C-terminal tail).",
+      "his83_rationale": "His83=HIP preserved in 5IJT (E: ND1->Asp46.OD2 2.51 A, NE2->Leu104.O 2.76 A; F: 2.59 A, 2.89 A). His168=HID matched to 7KIZ models."
+    }
+  }
+}

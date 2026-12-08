@@ -297,7 +297,26 @@ def analyze_state(state_dir: Path) -> dict | None:
               "SG51_CZ127_A", "SG51_OG1_48_A", "SG51_SG172p_A", "CZ127_CZ150_A"):
         vals = [c["end_state_LU_check"][k] for c in curves_record if k in c["end_state_LU_check"]]
         if vals:
-            end_summary[k] = {"mean": round(float(np.mean(vals)), 2), "sd": round(float(np.std(vals, ddof=1)), 2) if len(vals) > 1 else 0.0}
+            end_summary[k] = {
+                "mean": round(float(np.mean(vals)), 2),
+                "sd": round(float(np.std(vals, ddof=1)), 2) if len(vals) > 1 else 0.0,
+                "median": round(float(np.median(vals)), 2),
+                "min": round(float(np.min(vals)), 2),
+                "max": round(float(np.max(vals)), 2),
+            }
+
+    # Headline metric (per Claude 12:36 UTC): sidechain release decoupling from backbone unwinding
+    sg_r127_end = [c["end_state_LU_check"]["SG51_CZ127_A"] for c in curves_record if "SG51_CZ127_A" in c["end_state_LU_check"]]
+    n_rel = sum(v > 6.0 for v in sg_r127_end)
+    sidechain_release = {
+        "n_end_SG51_CZ127_gt_6A": n_rel,
+        "n_total": len(sg_r127_end),
+        "frac_end_SG51_CZ127_gt_6A": round(n_rel / len(sg_r127_end), 3) if sg_r127_end else None,
+        "end_SG51_CZ127_values_A": [round(v, 2) for v in sg_r127_end],
+        "end_SG51_CZ127_mean_A": round(float(np.mean(sg_r127_end)), 2) if sg_r127_end else None,
+        "end_SG51_CZ127_sd_A": round(float(np.std(sg_r127_end, ddof=1)), 2) if len(sg_r127_end) > 1 else (0.0 if sg_r127_end else None),
+        "end_SG51_CZ127_median_A": round(float(np.median(sg_r127_end)), 2) if sg_r127_end else None,
+    }
 
     return {
         "state": state_dir.name,
@@ -306,6 +325,7 @@ def analyze_state(state_dir: Path) -> dict | None:
         "k_kJmol_nm2": k_tmd,
         "pull_ps": run_meta.get("pull_ps", 150.0),
         "R_start_mean_A": round(10.0 * float(np.mean([c["R_start_nm"] for c in curves_record])), 2),
+        "sidechain_release_headline": sidechain_release,
         "work_stats": work_stats,
         "contact_breaking_R0_A": break_summary,
         "breaking_order_counts": ordering,
@@ -324,11 +344,19 @@ def make_figure(states: dict[str, dict]) -> str | None:
     if not HAS_MPL or not states:
         return None
     FIG_DIR.mkdir(parents=True, exist_ok=True)
-    order = [s for s in ("cym_hip", "cym", "soh_bbmatched", "cys_hip", "cys") if s in states] + \
-            [s for s in sorted(states) if s not in ("cym_hip", "cym", "soh_bbmatched", "cys_hip", "cys")]
-    palette = {"cym_hip": "#1b9e77", "cym": "#66c2a5", "soh_bbmatched": "#d95f02", "cys_hip": "#7570b3", "cys": "#9e9ac8"}
+    order = [s for s in ("cym_hip", "cym_hip_r127a", "cym", "soh_bbmatched", "cys_hip", "cys") if s in states] + \
+            [s for s in sorted(states) if s not in ("cym_hip", "cym_hip_r127a", "cym", "soh_bbmatched", "cys_hip", "cys")]
+    palette = {
+        "cym_hip": "#1b9e77",
+        "cym_hip_r127a": "#e7298a",
+        "cym": "#66c2a5",
+        "soh_bbmatched": "#d95f02",
+        "cys_hip": "#7570b3",
+        "cys": "#9e9ac8",
+    }
 
-    fig, axes = plt.subplots(1, 3, figsize=(12.6, 4.1), dpi=170)
+    fig, axes_2d = plt.subplots(2, 2, figsize=(11.5, 8.0), dpi=170)
+    axes = axes_2d.ravel()
 
     # Panel A: Aligned work W(2.2 -> R0 A) vs R0 (inverted x-axis: FF on left -> LU on right!)
     ax = axes[0]
@@ -362,8 +390,32 @@ def make_figure(states: dict[str, dict]) -> str | None:
     ax.legend(fontsize=7.5)
     ax.grid(axis="y", alpha=0.25)
 
-    # Panel C: Contact breaking order (inverted x-axis: earlier breaks on LEFT)
+    # Panel C: Headline metric — End SG51–Arg127.CZ distribution & fraction released (> 6 Å)
     ax = axes[2]
+    rng_jit = np.random.default_rng(42)
+    r127_states = [n for n in order if states[n]["sidechain_release_headline"]["n_total"] > 0]
+    xr = np.arange(len(r127_states))
+    for i, name in enumerate(r127_states):
+        sr = states[name]["sidechain_release_headline"]
+        vals = np.asarray(sr["end_SG51_CZ127_values_A"], dtype=float)
+        col = palette.get(name, "#444")
+        jitter = rng_jit.uniform(-0.14, 0.14, size=len(vals))
+        ax.scatter(np.full(len(vals), i) + jitter, vals, color=col, s=36, alpha=0.88, edgecolor="#222", lw=0.5, zorder=3)
+        ax.hlines(np.mean(vals), i - 0.25, i + 0.25, color="#111", lw=2.0, zorder=4)
+        ax.text(i, max(vals) + 0.45, f"{sr['n_end_SG51_CZ127_gt_6A']}/{sr['n_total']} > 6 Å",
+                ha="center", va="bottom", fontsize=7.8, fontweight="bold", color=col)
+    ax.axhline(6.0, color="#c0392b", ls="--", lw=1.2, label="Release threshold (6.0 Å)")
+    ax.axhline(3.5, color="#7f8c8d", ls=":", lw=1.0, label="FF crystal (3.5 Å)")
+    ax.set_xticks(xr)
+    ax.set_xticklabels(r127_states, rotation=20, ha="right", fontsize=8)
+    ax.set_ylabel("End SG51–Arg127.CZ distance, Å")
+    ax.set_ylim(2.5, max(12.5, max((max(states[n]["sidechain_release_headline"]["end_SG51_CZ127_values_A"]) for n in r127_states), default=11.0) + 1.5))
+    ax.set_title("C. Side-Chain Release at LU Backbone (SG51–Arg127)")
+    ax.legend(fontsize=7.2, loc="lower right")
+    ax.grid(axis="y", alpha=0.25)
+
+    # Panel D: Contact breaking order (inverted x-axis: earlier breaks on LEFT)
+    ax = axes[3]
     bkeys = ["O50_N54_gt_4p5A", "SG51_OG1_48_gt_5A", "SG51_CZ127_gt_6A", "O51_N55_gt_4p5A", "CZ127_CZ150_gt_8A"]
     blabels = ["O50–N54\n>4.5 Å", "SG51–Thr48\n>5.0 Å", "SG51–Arg127\n>6.0 Å", "O51–N55\n>4.5 Å", "Arg127–150\n>8.0 Å"]
     y = np.arange(len(bkeys))
@@ -378,7 +430,7 @@ def make_figure(states: dict[str, dict]) -> str | None:
     ax.set_yticks(y)
     ax.set_yticklabels(blabels, fontsize=7.5)
     ax.set_xlabel("First-breaking R₀, Å  (earlier → later)")
-    ax.set_title("C. Order of Contact Breaking (mean ± SD)")
+    ax.set_title("D. Order of Contact Breaking (mean ± SD)")
     ax.legend(fontsize=7)
     ax.grid(axis="x", alpha=0.25)
 
@@ -461,12 +513,13 @@ def main():
     for name, res in clean.items():
         sf = res["work_stats"]["final_R0_0p03nm"]["W_aligned_from_0p22nm"]
         es = res["end_state_LU_summary"]
+        sr = res["sidechain_release_headline"]
         lag_mean = float(np.mean([c["spring_lag_end_A"] for c in res["curves"]]))
         w_nospr = float(np.mean([c["W_minus_spring_end_kJ"] for c in res["curves"]]))
+        rel_str = f"{sr['n_end_SG51_CZ127_gt_6A']}/{sr['n_total']}" if sr["n_total"] else "n/a"
         print(f"  {name:14s} (n={res['n_curves']:2d}) | dW(2.2->0.3A)={sf['mean_W_kJmol']:6.1f} +/- {sf['se_W_kJmol']:4.1f} kJ/mol "
-              f"| W-spr={w_nospr:6.1f} | lag={lag_mean:4.2f} A | Jarz={sf['deltaF_jarzynski_biased_kJmol']:6.1f} (Neff={sf['jarzynski_N_eff']:.2f}) "
-              f"| end LU_rmsd={es.get('local48_55_vs_LU_A',{}).get('mean')} A, O50-N54={es.get('O50_N54_A',{}).get('mean')} A, "
-              f"SG51-CZ127={es.get('SG51_CZ127_A',{}).get('mean')} A")
+              f"| W-spr={w_nospr:6.1f} | lag={lag_mean:4.2f} A | end LU={es.get('local48_55_vs_LU_A',{}).get('mean')} A, "
+              f"SG51-R127={es.get('SG51_CZ127_A',{}).get('mean')} A (released>6A: {rel_str})")
 
 
 if __name__ == "__main__":

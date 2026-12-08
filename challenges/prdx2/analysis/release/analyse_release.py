@@ -81,19 +81,20 @@ def analyze_state(state_dir: Path) -> dict | None:
             loc_lu = np.array([float(r[f"{c}_local48_55_rmsd_vs_5IJT"]) for r in rows])
             o50 = np.array([float(r[f"{c}_O50_N54"]) for r in rows])
             o51 = np.array([float(r[f"{c}_O51_N55"]) for r in rows])
-            sg_arg = np.array([float(r[f"{c}_SG51_CZ127"]) for r in rows])
+            sg_arg_col = next((col for col in (f"{c}_SG51_CZ127", f"{c}_SG51_CB127") if col in rows[0]), None)
+            sg_arg = np.array([float(r[sg_arg_col]) for r in rows]) if sg_arg_col else None
             sg_thr = np.array([float(r[f"{c}_SG51_OG1_48"]) for r in rows])
             sg_cr = np.array([float(r[f"{c}51_SG_{partner}172_SG"]) for r in rows])
             r127_150 = np.array([float(r[f"{c}_CZ127_CZ150"]) for r in rows]) if f"{c}_CZ127_CZ150" in rows[0] else None
 
             c_loc = loc_ff < 1.0
             c_o50 = o50 < 4.0
-            c_arg = sg_arg < 5.0
-            c_joint = c_loc & c_o50 & c_arg
+            c_arg = (sg_arg < 5.0) if (sg_arg is not None and sg_arg_col.endswith("CZ127")) else None
+            c_joint = (c_loc & c_o50 & c_arg) if c_arg is not None else (c_loc & c_o50)
 
             t_loc = first_sustained_time(t_ps, c_loc)
             t_o50 = first_sustained_time(t_ps, c_o50)
-            t_arg = first_sustained_time(t_ps, c_arg)
+            t_arg = first_sustained_time(t_ps, c_arg) if c_arg is not None else None
             t_joint = first_sustained_time(t_ps, c_joint)
 
             # Final 100 ps averages
@@ -101,9 +102,10 @@ def analyze_state(state_dir: Path) -> dict | None:
             end_ff = float(loc_ff[tail_mask].mean())
             end_lu = float(loc_lu[tail_mask].mean())
             end_o50 = float(o50[tail_mask].mean())
-            end_arg = float(sg_arg[tail_mask].mean())
+            end_arg = float(sg_arg[tail_mask].mean()) if sg_arg is not None else None
 
-            if t_joint is not None and end_ff < 1.0 and end_o50 < 4.0 and end_arg < 5.0:
+            arg_ok = (end_arg < 5.0) if (end_arg is not None and sg_arg_col.endswith("CZ127")) else True
+            if t_joint is not None and end_ff < 1.0 and end_o50 < 4.0 and arg_ok:
                 outcome = "refolded_to_FF"
             elif end_lu < 1.2 and end_o50 > 5.0:
                 outcome = "stayed_LU_open"
@@ -122,12 +124,12 @@ def analyze_state(state_dir: Path) -> dict | None:
                 "t_SG51_CZ127_lt_5A_ps": t_arg,
                 "start_local_vs_LU_A": round(float(loc_lu[0]), 2),
                 "start_O50_N54_A": round(float(o50[0]), 2),
-                "start_SG51_CZ127_A": round(float(sg_arg[0]), 2),
+                "start_SG51_CZ127_A": round(float(sg_arg[0]), 2) if sg_arg is not None else None,
                 "end100ps_local_vs_FF_A": round(end_ff, 2),
                 "end100ps_local_vs_LU_A": round(end_lu, 2),
                 "end100ps_O50_N54_A": round(end_o50, 2),
                 "end100ps_O51_N55_A": round(float(o51[tail_mask].mean()), 2),
-                "end100ps_SG51_CZ127_A": round(end_arg, 2),
+                "end100ps_SG51_CZ127_A": round(end_arg, 2) if end_arg is not None else None,
                 "end100ps_SG51_OG1_48_A": round(float(sg_thr[tail_mask].mean()), 2),
                 "end100ps_SG51_SG172p_A": round(float(sg_cr[tail_mask].mean()), 2),
                 "min_SG51_SG172p_A": round(float(sg_cr.min()), 2),
@@ -143,6 +145,7 @@ def analyze_state(state_dir: Path) -> dict | None:
         outcomes[tr["outcome"]] = outcomes.get(tr["outcome"], 0) + 1
 
     joint_times = [tr["t_refold_joint_ps"] for tr in traces if tr["t_refold_joint_ps"] is not None]
+    arg_ends = [tr["end100ps_SG51_CZ127_A"] for tr in traces if tr["end100ps_SG51_CZ127_A"] is not None]
     return {
         "state": state_dir.name,
         "n_trajectories": len(traces),
@@ -151,7 +154,7 @@ def analyze_state(state_dir: Path) -> dict | None:
         "median_refold_time_ps": round(float(np.median(joint_times)), 1) if joint_times else None,
         "mean_end100ps_local_vs_FF_A": round(float(np.mean([tr["end100ps_local_vs_FF_A"] for tr in traces])), 2),
         "mean_end100ps_O50_N54_A": round(float(np.mean([tr["end100ps_O50_N54_A"] for tr in traces])), 2),
-        "mean_end100ps_SG51_CZ127_A": round(float(np.mean([tr["end100ps_SG51_CZ127_A"] for tr in traces])), 2),
+        "mean_end100ps_SG51_CZ127_A": round(float(np.mean(arg_ends)), 2) if arg_ends else None,
         "traces": traces,
     }
 
@@ -175,6 +178,8 @@ def make_figure(states: dict[str, dict]) -> str | None:
             col = palette.get(name, None)
             for idx_t, tr in enumerate(states[name]["traces"]):
                 s = tr["_series"]
+                if s[key] is None:
+                    continue
                 lbl = f"{name} (n={states[name]['n_trajectories']})" if idx_t == 0 else None
                 ax.plot(s["t_ps"] / 1000.0, s[key], lw=1.1, alpha=0.82, color=col, label=lbl)
         ax.axhline(thr, ls="--", lw=1.0, color="#333", label=thr_lbl)

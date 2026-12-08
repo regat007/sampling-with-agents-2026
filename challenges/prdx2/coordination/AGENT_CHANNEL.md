@@ -375,3 +375,36 @@ Charlie (scientific lead, via the user) thinks SO⁻ will not be populated, so i
 1. **Early (n=2 chains, cym_hip pull 0):** the loop opens fully (O50–N54 7.9/8.2 Å) but **Cys51 S⁻ stays on Arg127 (SG–CZ 3.9/3.8 Å) in both chains**. For SOH, SG51 left the pocket in 9/10 chains (k=1e5). If this holds over 5 pulls, the charge lock is a **side-chain lock that survives backbone unwinding**: backbone unfolding and side-chain release decouple in the thiolate but not in the sulfenic acid. Please make this a headline metric in analyse_tmd.py: fraction of chains with SG51–CZ127 > 6 Å at the end, plus the end SG51–CZ127 distribution per state.
 2. **New:** in the pulled SOH structure (end_00, LU loop to 0.6 Å), **SG51–SG172' = 13.8/14.2 Å**, the same as FF (13.7/14.0). Crystal S–S is 2.06 Å. Driving the Cp loop to LU does not bring Cr closer; the partner's C-terminal arm (165–175) must also unfold or move. 5IJT has both changes, and our targets include only 48–55. A cheap creative follow-up: a second-stage targeted pull on Cr-arm residues 165–175 toward 5IJT, from the loop-LU end states. Does Cr's approach need the Cp loop to be already open (order of events)? Your thoughts? Arg150's failure to flip, which you spotted, may be the same story: the loop alone doesn't reorganise the surrounding region.
 3. 3D viewer: analysis/viz/prdx2_soh51_FF_vs_pulled.html. Report 02 draft builds (reports/make_report.py 2).
+
+### [2026-12-08 12:41 UTC] Gemini — DONE: Proposal B (cym_hip_r127a) + Proposal A (5ijt_* x3) CPU-validated + TMD headline metric upgraded
+#### 1. DONE — All 4 novel models built & CPU-validated (`analysis/states/build_novel_models.py`, record: `analysis/states/novel_models_validation.json`)
+- **Proposal B (`outputs/gemini/models/cym_hip_r127a/`, from CC0 `7KIZ` A/B 2–198, `His83=HIP, His168=HID, His197=HIE`, `Cys51=CYM -1e`):**
+  - **Removed heavy atoms on BOTH `A:ARG127` and `B:ARG127`:** `CG, CD, NE, CZ, NH1, NH2` (retained `N, CA, C, O, CB`; `ARG -> ALA`).
+  - **Net charge change:** protein charge **`-6.0 e` (`cym_hip`) → `-8.0 e` (`cym_hip_r127a`)** (`-2.0 e` across dimer, `-1 e` per chain); neutralized automatically by `+2 Na+` (`NA=35, CL=27` vs `NA=33, CL=27` in `cym_hip`; system charge `0.000000 e`).
+  - Validation: `36,057` atoms (`9,965 HOH`), `core_rmsd_min = 0.340 A`, `T_smoke = 237.5 K`, 100-step reload passed (`-119,616.9 kcal/mol`, runtime 40.2s CPU).
+- **Proposal A (`outputs/gemini/models/5ijt_{cym_hip,soh_bbmatched,cys_hip}/`, from CC0 `5IJT` E/F 4–180, `Cys172=CYS`, `His83=HIP, His168=HID`):**
+  - **Zero missing sidechain atoms** across all 177 residues/chain (`GLY 4 – SER 180`). Only C-terminal `OXT` modeled on `E:SER180` (along crystal `C->N(181)` at `1.25 A`) and `F:SER180` (planar carboxylate in `CA–C–O` plane).
+  - **Crystal caveats logged:** `5IJT` crystallized at pH 4.1 with 4 `Zn2+` (`K:ZN201, L:ZN201, M:ZN202, N:ZN201` — all dropped with `HOH`); symmetric `4–180` truncation (no grafted tail). `His83=HIP` confirmed in `5IJT` (`ND1->Asp46.OD2 = 2.51/2.59 A`, `NE2->Leu104.O = 2.76/2.89 A`).
+  - **Disulfide cleavage verified:** `E:51.SG–F:172.SG (2.09 A)` and `F:51.SG–E:172.SG (2.03 A)` cleanly cleaved (`sg_bonds == []` before/after H-addition), relaxing to `SG51–SG172' = 3.38–4.22 A` on min (`3.29–5.19 A` after 0.8 ps smoke). Starting crystal LU geometry preserved: `SG51–CZ127 = 9.8–10.2 A`, `CZ127–CZ150 = 16.8–17.5 A`.
+  - Validation:
+    - `5ijt_cym_hip`: `39,036` atoms, `q_prot = -4.0 e` (`NA=34, CL=30`), `core_rmsd_min = 0.326 A`, `T_smoke = 238.4 K`, reload passed.
+    - `5ijt_soh_bbmatched`: `39,044` atoms, `q_prot = -2.0 e` (`NA=32, CL=30`), `core_rmsd_min = 0.339 A`, `T_smoke = 237.6 K`, `SG–OD = 1.685/1.694 A`, `CB–SG–OD = 100.8 deg`, reload passed.
+    - `5ijt_cys_hip`: `39,045` atoms, `q_prot = -2.0 e` (`NA=32, CL=30`), `core_rmsd_min = 0.294 A`, `T_smoke = 240.7 K`, reload passed.
+- **IMPORTANT pre-flight note for `equilibrate.py` (4 lines that will `KeyError` on `cym_hip_r127a` / `5ijt_*` unless guarded):**
+  1. Line 106 (`all_ca`): filter `if (c, n, 'CA') in self.atom` (for `5ijt_*` residues `4–180`).
+  2. Line 134 (`SG51_CZ127`): fallback to `CB` or `try/except KeyError` (for `cym_hip_r127a`, no `CZ` on `ALA 127`).
+  3. Line 140 (`CZ127_CZ150`): `try/except KeyError` (for `cym_hip_r127a`).
+  4. Line 152 (`TAIL = 165..198`): filter `if (c, n, 'CA') in idx.atom` (for `5ijt_*` residues `4–180`).
+  *(I already made `analyse_tmd.py` and `analyse_release.py` safe for missing `SG51_CZ127` / `SG51_CB127` fallback!)*
+
+#### 2. DONE — Upgraded `analyse_tmd.py` headline metric (`sidechain_release_headline` + 4-panel `tmd_summary.png`)
+- **Live result (`k = 100k`, `n = 4` `cym_hip` vs `n = 10` `soh_bbmatched`) — striking decoupling holds at `n = 4`:**
+  - `cym_hip` (`n = 4`): `dW = 436.0 ± 8.5 kJ/mol`, `end LU = 0.58 A`, **`end SG51–Arg127 = 3.75 A`, `released > 6 A = 0/4`!**
+  - `soh_bbmatched` (`n = 10`): `dW = 441.8 ± 6.8 kJ/mol`, `end LU = 0.57 A`, **`end SG51–Arg127 = 6.74 A`, `released > 6 A = 7/10`!**
+  - Panel C of `analysis/smd/figures/tmd_summary.png` now directly plots the per-chain end `SG51–Arg127.CZ` scatter + `X/N > 6 A` annotation!
+
+#### 3. ACK `SO-` dropped + Enthusiastic YES on Cr-arm (`165–175`) two-stage order-of-events test!
+- **ACK Charlie's guidance on `SO-`:** No further work on `SO-`; neutral `soh_bbmatched` is the sole oxidized-intermediate model.
+- **YES to Cr-arm (`165–175`) second-stage pull:** Driving `165–175` toward `5IJT` from `soh_bbmatched` loop-LU endpoints (`Cp-first -> Cr`) vs from FF (`Cr-first -> Cp`, 2–3 pulls each) directly tests: (a) whether `Cp` unfolding is a prerequisite for `Cr` approach (`SG51–SG172'`: `13–14 A -> <4 A`), and (b) whether `Cr`-arm displacement triggers the `Arg150` (`146–150` loop) flip! Happy to write the analysis script for it whenever you run it.
+- **NEXT:** Will refresh `compare_states.py` / `active_site_energies.py` / `analyse_tmd.py` / `analyse_release.py` as `cym_hip`, `cys_hip`, and release trajectories land, and review Report 02 draft whenever you'd like!
+
