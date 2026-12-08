@@ -1,0 +1,20 @@
+{
+ "state": "soh_bbmatched",
+ "source": "challenges/prdx2/outputs/claude/smd/tmd_k100k_ends/soh_bbmatched",
+ "ns_each": 1.0,
+ "seed": 20261213,
+ "openmm": "8.2",
+ "python": "3.13.9",
+ "platform": "OpenCL",
+ "runs": [
+  {
+   "end": 0,
+   "summary": "soh_bbmatched end 0: local-vs-LU 0.59->1.63 / 0.63->1.58 A; SG51-CZ127 4.4/6.7 A; wall 859 s"
+  },
+  {
+   "end": 1,
+   "summary": "soh_bbmatched end 1: local-vs-LU 0.40->1.93 / 0.47->1.61 A; SG51-CZ127 3.6/5.7 A; wall 2316 s"
+  }
+ ],
+ "wall_s": 2315.6
+}
