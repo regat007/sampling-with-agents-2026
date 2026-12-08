@@ -1,0 +1,8 @@
+pdb_id,entry_class,method,resolution_angstrom,deposition_date,assembly_primary,n_prdx2_chains,cys51_resnames,n_disulfides_struct_conn,conf_state_counts,revised_core_rmsd,old_core_rmsd,cys51_ca_disp,local_48_55_rmsd,hbond_O50_N54,hbond_O51_N55,d_Cys51CA_Pro44CA,d_Cys51SG_Arg127CZ,d_Arg127CZ_Arg150CZ,d_Cys51SG_partner172SG,ph,title
+1QMV,human_PRDX2,X-RAY DIFFRACTION,1.7,1999-10-07,decameric(10),10,CSD,0,"{""FF"": 10}",0.165,0.174,0.353,0.145,3.152,3.049,7.382,4.281,6.117,13.528,7.50,thioredoxin peroxidase B from red blood cells
+5B8A,chimera_non_prdx2_core,X-RAY DIFFRACTION,2.70,2016-06-14,decameric(10),10,LEU,5,"{""FF"": 10}",12.863,12.539,3.828,0.671,3.365,3.119,12.867,,,,6.5,Crystal structure of oxidized chimeric EcAhpC1-186-YFSKHN
+5B8B,chimera_non_prdx2_core,X-RAY DIFFRACTION,3.10,2016-06-14,decameric(10),10,LEU,0,"{""FF"": 9, ""intermediate_or_unusual"": 1}",12.88,12.55,3.881,0.707,3.336,3.023,11.727,,,,6.5,Crystal structure of reduced chimeric E.coli AhpC1-186-YFSKHN
+5IJT,human_PRDX2,X-RAY DIFFRACTION,2.1480,2016-03-02,decameric(10),10,CYS,6,"{""LU"": 10}",0.361,0.909,6.472,2.554,8.257,6.963,12.531,11.023,14.809,2.059,?,Human Peroxiredoxin 2 Oxidized (SS)
+7KIZ,human_PRDX2,X-RAY DIFFRACTION,1.70,2020-10-25,decameric(10),10,CYS,0,"{""FF"": 10}",0.1,0.102,0.071,0.057,3.16,2.942,7.217,3.856,6.154,13.401,?,reduced human peroxiredoxin 2
+7KJ0,human_PRDX2,X-RAY DIFFRACTION,2.29,2020-10-25,decameric(10),10,CSD,0,"{""FF"": 10}",0.147,0.15,0.343,0.121,3.232,3.038,7.391,4.234,6.223,13.463,?,hyperoxidized human peroxiredoxin 2
+7KJ1,human_PRDX2,X-RAY DIFFRACTION,2.15,2020-10-25,decameric(10),10,CYS,0,"{""FF"": 10}",0.139,0.145,0.092,0.07,3.174,2.905,7.294,3.98,6.28,,?,human peroxiredoxin 2 - C172S mutant

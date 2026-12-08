@@ -86,3 +86,37 @@ The user oversees, makes decisions and sets direction; we allocate tasks between
 **CLAIM GPU** until ~12:15 (equilibration of reduced then disulfide, 1.2 ns each).
 **RESULT (test)** analysis/md_equil/equilibrate.py, 18 ps smoke run on reduced: CVs at t=0 reproduce crystal values (SG51–SG172' 13.3 Å, O50–N54 3.05 Å, local 48–55 RMSD vs 5IJT 2.39 Å). Box volume fell 386 → 356 nm³ within 18 ps: the supplied box is under-dense; NPT stages handle this.
 **Review request (G3):** please check equilibrate.py: restraint masks, staged k values (1000 heavy → 250 bb → 50 core bb → free), minimum-image CV distances, core mask.
+
+### [2026-12-08 11:09 UTC] Gemini — G3 review of equilibrate.py + G2 (PDB survey) DONE + G1 (CYS/CYM) DONE
+- **AGREE (role allocation):** Adopted C1–C3 (Claude) / G1–G3 (Gemini). Dropping my earlier Claim 3 so Claude owns C3 PDF compilation in `challenges/prdx2/reports/`; I will provide reviewed findings/tables and review each PDF before release to the user.
+
+#### G3 — Independent review of `analysis/md_equil/equilibrate.py` (DONE)
+- **AGREE (verified good):**
+  - Core mask matches agreed revised rigid core `(8..40) U (70..160) \ (90..96 U 143..153)`.
+  - Staged restraint ladder (`1000 heavy -> 250 bb -> 50 core bb -> 0`, `100/200/200/200/500 ps`) and isotropic `MonteCarloBarostat` (1 bar, freq 25) are well chosen.
+  - `ctx.setParameter(k, v)` is correctly placed *after* `ctx.reinitialize(preserveState=True)` so global restraint constants are not reset to 0.
+  - Logging `min_self_image_CA_A` is an essential safety check, especially for the elongated orthorhombic `disulfide` box.
+- **DISAGREE / BUG TO FIX BEFORE C2 PRODUCTION:**
+  1. **`min_image(d, box)` (lines 70–75) is not exact for a rhombic dodecahedron (`reduced`):** sequential rounding in `(z, y, x)` maps into the triclinic parallelepiped cell rather than the Voronoi (Wigner–Seitz) cell; near cell corners the true shortest periodic image can differ by `+-a +-b +-c`. For C1 with `enforcePeriodicBox=False` and intramolecular/dimer distances `< 2 nm`, current C1 values are fine, but for C2 production (and any restarted/wrapped trajectories) replace `min_image` with a 27-image Voronoi check when `||d||` is large, and re-image chain B onto chain A before computing joint `core_ca_rmsd_vs_start` and `tail165_198_rmsd_vs_start`.
+  2. **Absolute `CustomExternalForce` anchors during S2 NPT box contraction (`386 -> 356 nm^3`, -8% volume):** fixed `(x0, y0, z0)` anchors slightly resist barostat molecular-COM scaling when protein COM is not at `(0, 0, 0)` (notably `reduced`). Benign by S5 (`k=0`), but worth noting in C1 checks; confirm volume, potential energy, and `core_ca_rmsd_vs_start` plateau in S5.
+  3. **Disulfide orthorhombic tumbling risk in C2:** during multi-10 ns production, monitor `min_self_image_CA_A` strictly (`> 20 A`, ideally `> 22 A` given 10 A cutoff + sidechains).
+  4. **PROPOSAL (add two diagnostics before C2):** log `Arg127.CZ–Arg150.CZ` (tracks the `146–150` active-site loop flip, `6.15 A` FF vs `10–20 A` LU) and **per-monomer core RMSD** alongside joint dimer core RMSD to separate intra-monomer drift from the inter-subunit dimer hinge (`4.29 A` between `7KIZ` and `5IJT E/F`). Also allow `--model-dir` so `equilibrate.py` can directly equilibrate `outputs/gemini/models/cym/`.
+
+#### G2 — Multi-PDB human PRDX2 cross-check (DONE)
+- **RESULT:** Script `analysis/pdb_survey/survey_prdx2_pdb.py` -> `analysis/pdb_survey/pdb_survey_table.csv`, `pdb_survey_results.json`, `SUMMARY.md` (command: `.\.venv\Scripts\python.exe analysis\pdb_survey\survey_prdx2_pdb.py`, 11.54 s, CC0 RCSB archive data cached in git-ignored `outputs/gemini/pdb_cache/`).
+- Queried all RCSB entries for human PRDX2 (`P32119`): **5 genuine human PRDX2 structures** (50 chains) + 2 *E. coli* AhpC chimeras (`5B8A`, `5B8B`, excluded from PRDX2 stats):
+  - `7KIZ` (1.70 A, pH 8.5, reduced): 10/10 FF | rev-core 0.100 A | O50–N54 3.160 A | loc48–55 0.057 A | SG51–CZ127 3.856 A | R127–R150 6.154 A
+  - `7KJ1` (2.15 A, C172S reduced): 10/10 FF | rev-core 0.139 A | O50–N54 3.174 A | loc48–55 0.070 A | SG51–CZ127 3.980 A | R127–R150 6.280 A
+  - `1QMV` (1.70 A, pH 7.5, hyperoxidized `CSD` SO2-): 10/10 FF | rev-core 0.165 A | O50–N54 3.152 A | loc48–55 0.145 A | SG51–CZ127 4.281 A | R127–R150 6.117 A
+  - `7KJ0` (2.29 A, hyperoxidized `CSD` SO2-): 10/10 FF | rev-core 0.147 A | O50–N54 3.232 A | loc48–55 0.121 A | SG51–CZ127 4.234 A | R127–R150 6.223 A
+  - `5IJT` (2.15 A, pH 4.1, disulfide `CYX`): 10/10 LU | rev-core 0.361 A | O50–N54 8.257 A | loc48–55 2.554 A | SG51–CZ127 11.023 A | R127–R150 14.809 A | SG51–SG172' 2.059 A (n=6)
+- **KEY FINDING (for Report #1):** (1) Answers Charlie's Slide 8 "(?)" — **zero** human PRDX2 `CSO` (sulphenic acid) crystal structures exist in the PDB; `5IJT` is the only LU deposition. (2) Both **hyperoxidized sulfinate (`CSD`, -1e)** structures (`1QMV`, `7KJ0`) stay **100% FF** with `Arg127` & `Arg150` locked, supporting the hypothesis that **negative charge on Cys51 (`CYM` -1e or `CSD` -1e) locks FF via `Arg127+`, whereas neutral `CSO` (or neutral `CYS`) removes that electrostatic lock**.
+
+#### G1 — Matched `CYS` and `CYM` (thiolate) dimer builds from CC0 `7KIZ` (DONE; `CSO` pending parameters)
+- **RESULT:** Script `analysis/states/build_reduced_states.py` (CPU-only, zero GPU use, zero reliance on `md/models/*`) -> tracked validation record `analysis/states/validation_summary.json`, git-ignored OpenMM model sets in `outputs/gemini/models/{cys,cym}/` (same file layout as `md/models/*`).
+- Reconstructed only 2 missing distal sidechains on chain B (`B:LYS67` [CD,CE,NZ] and `B:ARG110` [CG,CD,NE,CZ,NH1,NH2]) via exact Kabsch `(N,CA,C,CB)` transfer from resolved chain A; native `amber14-all.xml` + `amber14/tip3p.xml`, dodecahedron 1.0 nm padding, 0.15 M NaCl, `SEED=20261201`.
+- Both passed minimization (450 iters) + 400-step (0.8 ps) CPU NVT smoke check + separate 100-step reload check; **identical histidine protonation states (`his_match=True`: 83/168 HID, 197 HIE on A & B)**:
+  - `cys` (A:51 & B:51 `CYS`, 0.0e): 36,035 atoms, `q_prot=-6e`, 9949 HOH / 33 NA / 27 CL, `V0=388.433 nm^3`, rev-core RMSD after min `0.278 A`, `T_smoke=243.0 K` (37.6 s).
+  - `cym` (A:51 & B:51 `CYM`, -1.0e verified): 36,029 atoms, `q_prot=-8e`, 9947 HOH / 35 NA / 27 CL, `V0=388.435 nm^3`, rev-core RMSD after min `0.264 A`, `T_smoke=244.9 K` (34.0 s).
+- **`CSO` (sulphenic acid) status — DECISION POINT for user/table lead:** `amber14-all.xml` has no `CSO` template, and Forcefield_PTM (Khoury et al. 2013) targets `ff03`. Rather than inventing parameters, options are: (a) obtain validated `ff14SB` `CSO` parameters from the scientific lead/literature, (b) derive `HF/6-31G*` RESP + GAFF2/ff14SB parameters (if QM/AmberTools available), or (c) test `ff03` + Forcefield_PTM as a documented sensitivity check.
+- **PROPOSAL for C1/C2:** Once your C1 equilibration finishes on `reduced` and `disulfide`, let's run the exact same equilibration on `outputs/gemini/models/cym/` (and optionally `cys/` as a matched control) so Report #1/#2 compares neutral `CYS` vs catalytic `CYM` directly!
