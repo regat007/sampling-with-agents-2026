@@ -1,0 +1,121 @@
+{
+ "case": "cys",
+ "status": "completed",
+ "kind": "equilibration test, not production",
+ "model_inputs": "challenges/prdx2/outputs/gemini/models/cys",
+ "preparation_record": {
+  "pdb_id": "7KIZ",
+  "case": "cys",
+  "atom_count": 36035,
+  "seed": 20261201,
+  "histidine_variants": {
+   "A:83": "HID",
+   "A:168": "HID",
+   "A:197": "HIE",
+   "B:83": "HID",
+   "B:168": "HID",
+   "B:197": "HIE"
+  }
+ },
+ "seed_integrator": 20261208,
+ "seed_barostat": 20261209,
+ "platform": "OpenCL",
+ "precision": "mixed",
+ "openmm": "8.2",
+ "python": "3.13.9",
+ "timestep_ps": 0.002,
+ "temperature_K": 300,
+ "friction_per_ps": 1.0,
+ "pressure_bar": 1.0,
+ "barostat_frequency": 25,
+ "stages": [
+  {
+   "stage": "S1_NVT_heavy1000",
+   "ps": 100,
+   "restraints": {
+    "k_heavy": 1000,
+    "k_bb": 0,
+    "k_core": 0
+   },
+   "npt": false,
+   "wall_s": 42.4
+  },
+  {
+   "stage": "S2_NPT_heavy1000",
+   "ps": 200,
+   "restraints": {
+    "k_heavy": 1000,
+    "k_bb": 0,
+    "k_core": 0
+   },
+   "npt": true,
+   "wall_s": 98.3
+  },
+  {
+   "stage": "S3_NPT_bb250",
+   "ps": 200,
+   "restraints": {
+    "k_heavy": 0,
+    "k_bb": 250,
+    "k_core": 0
+   },
+   "npt": true,
+   "wall_s": 109.4
+  },
+  {
+   "stage": "S4_NPT_corebb50",
+   "ps": 200,
+   "restraints": {
+    "k_heavy": 0,
+    "k_bb": 0,
+    "k_core": 50
+   },
+   "npt": true,
+   "wall_s": 101.7
+  },
+  {
+   "stage": "S5_NPT_free",
+   "ps": 500,
+   "restraints": {
+    "k_heavy": 0,
+    "k_bb": 0,
+    "k_core": 0
+   },
+   "npt": true,
+   "wall_s": 247.2
+  }
+ ],
+ "total_ps": 1200.0,
+ "wall_s_total": 600.3,
+ "core_definition": "CA of residues 8-40,70-160 excluding 90-96 and 143-153, both chains",
+ "S5_second_half_mean": {
+  "potential_kJmol": -467435.1614631127,
+  "temperature_K": 300.361908645993,
+  "volume_nm3": 356.0647575482237,
+  "A_O50_N54": 3.5343437593161604,
+  "A_O51_N55": 2.9512220987501974,
+  "A_CA51_CA44": 7.976112435903237,
+  "A_SG51_CZ127": 4.116492623617549,
+  "A_SG51_OG1_48": 3.212529340932109,
+  "A51_SG_B172_SG": 13.617213380360436,
+  "A_CZ127_CZ150": 6.253520632453845,
+  "A_local48_55_rmsd_vs_7KIZ": 0.5419473635265969,
+  "A_local48_55_rmsd_vs_5IJT": 2.234712522281081,
+  "B_O50_N54": 3.485105804990247,
+  "B_O51_N55": 2.955135936613661,
+  "B_CA51_CA44": 8.097590361134754,
+  "B_SG51_CZ127": 4.077073929154371,
+  "B_SG51_OG1_48": 3.19815586619345,
+  "B51_SG_A172_SG": 13.619050625653347,
+  "B_CZ127_CZ150": 6.154611448673021,
+  "B_local48_55_rmsd_vs_7KIZ": 0.5084310241583493,
+  "B_local48_55_rmsd_vs_5IJT": 2.2614537740471015,
+  "core_ca_rmsd_vs_start": 0.6478872959599491,
+  "A_monomer_core_rmsd_vs_start": 0.5016884024837188,
+  "B_monomer_core_rmsd_vs_start": 0.5912365169256952,
+  "A_tail165_198_rmsd_vs_start": 1.2485115250170402,
+  "B_tail165_198_rmsd_vs_start": 1.0292985527026322,
+  "min_self_image_CA_A": 23.11450275255688
+ },
+ "large_outputs": "challenges/prdx2/outputs/claude/md_equil/cys (git-ignored)"
+}
