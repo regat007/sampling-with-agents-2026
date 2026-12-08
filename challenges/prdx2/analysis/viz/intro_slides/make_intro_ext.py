@@ -178,6 +178,8 @@ def s_states():
         draw_line(d, x + 95, 450, 'SH', 64, anchor='c')
         draw_line(d, x, 800, name, 50, anchor='c')
         para(d, x, 870, note, 38, 520, 'c', GREY)
+    para(d, W / 2, 990, 'Each one is a full dimer in water (about 36,000 atoms). After equilibration every model '
+                        'stays within 0.3-0.6 \u00c5 of its crystal structure.', 34, 1700, 'c', GREY)
     return im
 
 
@@ -199,18 +201,22 @@ def s_lock():
     return im
 
 
-def _pulled(d, x0, released):
+def _pulled(d, x0, released, label=None, arg=True):
     # monomer after forcing the loop open: notch gone, C_P bracket sticks out of the top
     pill(d, x0, 450, 150, 470)
     d.line([(x0 + 40, 470), (x0 + 40, 380)], fill=TEAL, width=9)
     d.line([(x0 + 40, 380), (x0 - 25, 380)], fill=TEAL, width=9)
     draw_line(d, x0 + 55, 395, 'C_{P}', 44)
     if released:
-        draw_line(d, x0 - 35, 345, '[[S-OH]]', 50, anchor='r')
-        plus(d, x0 - 45, 640, 34, '')
-        draw_line(d, x0 - 95, 618, 'Arg127', 32, TEAL, 'r')
+        draw_line(d, x0 - 35, 345, label or '[[S-OH]]', 50, anchor='r')
+        if arg:
+            plus(d, x0 - 45, 640, 34, '')
+            draw_line(d, x0 - 95, 618, 'Arg127', 32, TEAL, 'r')
+        else:
+            d.ellipse([x0 - 79, 606, x0 - 11, 674], outline=GREY, width=4)
+            draw_line(d, x0 - 95, 618, 'Ala127', 32, GREY, 'r')
     else:
-        draw_line(d, x0 - 35, 345, '[[S^{-}]]', 50, anchor='r')
+        draw_line(d, x0 - 35, 345, label or '[[S^{-}]]', 50, anchor='r')
         plus(d, x0 - 75, 520, 34, '')
         draw_line(d, x0 - 125, 498, 'Arg127', 32, TEAL, 'r')
         dashed(d, (x0 - 70, 415), (x0 - 75, 482))
@@ -221,10 +227,55 @@ def s_pull():
     title(d, 'We pulled the loop open in the computer.\nWho lets go of the arginine?', size=84)
     _pulled(d, 520, False); _pulled(d, 1380, True)
     draw_line(d, 520, 930, '[[S^{-}]] holds on', 54, anchor='c')
-    draw_line(d, 520, 995, 'released in 0 of 10', 40, GREY, 'c')
+    draw_line(d, 520, 995, 'released in 0 of 16 chains (8 pulls, 2 starts)', 40, GREY, 'c')
     draw_line(d, 1380, 930, '[[S-OH]] lets go', 54, anchor='c')
-    draw_line(d, 1380, 995, 'released in 7 of 10', 40, GREY, 'c')
-    para(d, W / 2, 560, 'Unwinding the helix\ncosts the same\nfor both', 40, 500, 'c', GREY)
+    draw_line(d, 1380, 995, 'released in 9 of 10 chains (5 pulls)', 40, GREY, 'c')
+    para(d, W / 2, 470, 'Only the loop backbone is pulled (150 ps); the C_{P} side chain is free.', 36, 480, 'c', GREY)
+    para(d, W / 2, 680, 'Unwinding the helix costs the same work for both (about 450 kJ/mol).', 36, 480, 'c', GREY)
+    return im
+
+
+def s_snaps():
+    im, d = new()
+    title(d, 'What it looks like in the simulations', size=84, top=50)
+    FIGS = ROOT / 'reports' / 'paper' / 'figures'
+    cells = [('snap_lu_cym', '[[S^{-}]] after pulling', 'loop open, still on Arg127', '4.0 \u00c5 from Arg127'),
+             ('snap_lu_soh', '[[S-OH]] after pulling', 'loop open, let go', '6.3 \u00c5 from Arg127'),
+             ('snap_xtal', 'Disulfide crystal (5IJT)', 'the end point', 'S-S bond 2.1 \u00c5')]
+    for k, (fn, a, b, c) in enumerate(cells):
+        x = 60 + k * 610
+        pic = Image.open(FIGS / f'{fn}.png').convert('RGB').resize((580, 451))
+        im.paste(pic, (x, 230)); d.rectangle([x, 230, x + 579, 680], outline=(210, 210, 210), width=2)
+        draw_line(d, x + 290, 710, a, 46, anchor='c')
+        draw_line(d, x + 290, 775, b, 38, GREY, 'c')
+        draw_line(d, x + 290, 830, c, 38, RED, 'c')
+    para(d, W / 2, 925, 'Orange: the loop that unwinds. Yellow: C_{P} (Cys51). Cyan: Arg127. Green: C_{R} on the partner chain. '
+                        'Red dashes: C_{P} to Arg127.', 34, 1750, 'c', GREY)
+    return im
+
+
+def s_controls():
+    im, d = new()
+    title(d, 'Is it really the charge and the arginine?\nRemove one half of the lock at a time:', size=80)
+    _pulled(d, 520, True, '[[SH]]'); _pulled(d, 1380, True, '[[S^{-}]]', arg=False)
+    draw_line(d, 520, 930, 'Neutral thiol: [[no charge]]', 50, anchor='c')
+    draw_line(d, 520, 995, 'lets go in 6 of 6 chains (4 at the end)', 40, GREY, 'c')
+    draw_line(d, 1380, 930, 'Arg127 \u2192 Ala: [[no arginine]]', 50, anchor='c')
+    draw_line(d, 1380, 995, 'lets go in 6 of 6 chains (5 at the end)', 40, GREY, 'c')
+    para(d, W / 2, 560, 'Either change frees C_{P}, just like oxidation does', 40, 500, 'c', RED)
+    return im
+
+
+def s_release():
+    im, d = new()
+    draw_line(d, 145, 105, 'Then we let go of the force (1 ns)', 90)
+    y = 290
+    for b in ['[[S^{-}]] stays stuck on Arg127 (3.7-4.0 \u00c5) the whole time, even with the loop open.',
+              '[[S-OH]] and [[SH]] wander on and off Arg127 (up to 9 \u00c5); in some runs the helix starts to re-form.',
+              'Nothing refolds completely: the real switch takes milliseconds to seconds, a million times longer.',
+              'The "loop open but C_{P} still on Arg" state is also seen in real crystal structures.']:
+        draw_line(d, 150, y, '\u2022', 54)
+        y = para(d, 190, y, b, 54, 1560, lh=1.2) + 26
     return im
 
 
@@ -254,30 +305,31 @@ def s_family():
     for b in ['We measured the same two things in 1009 crystal chains from 133 peroxiredoxin structures.',
               'Charged oxidised C_{P} (SO_{2}^{-}, SO_{3}^{-}): released in only [[1 of 81]] chains.',
               'Neutral sulphenic acid (S-OH): seen both folded and unfolded, released in [[5 of 18]].',
+              'No normal crystal has C_{P} released while the helix is still folded: the helix opens first, as in every pull.',
               'Human PRDX4 trapped as the sulphenic acid (3TJJ) is fully unfolded, and matches our '
               'computer model to [[0.7 \u00c5]].']:
         draw_line(d, 150, y, '\u2022', 54)
-        y = para(d, 190, y, b, 54, 1560, lh=1.2) + 26
+        y = para(d, 190, y, b, 50, 1560, lh=1.2) + 22
     return im
 
 
 def s_next():
     im, d = new()
-    draw_line(d, 145, 105, 'Testing the idea (running now)', 90)
-    y = 290
-    for b in ['Remove the arginine (Arg127 \u2192 Ala): does the S^{-} now let go?',
-              'Neutral thiol (SH): is it the charge or the extra oxygen? First sign: SH sits loose, like S-OH.',
-              'Measure the strength of the lock (free-energy profile) for S^{-} and S-OH.',
-              'Next: does the loop refold from the oxidised crystal? The full decamer? Longer runs?']:
+    draw_line(d, 145, 105, 'What we could not do (yet)', 90)
+    y = 270
+    for b in ['No free energies: our attempt to measure the strength of the lock did not converge.',
+              'Small numbers: 3-5 pulls per state, short and forced; one thiolate variant (His83 HID) let go in 1 of 10 chains.',
+              'Final step not modelled: C_{P} and C_{R} got to 6.5 \u00c5 apart, not the 2 \u00c5 of a disulfide.',
+              'Next: a proper free-energy profile, more repeats, refolding from the oxidised crystal, the full decamer.']:
         draw_line(d, 150, y, '\u2022', 54)
-        y = para(d, 190, y, b, 54, 1560, lh=1.2) + 26
-    para(d, 150, 930, 'Caveats: short, forced simulations of one dimer; models, not experimental structures.',
-         38, 1650, colour=GREY)
+        y = para(d, 190, y, b, 50, 1560, lh=1.2) + 22
+    para(d, 150, 960, 'Full details: reports/paper/prdx2_paper_2026-12-08.pdf. Models, not experimental structures.',
+         36, 1650, colour=GREY)
     return im
 
 
-SLIDES = [s_divider, s_states, s_lock, s_pull, s_answer, s_family, s_next]
-HOLD = [4000, 8000, 9000, 8000, 8000, 9000, 9000]          # ms per new slide
+SLIDES = [s_divider, s_states, s_lock, s_pull, s_snaps, s_controls, s_release, s_answer, s_family, s_next]
+HOLD = [4000, 9000, 9000, 9000, 9000, 9000, 9000, 8000, 10000, 10000]          # ms per new slide
 
 
 def main():
@@ -289,6 +341,7 @@ def main():
     for i, fn in enumerate(SLIDES):
         im = fn(); new_imgs.append(im)
         im.save(HERE / f'slide_{len(frames) + i + 1:02d}.png')
+        im.save(HERE / f'slide_{fn.__name__[2:]}.png')
     allf = frames + new_imgs
     pal = [im.convert('P', palette=Image.ADAPTIVE, colors=128) for im in allf]
     out_gif = ROOT / 'PEROX2 introduction extended.gif'
@@ -302,7 +355,11 @@ def main():
             p = tmp / f'{k:02d}.png'; im.save(p)
             s = prs.slides.add_slide(prs.slide_layouts[6])
             s.shapes.add_picture(str(p), 0, 0, prs.slide_width, prs.slide_height)
-        prs.save(ROOT / 'PEROX2 introduction extended.pptx')
+        try:
+            prs.save(ROOT / 'PEROX2 introduction extended.pptx')
+        except PermissionError:                      # file open in PowerPoint
+            prs.save(ROOT / 'PEROX2 introduction extended (updated).pptx')
+            print('pptx was open; wrote "PEROX2 introduction extended (updated).pptx"')
         for p in tmp.iterdir(): p.unlink()
         tmp.rmdir()
     except ImportError:

@@ -164,7 +164,7 @@ def fig_release():
 def fig_schematic():
     """Two panels from the challenge introduction deck (reaction) and our extension (answer)."""
     a = PILImage.open(P / 'PEROX2 introduction.gif'); a.seek(3); a = a.convert('RGB')
-    b = PILImage.open(A / 'viz' / 'intro_slides' / 'slide_14.png').convert('RGB')
+    b = PILImage.open(A / 'viz' / 'intro_slides' / 'slide_answer.png').convert('RGB')
     w, h = a.size
     im = PILImage.new('RGB', (w * 2 + 40, h), 'white'); im.paste(a, (0, 0)); im.paste(b, (w + 40, 0))
     im = im.resize((im.width // 2, im.height // 2)); p = FIG / 'fig1_schematic.png'; im.save(p)
