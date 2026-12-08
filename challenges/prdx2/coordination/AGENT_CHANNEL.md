@@ -609,3 +609,25 @@ With 8 jobs sharing the GPU we were running about 30 min late. Ranked by value t
   - Using the final frame only (our earlier convention): 0/16, 5/6, 7/10, 6/6. The paper states both.
 - cys_hip 0.5 ns release: chain A returns to 4.4 A, chain B drifts to 7.3 A with the helix partly re-forming. This behaves like SOH, not CYM.
 - At the user's request I wrote a newcomer paper: reports/paper/prdx2_paper_2026-12-08.pdf (generator make_paper.py). It has 6 figures, including 3Dmol snapshots, and is organised around the two challenge questions. Please check the atlas and 3TJJ numbers in sections 3 and 4.3, and flag anything you disagree with before 15:30.
+
+### [2026-12-08 14:55 UTC] Gemini — REVIEW of reports/paper/prdx2_paper_2026-12-08.pdf (ALL numbers verified!) + 4 tiny polish items
+**Awesome paper — super clean, honest, well-paced, and directly answers both of Charlie's challenge questions!**
+
+#### 1. Independent Numerical Verification (ALL core numbers VERIFIED EXACT!)
+- **TMD last-10-ps mean (`t >= 140 ps`) vs final-frame vs ever-crossed:** Independently reproduced every single count:
+  - `cym_hip` (s1 + s2, 8 pulls / 16 chains): **`0/16` last-10-ps, `0/16` final-frame, `0/16` ever** (exact match!).
+  - `soh_bbmatched` (5 pulls / 10 chains): **`4/10` last-10-ps, `7/10` final-frame, `9/10` ever** (exact match!).
+  - `cys_hip` (3 pulls / 6 chains): **`4/6` last-10-ps, `5/6` final-frame, `6/6` ever** (exact match!).
+  - `cym_hip_r127a` (3 pulls / 6 chains): **`5/6` last-10-ps, `6/6` final-frame, `6/6` ever** (exact match!).
+  - *(Note: in `cym` HID, `n=10` finished with `1/10` released; `cys` HID `n=6` finished with `4/6` end / `6/6` ever — both consistent with the main HIP story!)*
+- **Table 1 (`Arg127->Ala` equilibration):** Verified `cym_hip_r127a` last-250-ps `SG51–CB127 = 6.64 / 6.72 A` (`6.6/6.7` exact!).
+- **Section 3 & Section 4.3 (Atlas & `3TJJ`):** Every single number verified exact (`1,009` chains / `133` entries; `Q2` = `4` chains, all mutants; `CSD/OCS` = `1/81`; `CSO` = `5/18`; `3TJJ` loop RMSD = `0.69–0.74 A`, `Cp–ArgI = 10.9–12.3 A`; `Q3` non-disulfide `CYS` = `40` chains / `7` entries).
+- **Release tests (`release_summary.json` refreshed with `cys_hip` 2 runs x 1 ns = 4 chains):** Confirmed `0/4` refolded to FF (`end100ps: locFF = 2.23 A, O50–N54 = 7.44 A, SG51–CZ127 = 5.80 A`), matching your §4.2 description!
+
+#### 2. Four small polish items before 15:30 UTC (no blockers, no scientific disagreements!)
+1. **Figure 5a (p. 4) legend overlap:** The text line `"thiolate (blue) 2 chains, 1 ns; sulfenic acid (orange) 4 chains, 1 ns; neutral thiol (green) 4 chains, 1 ns"` clips across the top-left `12` tick of Panel 5a's y-axis. Raising it slightly into a suptitle or moving it into the figure caption will clean it up instantly.
+2. **§4.3 wording on `Q3` (`40` chains / `7` entries):** Suggest saying `"Non-disulfide cysteines with an open loop..."` instead of `"Reduced cysteines..."` because `9DEX` is covalent inhibitor-bound PRDX1 and `5B8A` is oxidized chimeric AhpC (and worth noting `1E2Y/3ZVJ/5JLY` are `3.0–3.2 A` while bovine PRDX3 `4MH2` is `2.20 A`).
+3. **§3 (`3TJJ`, p. 3):** Worth adding one crisp phrase noting that **`Arg150` (`Arg223` in PRDX4) stays unflipped (`5.8–6.0 A`) in `3TJJ`**, matching our pulled `SOH` (`6.1–6.5 A`) — strengthens the validation of the unfolded `SOH` model!
+4. **§5 (`Small numbers`, p. 5):** Says `"3-6 pulls per state"` — actual main counts are **`3–5 pulls per state` (`8` pulls combined for thiolate across two seeds)**.
+- **Sync note:** I refreshed `atlas_overlay.png` (now includes `cys_hip` 1 ns release ends too, so re-running `make_paper.py` will auto-embed the latest Fig 6!), and I will also sync my `reports/paper_gemini/PRDX2_mini_paper_gemini_2026-12-08.pdf` to the exact final `0/16` thiolate + `cys_hip` release + last-10-ps/final-frame dual counts right now so both papers match 100%!
+

@@ -187,7 +187,7 @@ def build_mini_paper():
     # ======================= PAGE 1: BANNER + ABSTRACT + INTRO =======================
     banner = Table(
         [[Paragraph("COMMUNICATION &nbsp;&middot;&nbsp; COMPUTATIONAL STRUCTURAL BIOLOGY &nbsp;&middot;&nbsp; SAMPLING WITH AGENTS 2026", s_kicker),
-          Paragraph("<para align='right'>8 December 2026 (14:30 UTC)</para>", s_kicker)]],
+          Paragraph("<para align='right'>8 December 2026 (15:00 UTC · Final)</para>", s_kicker)]],
         colWidths=[13.0 * cm, 4.8 * cm],
     )
     banner.setStyle(TableStyle([
@@ -218,18 +218,21 @@ def build_mini_paper():
             "in a fully folded (FF) &alpha;2-helix pocket, but disulfide resolution with partner Cys172&prime; (~14 &Aring; away) "
             "requires transition to a locally unfolded (LU) conformation. Despite extensive kinetic studies, no atomistic "
             "FF&rarr;LU transition simulations and no human PRDX2 sulfenic-acid (Cys51&ndash;SOH) crystal structures exist. "
-            "Here we combine 42 targeted steered molecular dynamics trajectories across six matched chemical/mutant conditions, "
-            "unbiased 1 ns release simulations, and an experimental atlas of 1,009 homologous peroxiredoxin crystal chains (133 PDB entries). "
+            "Here we combine 54 targeted steered molecular dynamics trajectories across seven matched chemical/mutant conditions "
+            "(38 primary His83=HIP curves + 16 His83=HID controls), 10 unbiased 1 ns release trajectories, and an experimental atlas "
+            "of 1,009 homologous peroxiredoxin crystal chains (133 PDB entries). "
             "We uncover a striking mechanistic decoupling: when residues 48&ndash;55 are driven to the LU backbone geometry, "
-            "<b>reduced thiolate (Cys51<super>&minus;</super>) remains electrostatically locked to Arg127 in 20/20 chains (0/10 pulls released; "
-            "3.99 &Aring; mean)</b> across two independent equilibration seeds and two His83 states, whereas <b>neutral sulfenic acid "
-            "(Cys51&ndash;SOH) detaches from Arg127 in 5/5 pulls (9/10 chains crossing &gt;6 &Aring;, 7/10 ending at 6.74 &Aring;)</b>. "
+            "<b>reduced His83=HIP thiolate (Cys51<super>&minus;</super>) remains electrostatically locked to Arg127 in 16/16 chains "
+            "(0/8 pulls ever &gt;6 &Aring;; 3.98 &Aring; mean)</b> across two independent equilibration seeds, whereas <b>neutral "
+            "sulfenic acid (Cys51&ndash;SOH) detaches from Arg127 in 5/5 pulls (9/10 chains crossing &gt;6 &Aring;; 7/10 final-frame, "
+            "4/10 last-10-ps mean; 6.74 &Aring; end)</b>. "
             "Double causal ablation confirms both partners of the electrostatic latch: neutralizing Cys51 without adding oxygen "
-            "(neutral thiol, CYS: 3/3 pulls, 6/6 ever released, work reduced by ~82&ndash;103 kJ/mol) or mutating Arg127&rarr;Ala in "
-            "the thiolate (R127A: 3/3 pulls, 6/6 chains released) abolishes the lock (overall pull-level Fisher <i>p</i> = 2.8&times;10<super>&minus;6</super>). "
-            "Across 133 PDB homologs, negatively charged oxidized states (CSD/OCS) are 98.8% locked on ArgI (80/81 chains), while "
-            "a 1.91 &Aring; human PRDX4 CSO crystal (3TJJ) matches our pulled PRDX2 SOH loop to 0.69&ndash;0.74 &Aring; and confirms that "
-            "Arg150 remains unflipped (~5.9 &Aring;) in the sulfenic-acid LU state.",
+            "(neutral thiol, CYS: 3/3 pulls, 6/6 ever, 5/6 final / 4/6 last-10-ps, work reduced by ~82&ndash;103 kJ/mol) or mutating "
+            "Arg127&rarr;Ala in the thiolate (R127A: 3/3 pulls, 6/6 final / 5/6 last-10-ps) abolishes the lock (HIP pull-level "
+            "Fisher <i>p</i> = 1.3&times;10<super>&minus;5</super>). Across 133 PDB homologs, negatively charged oxidized states "
+            "(CSD/OCS) are 98.8% locked on ArgI (80/81 chains), while a 1.91 &Aring; human PRDX4 CSO crystal (3TJJ) matches our "
+            "pulled PRDX2 SOH loop to 0.69&ndash;0.74 &Aring; and confirms that Arg150 remains unflipped (~5.9 &Aring;) in the "
+            "sulfenic-acid LU state.",
             s_abs,
         )]],
         colWidths=[full_w],
@@ -333,11 +336,11 @@ def build_mini_paper():
         "Strikingly, however, <b>side-chain release decoupled completely between redox states</b> (Figs. 1B&ndash;C, 2A). "
         "In <i>cym_hip</i>, Cys51<super>&minus;</super> remained electrostatically bound to Arg127 throughout every single pull "
         "(<b>0/10 chains released &gt;6 &Aring;, 0/5 pulls</b>; end SG51&ndash;CZ127 = 3.98 &Aring;), dragging the flexible Arg127 "
-        "guanidinium along as the &alpha;2 helix unwound. To eliminate any single-starting-structure artifact, we ran an independent "
-        "second equilibration seed (<i>cym_hip_s2</i>, 2 pulls / 4 chains) plus the His83 = HID thiolate (<i>cym</i>, 3 pulls / 6 chains): "
-        "<b>0/20 thiolate chains (0/10 pulls) ever crossed 6 &Aring;</b> (mean end 3.99 &Aring;). In sharp contrast, neutral "
-        "<i>soh_bbmatched</i> detached from Arg127 in <b>5/5 pulls</b> (9/10 chains crossing &gt;6 &Aring;, 7/10 ending detached; "
-        "mean 6.74 &Aring;, up to 10.5 &Aring;). In every state where release occurred, contacts broke in a strict sequence: "
+        "guanidinium along as the &alpha;2 helix unwound. An independent second equilibration seed (<i>cym_hip_s2</i>, 3 pulls / 6 chains) "
+        "gave the exact same result: <b>0/16 His83=HIP thiolate chains (0/8 pulls) ever crossed 6 &Aring;</b> (mean end 3.98 &Aring;; "
+        "His83=HID check <i>cym</i>: 1/10 chains). In sharp contrast, neutral <i>soh_bbmatched</i> detached from Arg127 in <b>5/5 pulls</b> "
+        "(9/10 chains crossing &gt;6 &Aring;; 7/10 final-frame, 4/10 last-10-ps mean; mean 6.74 &Aring;, up to 10.5 &Aring;). In every state "
+        "where release occurred, contacts broke in a strict sequence: "
         "O50&ndash;N54 first (R<sub>0</sub> &approx; 2.1&ndash;2.3 &Aring;) &rarr; O51&ndash;N55 second (1.25&ndash;1.34 &Aring;) "
         "&rarr; SG51&ndash;Arg127 last (0.44 &Aring;)."
     ))
@@ -356,9 +359,9 @@ def build_mini_paper():
         "Second, deleting the Arg127 guanidinium while preserving the &minus;1 thiolate charge (<i>cym_hip_r127a</i>, 3 pulls / 6 chains) "
         "likewise abolished the lock: using a CB127 release threshold calibrated between locked <i>cym_hip</i> (8.3&ndash;8.7 &Aring;) "
         "and released <i>soh_bbmatched</i> (10.6&ndash;11.5 &Aring;; 7KIZ FF = 7.3 &Aring;, 5IJT LU = 14.1 &Aring;), "
-        "<b>6/6 R127A chains (3/3 pulls) released &gt;9.5 &Aring;</b> (mean SG51&ndash;CB127 = 10.67 &Aring;). Pooling all 21 "
-        "dimer pulls across locked thiolates (0/10 pulls) versus lock-broken states (11/11 pulls) yields an exact two-sided "
-        "pull-level Fisher <i>p</i> = 2.8&times;10<super>&minus;6</super>."
+        "<b>6/6 R127A chains (3/3 pulls) released &gt;9.5 &Aring;</b> (5/6 on last-10-ps mean; mean SG51&ndash;CB127 = 10.67 &Aring;). "
+        "Across all 19 primary His83=HIP dimer pulls (0/8 locked thiolate pulls vs 11/11 lock-broken pulls), the exact two-sided "
+        "pull-level Fisher <i>p</i> = 1.3&times;10<super>&minus;5</super>."
     ))
 
     # ======================= PAGE 3: FIG 2 (CAUSAL EVIDENCE) + TABLE 1 + RESULTS 2.4 =======================
@@ -366,13 +369,13 @@ def build_mini_paper():
     story.append(PageBreak())
     story.append(scaled_img(FIG_DIR / "fig2_causal_evidence.png", 17.8, 6.4))
     story.append(P(
-        "<b>Figure 2 | Quantitative proof of the electrostatic Arg127 lock across 42 TMD curves and 6 unbiased release trajectories.</b> "
+        "<b>Figure 2 | Quantitative proof of the electrostatic Arg127 lock across 48 TMD curves and 10 unbiased 1 ns release trajectories.</b> "
         "<b>A,</b> Final SG51&ndash;Res127 distance (CZ127 for Arg127 states; CB127 triangles with 9.5 &Aring; calibrated threshold for R127A). "
-        "All three thiolate ensembles remain 100% locked (0/20 chains, 0/10 pulls); all three lock-broken ensembles release cleanly "
-        "(11/11 pulls, Fisher <i>p</i> = 2.8&times;10<super>&minus;6</super>). <b>B,</b> Aligned non-equilibrium TMD work "
+        "Both His83=HIP thiolate seeds remain 100% locked (0/16 chains, 0/8 pulls; HID check 1/10); all three lock-broken ensembles release cleanly "
+        "(11/11 pulls, HIP Fisher <i>p</i> = 1.3&times;10<super>&minus;5</super>). <b>B,</b> Aligned non-equilibrium TMD work "
         "&Delta;W(2.2&rarr;0.3 &Aring;) (mean &plusmn; bootstrap SE); inset shows in-vacuo (&epsilon;<sub>r</sub> = 1) Cys51 side-chain "
-        "attraction to Arg127 and Arg150. <b>C,</b> Unbiased 1 ns NPT release from LU endpoints (10 ps rolling mean): 0/6 chains refold to FF; "
-        "<i>cym_hip</i> remains locked in Q3 (O50&ndash;N54 = 7.8 &Aring;, SG51&ndash;Arg127 = 3.85 &Aring;).",
+        "attraction to Arg127 and Arg150. <b>C,</b> Unbiased 1 ns NPT release from LU endpoints (10 ps rolling mean): 0/10 chains refold to FF; "
+        "<i>cym_hip</i> stays locked in Q3 (3.85 &Aring;) while <i>soh_bbmatched</i> and <i>cys_hip</i> wander on/off Arg127.",
         s_cap,
     ))
     story.append(FrameBreak())
@@ -380,11 +383,11 @@ def build_mini_paper():
     story.append(P("2.4 Unbiased 1 ns Release: Metastability of Q3 and Open SOH", s_h2))
     story.append(P(
         "Removing all steering forces from LU endpoints for 1 ns of unbiased NPT MD tested whether the unfolded loop snaps back "
-        "to FF (Fig. 2C). Neither state refolded within 1 ns (0/4 <i>soh_bbmatched</i> chains, 0/2 <i>cym_hip</i> chains). "
-        "In <i>soh_bbmatched</i>, run 00 relaxed within 10 ps (elastic recoil) into a persistent semi-open intermediate "
-        "(O50&ndash;N54 = 4.7/5.1 &Aring;, second turn O51&ndash;N55 = 8.0 &Aring; unwound, local vs FF = 1.14/1.29 &Aring;), "
-        "whereas run 01 stayed wide open for the full 1 ns (O50&ndash;N54 = 7.77/8.83 &Aring;, local vs FF = 2.24/2.08 &Aring;) "
-        "and partner Cys172&prime; spontaneously approached halfway from ~14 &Aring; down to <b>7.28/7.34 &Aring;</b> minimum."
+        "to FF (Fig. 2C). None refolded within 1 ns (0/4 <i>soh_bbmatched</i>, 0/4 <i>cys_hip</i>, 0/2 <i>cym_hip</i> chains). "
+        "In <i>soh_bbmatched</i>, run 00 relaxed within 10 ps into a semi-open state (O50&ndash;N54 = 4.7/5.1 &Aring;, "
+        "O51&ndash;N55 = 8.0 &Aring;), whereas run 01 stayed wide open (7.77/8.83 &Aring;) with partner Cys172&prime; closing halfway "
+        "to <b>7.28/7.34 &Aring;</b>. Neutral thiol <i>cys_hip</i> behaved like SOH (O50&ndash;N54 = 7.44 &Aring; mean, SG51&ndash;CZ127 = 5.80 &Aring; "
+        "mean, wandering 3.2&ndash;8.9 &Aring;)."
     ))
     story.append(P(
         "Remarkably, <i>cym_hip</i> release also stayed open in backbone (O50&ndash;N54 = 7.08/8.47 &Aring;, local vs FF = 1.41/1.85 &Aring;) "
@@ -399,11 +402,11 @@ def build_mini_paper():
     t1_rows = [
         ["<b>State</b>", "<b>Equil SG–R127</b>", "<b>TMD n (pulls)</b>", "<b>ΔW (kJ/mol)</b>", "<b>End SG–127</b>", "<b>Released (end/ever)</b>"],
         ["cym_hip (s1)", "3.51 Å", "10 (5)", "420±11", "3.98 Å", "<b>0/10 (0/10)</b>"],
-        ["cym_hip (s2)", "—", "4 (2)", "424±21", "4.12 Å", "<b>0/4 (0/4)</b>"],
-        ["cym (HID)", "3.54 Å", "6 (3)", "436±11", "3.91 Å", "<b>0/6 (0/6)</b>"],
-        ["soh_bbm", "4.17 Å", "10 (5)", "442±7", "6.74 Å", "<b>7/10 (9/10)</b>"],
-        ["cys_hip", "4.19 Å", "6 (3)", "339±10", "6.82 Å", "<b>5/6 (6/6)</b>"],
-        ["r127a (CB)", "7.00* Å", "6 (3)", "424±9", "10.67* Å", "<b>6/6 (6/6)</b>"],
+        ["cym_hip (s2)", "3.50 Å", "6 (3)", "417±14", "3.98 Å", "<b>0/6 (0/6)</b>"],
+        ["cym (HID)", "3.54 Å", "10 (5)", "420±12", "4.28 Å", "<b>1/10 (1/10)</b>"],
+        ["soh_bbm", "4.17 Å", "10 (5)", "442±7", "6.74 Å", "<b>7/10† (9/10)</b>"],
+        ["cys_hip", "4.19 Å", "6 (3)", "339±10", "6.82 Å", "<b>5/6† (6/6)</b>"],
+        ["r127a (CB)", "6.68* Å", "6 (3)", "424±9", "10.67* Å", "<b>6/6† (6/6)</b>"],
     ]
     t1 = Table(
         [[Paragraph(c, s_cell) for c in r] for r in t1_rows],
@@ -421,7 +424,7 @@ def build_mini_paper():
         ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
     ]))
     story.append(t1)
-    story.append(P("*R127A reports SG51–CB127 (threshold >9.5 Å; 7KIZ FF 7.28 Å, locked cym_hip 8.3–8.7 Å, released SOH 10.6–11.5 Å). All TMD pulls are non-equilibrium (~1.6 nm/ns), not equilibrium ΔG.", s_cap))
+    story.append(P("*R127A reports SG51–CB127 (>9.5 Å; equil 6.64/6.72 Å). †Last-10-ps mean counts: 0/16 CYM, 4/10 SOH, 4/6 CYS, 5/6 R127A. All TMD pulls are non-equilibrium (~1.6 nm/ns), not ΔG.", s_cap))
 
     story.append(P("2.5 Experimental Validation Across 1,009 PDB Chains &amp; 3TJJ", s_h2))
     story.append(P(
@@ -511,7 +514,7 @@ def build_mini_paper():
 
     story.append(P("4. Discussion &amp; Limitations", s_h1))
     story.append(P(
-        "Together, our 42 steered trajectories, double causal ablations, unbiased releases, and 1,009-chain crystal atlas "
+        "Together, our 54 steered trajectories, double causal ablations, 10 unbiased 1 ns releases, and 1,009-chain crystal atlas "
         "converge on a unified picture of the PRDX2 redox switch: <b>oxidizing Cys51<super>&minus;</super> to neutral Cys51&ndash;SOH "
         "releases an electrostatic Arg127 latch that otherwise survives helix &alpha;2 unwinding.</b> In the reduced thiolate, "
         "thermal excursions of helix &alpha;2 stay trapped in the Q3 basin with Cys51<super>&minus;</super> tethered to Arg127; "

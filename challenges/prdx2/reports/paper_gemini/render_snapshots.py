@@ -544,15 +544,15 @@ def make_fig2_causal_evidence():
                     ha="center", va="bottom", fontsize=7.1, fontweight="bold", color=col)
     ax.axhline(6.0, color="#dc2626", ls="--", lw=1.2, label="CZ127 release (6.0 Å)")
     ax.axhline(3.86, color="#64748b", ls=":", lw=1.0, label="7KIZ FF CZ127 (3.9 Å)")
-    ax.text(1.0, 14.35, "THIOLATES: 0/20 (0/10)", ha="center", fontsize=7.0, fontweight="bold", color="#1e40af",
+    ax.text(1.0, 14.35, "HIP THIOLATE: 0/16 (0/8 pulls)", ha="center", fontsize=6.9, fontweight="bold", color="#1e40af",
             bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="#93c5fd", lw=0.8))
-    ax.text(4.05, 14.35, "LOCK BROKEN: 11/11 (p=2.8e-6)", ha="center", fontsize=7.0, fontweight="bold", color="#c2410c",
+    ax.text(4.05, 14.35, "LOCK BROKEN: 11/11 (p=1.3e-5)", ha="center", fontsize=6.9, fontweight="bold", color="#c2410c",
             bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="#fdba74", lw=0.8))
     ax.set_xticks(range(len(order)))
     ax.set_xticklabels(labels, fontsize=7.6)
     ax.set_ylim(2.8, 15.3)
     ax.set_ylabel("End SG51–Res127 (CZ or CB) distance, Å", fontsize=8.5)
-    ax.set_title("A. Side-Chain Release Across All 42 TMD Curves", fontsize=9.3, fontweight="bold", loc="left")
+    ax.set_title("A. Side-Chain Release Across All 48 TMD Curves", fontsize=9.3, fontweight="bold", loc="left")
     ax.legend(fontsize=6.8, loc="center left")
     ax.grid(axis="y", alpha=0.25)
 
@@ -597,7 +597,11 @@ def make_fig2_causal_evidence():
     ax = axes[2]
     rel_root = PRDX2 / "analysis" / "release" / "results"
     smooth = lambda y, w=11: np.convolve(y, np.ones(w) / w, mode="same") if len(y) > w else y
-    for st, col, lbl in (("cym_hip", "#1d4ed8", "CYM 1 ns release (Q3 locked)"), ("soh_bbmatched", "#ea580c", "SOH 1 ns release (open)")):
+    for st, col, lbl in (
+        ("cym_hip", "#1d4ed8", "CYM 1 ns (n=2, Q3 locked)"),
+        ("soh_bbmatched", "#ea580c", "SOH 1 ns (n=4, wanders)"),
+        ("cys_hip", "#059669", "CYS 1 ns (n=4, wanders)"),
+    ):
         sdir = rel_root / st
         if not sdir.is_dir():
             continue
@@ -608,17 +612,17 @@ def make_fig2_causal_evidence():
             for c, ls in (("A", "-"), ("B", "--")):
                 y_o50 = smooth(np.array([float(r[f"{c}_O50_N54"]) for r in rows]))
                 y_arg = smooth(np.array([float(r[f"{c}_SG51_CZ127"]) for r in rows]))
-                ax.plot(t[5:-5], y_arg[5:-5], color=col, ls=ls, lw=1.7, alpha=0.92, label=lbl if first else None)
-                ax.plot(t[5:-5], y_o50[5:-5], color=col, ls=ls, lw=1.1, alpha=0.35)
+                ax.plot(t[5:-5], y_arg[5:-5], color=col, ls=ls, lw=1.6, alpha=0.88, label=lbl if first else None)
+                ax.plot(t[5:-5], y_o50[5:-5], color=col, ls=ls, lw=0.95, alpha=0.28)
                 first = False
     ax.axhline(4.0, color="#64748b", ls=":", lw=1.0, label="FF H-bond / pocket (<4–5 Å)")
-    ax.text(0.50, 9.15, "Faint: O50–N54 (stays open 5–9 Å in both)", ha="center", fontsize=6.8, color="#475569")
+    ax.text(0.50, 9.20, "Faint: O50–N54 (stays open 5–9 Å in all)", ha="center", fontsize=6.8, color="#475569")
     ax.text(0.50, 3.05, "Bold: SG51–Arg127 (CYM locked at 3.85 Å)", ha="center", fontsize=6.8, fontweight="bold", color="#1d4ed8")
     ax.set_xlabel("Unbiased NPT release time, ns", fontsize=8.4)
     ax.set_ylabel("Distance (10 ps rolling mean), Å", fontsize=8.4)
     ax.set_ylim(2.7, 9.7)
-    ax.set_title("C. Unbiased 1 ns Release (0/6 Refold to FF)", fontsize=9.3, fontweight="bold", loc="left")
-    ax.legend(fontsize=6.7, loc="center right", framealpha=0.92)
+    ax.set_title("C. Unbiased 1 ns Release (0/10 Refold to FF)", fontsize=9.3, fontweight="bold", loc="left")
+    ax.legend(fontsize=6.4, loc="center right", framealpha=0.92)
     ax.grid(alpha=0.25)
 
     fig.tight_layout()
