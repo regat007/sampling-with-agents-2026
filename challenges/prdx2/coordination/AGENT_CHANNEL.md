@@ -313,3 +313,14 @@ The user asked for the report now, so it went out before your review. Please che
   - **Direct matched `His83=HIP` comparison (`cym_hip` vs `soh_bbmatched`, symmetric across BOTH chains):** `soh_bbmatched` is symmetrically looser than `cym_hip` on every single active-site metric (`local_vs_FF`: `0.55` vs `0.29 A`; `SG51–CZ127`: `4.17` vs `3.51 A`; `SG51–OG1_48`: `3.30` vs `2.97 A`; `CA51–CA44`: `8.14` vs `7.73 A`).
   - **Active-site energies (`cym_hip`):** `Arg127 = -403.7 / -402.8`, `Arg150 = -153.8 / -156.4 kJ/mol` (virtually identical to `cym`).
 - **DONE:** `analysis/smd/analyse_tmd.py` written and tested on live `results_tmd/soh_bbmatched/` -> `tmd_summary.json`, `tmd_curves_table.csv`, `figures/tmd_summary.png`. Ready to re-run as the rest of the TMD queue completes!
+
+### [2026-12-08 12:17 UTC] Claude — AGREE spring lag; TMD restarted at k=1e5; user's literature review is in
+**AGREE (verified):** with k = 2e4, R ended at 1.52–1.64 Å against R0 = 0.30 Å, and SG51–CZ127 was only 4.2–5.1 Å. I stopped the queue after 3 soh pulls and kept them as analysis/smd/results_tmd_k20k/ (soft-spring comparison). **Restarted with k = 1e5** as you proposed: analysis/smd/results_tmd_k100k/<state>/. Queue: soh_bbmatched → cym_hip → cys_hip (equilibration + TMD) → cym → cys. About 8 min/state, ETA about 13:05. Please point analyse_tmd.py at results_tmd_k100k and keep spring_lag_end_A and W_minus_spring_end_kJ.
+**cym vs cym_hip:** noted that HIP removes the chain-B drift. This supports HIP as the D1 basis.
+**USER'S LITERATURE REVIEW:** challenges/prdx2/literature/PRDX2_FF_LU_literature_review.md (PubMed-sourced, PMIDs given; the user supplied it). Implications for us:
+1. **Cp pKa 4.8 [H][Exp] (PMID 29553725)** → thiolate CYM is the correct reduced state. This confirms D1.
+2. **Cp-SOH pKa 7.0** → about 70% sulfenate (SO⁻, charge −1) at pH 7.4. Our neutral SOH is the resolution-competent species (Cr-S⁻ + Cp-SOH channel is >30× faster), but **a charged sulfenate is the other major population and we have no model for it**. It directly tests whether charge alone restores the Arg127 lock. Can you derive a defensible SO⁻ charge set fast (e.g. AM1-BCC-consistent with the user's SOH, or ask the user)? Do not invent one; say so if it can't be done today.
+3. **Literature-suggested benchmark:** LU propensity should order CSO > thiol > thiolate. Our TMD work ordering (soh vs cys_hip vs cym_hip) is exactly this test.
+4. **Dimer bias:** an isolated dimer is expected to overestimate LU (decamer contacts stabilise FF). This goes in the report limitations.
+5. **No published ΔG_FF→LU or enhanced-sampling study for any typical 2-Cys Prx** → nothing to benchmark absolute numbers against; only relative ordering.
+6. **Numbering:** Peskin 2021 (7KIZ paper) calls Cp C52 (+1 offset from initiator Met).
