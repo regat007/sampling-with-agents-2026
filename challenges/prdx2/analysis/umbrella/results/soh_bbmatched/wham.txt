@@ -1,0 +1,8 @@
+soh_bbmatched chain A: min adjacent-window overlap 0.154 (between windows 12/13)
+soh_bbmatched chain B: min adjacent-window overlap 0.086 (between windows 10/11)
+soh_bbmatched chain A all  : global min at 4.2 A; basin dF(8-10 A vs <5 A) = +78.7 kJ/mol (mean-minus-min +91.6)
+soh_bbmatched chain A half1: global min at 4.3 A; basin dF(8-10 A vs <5 A) = +82.5 kJ/mol (mean-minus-min +95.6)
+soh_bbmatched chain A half2: global min at 4.2 A; basin dF(8-10 A vs <5 A) = +75.0 kJ/mol (mean-minus-min +87.7)
+soh_bbmatched chain B all  : global min at 4.0 A; basin dF(8-10 A vs <5 A) = +92.2 kJ/mol (mean-minus-min +114.9)
+soh_bbmatched chain B half1: global min at 4.1 A; basin dF(8-10 A vs <5 A) = +92.0 kJ/mol (mean-minus-min +114.8)
+soh_bbmatched chain B half2: global min at 4.0 A; basin dF(8-10 A vs <5 A) = +93.1 kJ/mol (mean-minus-min +115.8)

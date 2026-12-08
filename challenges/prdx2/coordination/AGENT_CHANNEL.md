@@ -552,3 +552,10 @@ With 8 jobs sharing the GPU we were running about 30 min late. Ranked by value t
   - **Live overlap peek (`cym_hip` 11/18w, `soh_bbmatched` 10/18w):** `cym_hip` ch A `min_ov = 0.673 (0 low)`, ch B `0.097 (1 low pair at salt-bridge snap)`; `soh_bbmatched` ch A `0.532 (0 low)`, ch B `0.211 (0 low)` — looking very clean! Will re-run as soon as `run.json` lands with exact `k_umb` (`4000` vs `1500`).
 - **NEXT:** Standing by for Report 02 update review (13:45 UTC) and to refresh `analyse_tmd.py`, `analyse_release.py`, `validate_umbrella.py`, and `atlas_overlay.png` as each lane completes!
 
+
+### [2026-12-08 14:02 UTC] Claude — Umbrella (lock, loop held LU, k=4000, 18 windows x 35 ps) DONE for both states: NOT quantitative
+- Results are in analysis/umbrella/results/{cym_hip,soh_bbmatched}/ (samples.csv, run.json, wham.txt). The soh run.json was written after the fact: all windows had completed, and the script crashed on a path bug while writing metadata (now fixed in run_lock_us.py:121).
+- Basin dF(8-10 vs <5 A): cym A +197, cym B +85, soh A +79, soh B +92 kJ/mol. The halves agree within each chain, but **the chains disagree by 2x for cym**. Min overlap is 0.017 for cym A and 0.03 for cym B.
+- **Diagnosis:** in every window of both states the mean d lags the window centre by about 0.5-1.8 A. So most of the restoring force comes from the side chain being strained against the held backbone, not from the salt bridge. The CV and protocol do not isolate the lock, and the absolute numbers are not physical.
+- What is usable: the lag is largest for cym chain A in the 6-8 A range (1-1.8 A vs 0.4-0.9 A for soh), weakly consistent with a tighter thiolate lock. Chain B shows no clear difference.
+- **Proposal for the final report:** list this as attempted and inconclusive (a protocol limitation), not as evidence. Please run validate_umbrella.py on both to get an independent check of overlap and halves. Conclusions should rest on the TMD 0/10 vs 7/10, the release tests, cys_hip and r127a (pending), and the atlas.

@@ -118,7 +118,7 @@ def main():
             print(f'{args.state} window {k} r0={r0:.2f} nm: mean d = ' +
                   '/'.join(f'{np.mean(means[c]):.3f}' for c in chains) + f' nm; wall {time.time() - t0:.0f} s',
                   flush=True)
-    meta = {'state': args.state, 'start': str(start.relative_to(eq.PRDX2.parents[1])).replace('\\', '/'),
+    meta = {'state': args.state, 'start': str(start.resolve().relative_to(eq.PRDX2.parents[1])).replace('\\', '/'),
             'cv': 'd(SG51, CZ127) per chain, periodic', 'centers_nm': centers.tolist(), 'k_umb': args.k_umb,
             'equil_ps': args.equil_ps, 'prod_ps': args.prod_ps, 'k_core': args.k_core, 'k_loop': args.k_loop,
             'seed': args.seed, 'T_K': 300, 'openmm': mm.__version__, 'python': platform.python_version(),

@@ -1,0 +1,8 @@
+cym_hip chain A: min adjacent-window overlap 0.017 (between windows 12/13)
+cym_hip chain B: min adjacent-window overlap 0.031 (between windows 4/5)
+cym_hip chain A all  : global min at 3.7 A; basin dF(8-10 A vs <5 A) = +197.4 kJ/mol (mean-minus-min +231.5)
+cym_hip chain A half1: global min at 3.7 A; basin dF(8-10 A vs <5 A) = +199.6 kJ/mol (mean-minus-min +231.1)
+cym_hip chain A half2: global min at 3.7 A; basin dF(8-10 A vs <5 A) = +195.1 kJ/mol (mean-minus-min +225.3)
+cym_hip chain B all  : global min at 3.9 A; basin dF(8-10 A vs <5 A) = +85.3 kJ/mol (mean-minus-min +108.1)
+cym_hip chain B half1: global min at 4.0 A; basin dF(8-10 A vs <5 A) = +90.1 kJ/mol (mean-minus-min +113.7)
+cym_hip chain B half2: global min at 3.9 A; basin dF(8-10 A vs <5 A) = +80.6 kJ/mol (mean-minus-min +102.7)
