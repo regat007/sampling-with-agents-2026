@@ -1,0 +1,51 @@
+quadrant,pdb_id,chain,chem_category,cp_resname,cp_label,argI_label,O50_N54,cpS_argCZ,cp_cr_partner_dist,local_vs_FF,local_vs_LU,organism,resolution,identity_to_prdx2,title
+Q3_LU_Cp_on_Arg,3ZLP,P,Cp_mutant_Ser_etc,PRO,PRO48,ARG124,8.501,5.69,,2.335,2.69,SCHISTOSOMA MANSONI,3.515,0.497,Crystal structure of Schistosoma mansoni Peroxiredoxin 1 C48P mutant form with four decamers in the asymmetric unit
+Q3_LU_Cp_on_Arg,3ZVJ,N,CYS_non_SS,CYS,CYS48,ARG124,8.499,4.452,42.232,2.46,2.353,SCHISTOSOMA MANSONI,3.000,0.518,Crystal structure of high molecular weight (HMW) form of Peroxiredoxin I from Schistosoma mansoni
+Q3_LU_Cp_on_Arg,5B8A,D,CYS_non_SS,CYS,CYS47,ARG120,8.311,5.625,34.866,1.98,0.971,Escherichia coli (strain K12),2.70,0.31,Crystal structure of oxidized chimeric EcAhpC1-186-YFSKHN
+Q3_LU_Cp_on_Arg,1E2Y,F,CYS_non_SS,CYS,CYS52,ARG128,8.196,4.567,44.818,2.202,1.441,CRITHIDIA FASCICULATA,3.2,0.462,Tryparedoxin peroxidase from Crithidia fasciculata
+Q3_LU_Cp_on_Arg,5B8A,C,CYS_non_SS,CYS,CYS47,ARG120,7.877,5.779,35.449,2.144,0.743,Escherichia coli (strain K12),2.70,0.32,Crystal structure of oxidized chimeric EcAhpC1-186-YFSKHN
+Q3_LU_Cp_on_Arg,2C0D,B,disulfide,CYS,CYS67,ARG142,7.835,4.933,2.579,2.853,2.63,PLASMODIUM FALCIPARUM,1.78,0.411,Structure of the mitochondrial 2-cys peroxiredoxin from Plasmodium falciparum
+Q3_LU_Cp_on_Arg,2C0D,A,disulfide,CYS,CYS67,ARG142,7.82,4.963,2.216,2.834,2.541,PLASMODIUM FALCIPARUM,1.78,0.396,Structure of the mitochondrial 2-cys peroxiredoxin from Plasmodium falciparum
+Q3_LU_Cp_on_Arg,1E2Y,E,CYS_non_SS,CYS,CYS52,ARG128,7.739,4.644,32.656,1.594,1.532,CRITHIDIA FASCICULATA,3.2,0.477,Tryparedoxin peroxidase from Crithidia fasciculata
+Q3_LU_Cp_on_Arg,1E2Y,J,CYS_non_SS,CYS,CYS52,ARG128,7.64,4.676,5.319,1.395,1.542,CRITHIDIA FASCICULATA,3.2,0.482,Tryparedoxin peroxidase from Crithidia fasciculata
+Q3_LU_Cp_on_Arg,5JLY,C,CYS_non_SS,CYS,CYS48,ARG124,7.391,4.169,,1.678,1.377,Schistosoma japonicum,3.0510,0.518,Structure of Peroxiredoxin-1 from Schistosoma japonicum
+Q3_LU_Cp_on_Arg,3ZVJ,G,CYS_non_SS,CYS,CYS48,ARG124,7.388,4.215,11.711,2.196,1.49,SCHISTOSOMA MANSONI,3.000,0.533,Crystal structure of high molecular weight (HMW) form of Peroxiredoxin I from Schistosoma mansoni
+Q3_LU_Cp_on_Arg,1E2Y,A,CYS_non_SS,CYS,CYS52,ARG128,7.374,4.019,9.373,1.576,1.526,CRITHIDIA FASCICULATA,3.2,0.482,Tryparedoxin peroxidase from Crithidia fasciculata
+Q3_LU_Cp_on_Arg,2H66,A,disulfide,CYS,CYS50,ARG125,7.182,5.095,2.084,1.5,1.448,Plasmodium vivax,2.5,0.406,The Crystal Structure of Plasmodium Vivax 2-Cys peroxiredoxin
+Q3_LU_Cp_on_Arg,9DEX,A,CYS_non_SS,CYS,CYS52,ARG128,7.093,5.588,,1.707,1.566,Homo sapiens,2.30,0.645,Crystal structure of human peroxiredoxin 1 in complex with inhibitor WF-097
+Q3_LU_Cp_on_Arg,4L0U,A,disulfide,CYS,CYS50,ARG125,7.075,5.939,2.246,1.456,1.451,Plasmodium vivax Sal-1,2.50,0.411,Crystal structure of Plasmodium vivax Prx1a
+Q3_LU_Cp_on_Arg,3ZLP,H,Cp_mutant_Ser_etc,PRO,PRO48,ARG124,7.06,5.575,,2.042,2.735,SCHISTOSOMA MANSONI,3.515,0.497,Crystal structure of Schistosoma mansoni Peroxiredoxin 1 C48P mutant form with four decamers in the asymmetric unit
+Q3_LU_Cp_on_Arg,9DEX,B,CYS_non_SS,CYS,CYS52,ARG128,7.042,5.018,,1.678,1.609,Homo sapiens,2.30,0.64,Crystal structure of human peroxiredoxin 1 in complex with inhibitor WF-097
+Q3_LU_Cp_on_Arg,3ZVJ,D,CYS_non_SS,CYS,CYS48,ARG124,6.945,5.566,9.048,2.058,1.485,SCHISTOSOMA MANSONI,3.000,0.518,Crystal structure of high molecular weight (HMW) form of Peroxiredoxin I from Schistosoma mansoni
+Q3_LU_Cp_on_Arg,5JLY,A,CYS_non_SS,CYS,CYS48,ARG124,6.923,3.952,,1.294,1.66,Schistosoma japonicum,3.0510,0.523,Structure of Peroxiredoxin-1 from Schistosoma japonicum
+Q3_LU_Cp_on_Arg,1E2Y,C,CYS_non_SS,CYS,CYS52,ARG128,6.747,4.044,51.124,1.137,1.762,CRITHIDIA FASCICULATA,3.2,0.503,Tryparedoxin peroxidase from Crithidia fasciculata
+Q3_LU_Cp_on_Arg,1E2Y,D,CYS_non_SS,CYS,CYS52,ARG128,6.083,4.127,4.372,1.439,1.596,CRITHIDIA FASCICULATA,3.2,0.482,Tryparedoxin peroxidase from Crithidia fasciculata
+Q3_LU_Cp_on_Arg,1E2Y,H,CYS_non_SS,CYS,CYS52,ARG128,6.05,4.2,13.209,1.002,1.922,CRITHIDIA FASCICULATA,3.2,0.497,Tryparedoxin peroxidase from Crithidia fasciculata
+Q3_LU_Cp_on_Arg,4MH2,C,CYS_non_SS,CYS,CYS47,ARG123,5.671,4.846,,0.817,1.991,Bos taurus,2.20,0.543,Crystal structure of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,1ZYE,C,CYS_non_SS,CYS,CYS47,ARG123,5.56,3.992,,0.867,1.913,Bos taurus,3.30,0.533,Crystal structure analysis of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,4MH2,L,CYS_non_SS,CYS,CYS47,ARG123,5.549,5.065,,0.795,1.991,Bos taurus,2.20,0.548,Crystal structure of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,1ZYE,G,CYS_non_SS,CYS,CYS47,ARG123,5.537,3.866,,0.877,1.907,Bos taurus,3.30,0.533,Crystal structure analysis of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,1ZYE,J,CYS_non_SS,CYS,CYS47,ARG123,5.521,4.058,,0.872,1.903,Bos taurus,3.30,0.533,Crystal structure analysis of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,1ZYE,K,CYS_non_SS,CYS,CYS47,ARG123,5.52,4.023,,0.867,1.916,Bos taurus,3.30,0.533,Crystal structure analysis of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,1ZYE,E,CYS_non_SS,CYS,CYS47,ARG123,5.507,3.796,,0.879,1.903,Bos taurus,3.30,0.533,Crystal structure analysis of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,1ZYE,H,CYS_non_SS,CYS,CYS47,ARG123,5.502,4.13,,0.878,1.89,Bos taurus,3.30,0.533,Crystal structure analysis of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,1ZYE,A,CYS_non_SS,CYS,CYS47,ARG123,5.494,3.933,,0.862,1.912,Bos taurus,3.30,0.533,Crystal structure analysis of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,1ZYE,F,CYS_non_SS,CYS,CYS47,ARG123,5.49,3.752,,0.859,1.914,Bos taurus,3.30,0.533,Crystal structure analysis of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,1ZYE,I,CYS_non_SS,CYS,CYS47,ARG123,5.461,3.595,,0.87,1.922,Bos taurus,3.30,0.533,Crystal structure analysis of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,1ZYE,B,CYS_non_SS,CYS,CYS47,ARG123,5.437,4.026,,0.861,1.915,Bos taurus,3.30,0.533,Crystal structure analysis of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,4MH2,E,CYS_non_SS,CYS,CYS47,ARG123,5.421,4.487,,0.741,2.035,Bos taurus,2.20,0.538,Crystal structure of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,1ZYE,D,CYS_non_SS,CYS,CYS47,ARG123,5.416,4.024,,0.861,1.912,Bos taurus,3.30,0.533,Crystal structure analysis of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,4MH2,B,CYS_non_SS,CYS,CYS47,ARG123,5.407,5.017,,0.719,2.046,Bos taurus,2.20,0.538,Crystal structure of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,4MH2,H,CYS_non_SS,CYS,CYS47,ARG123,5.389,4.644,,0.709,2.038,Bos taurus,2.20,0.538,Crystal structure of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,4MH2,J,CYS_non_SS,CYS,CYS47,ARG123,5.388,5.015,,0.728,2.011,Bos taurus,2.20,0.538,Crystal structure of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,1ZYE,L,CYS_non_SS,CYS,CYS47,ARG123,5.362,4.237,,0.831,1.942,Bos taurus,3.30,0.533,Crystal structure analysis of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,4MH2,I,CYS_non_SS,CYS,CYS47,ARG123,5.275,4.741,,0.708,2.044,Bos taurus,2.20,0.538,Crystal structure of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,4MH2,G,CYS_non_SS,CYS,CYS47,ARG123,5.199,4.514,,0.687,2.153,Bos taurus,2.20,0.543,Crystal structure of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,4MH2,D,CYS_non_SS,CYS,CYS47,ARG123,5.086,4.555,,0.793,1.948,Bos taurus,2.20,0.538,Crystal structure of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,4MH2,K,CYS_non_SS,CYS,CYS47,ARG123,5.077,4.765,,0.661,2.05,Bos taurus,2.20,0.543,Crystal structure of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,4MH2,F,CYS_non_SS,CYS,CYS47,ARG123,5.03,4.563,,0.725,2.04,Bos taurus,2.20,0.538,Crystal structure of Bovine Mitochondrial Peroxiredoxin III
+Q3_LU_Cp_on_Arg,4MH2,A,CYS_non_SS,CYS,CYS47,ARG123,4.954,5.172,,0.683,2.069,Bos taurus,2.20,0.548,Crystal structure of Bovine Mitochondrial Peroxiredoxin III
+Q2_FF_Cp_released,3ZLP,k,Cp_mutant_Ser_etc,PRO,PRO48,ARG124,4.283,12.417,,3.686,3.353,SCHISTOSOMA MANSONI,3.515,0.503,Crystal structure of Schistosoma mansoni Peroxiredoxin 1 C48P mutant form with four decamers in the asymmetric unit
+Q2_FF_Cp_released,3ZLP,N,Cp_mutant_Ser_etc,PRO,PRO48,ARG124,3.651,11.923,,2.654,2.699,SCHISTOSOMA MANSONI,3.515,0.497,Crystal structure of Schistosoma mansoni Peroxiredoxin 1 C48P mutant form with four decamers in the asymmetric unit
+Q2_FF_Cp_released,5UKA,D,CYS_non_SS,CYS,CYS46,ARG119,3.998,6.182,66.816,0.481,2.167,Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720),1.9000,0.32,Salmonella typhimurium AhpC E49Q mutant
+Q2_FF_Cp_released,5UKA,C,CYS_non_SS,CYS,CYS46,ARG119,4.086,6.04,36.211,0.519,2.157,Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720),1.9000,0.315,Salmonella typhimurium AhpC E49Q mutant

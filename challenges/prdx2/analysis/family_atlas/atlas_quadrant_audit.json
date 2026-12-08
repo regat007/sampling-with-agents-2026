@@ -1,0 +1,423 @@
+{
+  "provenance": {
+    "generated_at_utc": "2026-12-08T13:01:47.442459Z",
+    "script": "challenges/prdx2/analysis/family_atlas/plot_atlas_overlay.py",
+    "python": "3.13.9",
+    "runtime_seconds": 0.429,
+    "atlas_csv": "challenges/prdx2/analysis/family_atlas/atlas.csv",
+    "thresholds": {
+      "O50_N54_open_A": 4.5,
+      "cpS_argCZ_released_A": 6.0,
+      "disulfide_SS_A": 2.6
+    },
+    "figure": "challenges/prdx2/analysis/family_atlas/atlas_overlay.png",
+    "caveats": "Crystal structures include mixed pH, alternate occupancies, engineered Cp->Ser/Pro mutants, and covalent adducts; chain-level counts over-represent decamers (10 chains/entry), so per-PDB-entry counts are reported alongside chain counts. Many CYS_non_SS chains in Q4 lack a resolved partner Cr (disordered C-terminal tail in oxidized/LU crystals) or have oxidized/disulfide titles with cleaved/long S...S, so CYS_non_SS in Q4 is NOT purely reduced thiolate."
+  },
+  "totals": {
+    "raw_rows": 1012,
+    "valid_chains_with_both_CVs": 1009,
+    "skipped_rows": 3,
+    "unique_pdb_entries": 133,
+    "quadrant_chains": {
+      "Q3_LU_Cp_on_Arg": 46,
+      "Q4_LU_released": 391,
+      "Q1_FF_locked": 568,
+      "Q2_FF_Cp_released": 4
+    },
+    "quadrant_pdb_entries": {
+      "Q3_LU_Cp_on_Arg": 11,
+      "Q4_LU_released": 61,
+      "Q1_FF_locked": 80,
+      "Q2_FF_Cp_released": 2
+    }
+  },
+  "by_chemistry_chains": {
+    "CSD_sulfinic": {
+      "Q1_FF_locked": 32
+    },
+    "CSO_sulfenic": {
+      "Q1_FF_locked": 13,
+      "Q4_LU_released": 5
+    },
+    "CYS_non_SS": {
+      "Q3_LU_Cp_on_Arg": 40,
+      "Q4_LU_released": 252,
+      "Q1_FF_locked": 234,
+      "Q2_FF_Cp_released": 2
+    },
+    "Cp_mutant_Ser_etc": {
+      "Q1_FF_locked": 241,
+      "Q4_LU_released": 40,
+      "Q3_LU_Cp_on_Arg": 2,
+      "Q2_FF_Cp_released": 2
+    },
+    "OCS_sulfonic": {
+      "Q1_FF_locked": 48,
+      "Q4_LU_released": 1
+    },
+    "disulfide": {
+      "Q4_LU_released": 93,
+      "Q3_LU_Cp_on_Arg": 4
+    }
+  },
+  "by_chemistry_pdb_entries": {
+    "CSD_sulfinic": {
+      "Q1_FF_locked": 4
+    },
+    "CSO_sulfenic": {
+      "Q1_FF_locked": 3,
+      "Q4_LU_released": 1
+    },
+    "CYS_non_SS": {
+      "Q1_FF_locked": 36,
+      "Q2_FF_Cp_released": 1,
+      "Q3_LU_Cp_on_Arg": 7,
+      "Q4_LU_released": 51
+    },
+    "Cp_mutant_Ser_etc": {
+      "Q1_FF_locked": 33,
+      "Q2_FF_Cp_released": 1,
+      "Q3_LU_Cp_on_Arg": 1,
+      "Q4_LU_released": 5
+    },
+    "OCS_sulfonic": {
+      "Q1_FF_locked": 6,
+      "Q4_LU_released": 1
+    },
+    "disulfide": {
+      "Q3_LU_Cp_on_Arg": 3,
+      "Q4_LU_released": 23
+    }
+  },
+  "flagged_Q3_LU_Cp_on_Arg_by_pdb": [
+    {
+      "pdb_id": "1E2Y",
+      "chem_category": "CYS_non_SS",
+      "cp_resname": "CYS",
+      "n_chains": 7,
+      "chains": [
+        "F",
+        "E",
+        "J",
+        "A",
+        "C",
+        "D",
+        "H"
+      ],
+      "organism": "CRITHIDIA FASCICULATA",
+      "resolution": "3.2",
+      "identity_to_prdx2": 0.462,
+      "O50_N54_range_A": [
+        6.05,
+        8.2
+      ],
+      "cpS_argCZ_range_A": [
+        4.02,
+        4.68
+      ],
+      "cp_cr_dist_min_A": 4.37,
+      "title": "Tryparedoxin peroxidase from Crithidia fasciculata"
+    },
+    {
+      "pdb_id": "1ZYE",
+      "chem_category": "CYS_non_SS",
+      "cp_resname": "CYS",
+      "n_chains": 12,
+      "chains": [
+        "C",
+        "G",
+        "J",
+        "K",
+        "E",
+        "H",
+        "A",
+        "F",
+        "I",
+        "B",
+        "D",
+        "L"
+      ],
+      "organism": "Bos taurus",
+      "resolution": "3.30",
+      "identity_to_prdx2": 0.533,
+      "O50_N54_range_A": [
+        5.36,
+        5.56
+      ],
+      "cpS_argCZ_range_A": [
+        3.6,
+        4.24
+      ],
+      "cp_cr_dist_min_A": null,
+      "title": "Crystal structure analysis of Bovine Mitochondrial Peroxiredoxin III"
+    },
+    {
+      "pdb_id": "2C0D",
+      "chem_category": "disulfide",
+      "cp_resname": "CYS",
+      "n_chains": 2,
+      "chains": [
+        "B",
+        "A"
+      ],
+      "organism": "PLASMODIUM FALCIPARUM",
+      "resolution": "1.78",
+      "identity_to_prdx2": 0.411,
+      "O50_N54_range_A": [
+        7.82,
+        7.83
+      ],
+      "cpS_argCZ_range_A": [
+        4.93,
+        4.96
+      ],
+      "cp_cr_dist_min_A": 2.22,
+      "title": "Structure of the mitochondrial 2-cys peroxiredoxin from Plasmodium falciparum"
+    },
+    {
+      "pdb_id": "2H66",
+      "chem_category": "disulfide",
+      "cp_resname": "CYS",
+      "n_chains": 1,
+      "chains": [
+        "A"
+      ],
+      "organism": "Plasmodium vivax",
+      "resolution": "2.5",
+      "identity_to_prdx2": 0.406,
+      "O50_N54_range_A": [
+        7.18,
+        7.18
+      ],
+      "cpS_argCZ_range_A": [
+        5.09,
+        5.09
+      ],
+      "cp_cr_dist_min_A": 2.08,
+      "title": "The Crystal Structure of Plasmodium Vivax 2-Cys peroxiredoxin"
+    },
+    {
+      "pdb_id": "3ZLP",
+      "chem_category": "Cp_mutant_Ser_etc",
+      "cp_resname": "PRO",
+      "n_chains": 2,
+      "chains": [
+        "P",
+        "H"
+      ],
+      "organism": "SCHISTOSOMA MANSONI",
+      "resolution": "3.515",
+      "identity_to_prdx2": 0.497,
+      "O50_N54_range_A": [
+        7.06,
+        8.5
+      ],
+      "cpS_argCZ_range_A": [
+        5.58,
+        5.69
+      ],
+      "cp_cr_dist_min_A": null,
+      "title": "Crystal structure of Schistosoma mansoni Peroxiredoxin 1 C48P mutant form with four decamers in the asymmetric unit"
+    },
+    {
+      "pdb_id": "3ZVJ",
+      "chem_category": "CYS_non_SS",
+      "cp_resname": "CYS",
+      "n_chains": 3,
+      "chains": [
+        "N",
+        "G",
+        "D"
+      ],
+      "organism": "SCHISTOSOMA MANSONI",
+      "resolution": "3.000",
+      "identity_to_prdx2": 0.518,
+      "O50_N54_range_A": [
+        6.95,
+        8.5
+      ],
+      "cpS_argCZ_range_A": [
+        4.21,
+        5.57
+      ],
+      "cp_cr_dist_min_A": 9.05,
+      "title": "Crystal structure of high molecular weight (HMW) form of Peroxiredoxin I from Schistosoma mansoni"
+    },
+    {
+      "pdb_id": "4L0U",
+      "chem_category": "disulfide",
+      "cp_resname": "CYS",
+      "n_chains": 1,
+      "chains": [
+        "A"
+      ],
+      "organism": "Plasmodium vivax Sal-1",
+      "resolution": "2.50",
+      "identity_to_prdx2": 0.411,
+      "O50_N54_range_A": [
+        7.08,
+        7.08
+      ],
+      "cpS_argCZ_range_A": [
+        5.94,
+        5.94
+      ],
+      "cp_cr_dist_min_A": 2.25,
+      "title": "Crystal structure of Plasmodium vivax Prx1a"
+    },
+    {
+      "pdb_id": "4MH2",
+      "chem_category": "CYS_non_SS",
+      "cp_resname": "CYS",
+      "n_chains": 12,
+      "chains": [
+        "C",
+        "L",
+        "E",
+        "B",
+        "H",
+        "J",
+        "I",
+        "G",
+        "D",
+        "K",
+        "F",
+        "A"
+      ],
+      "organism": "Bos taurus",
+      "resolution": "2.20",
+      "identity_to_prdx2": 0.543,
+      "O50_N54_range_A": [
+        4.95,
+        5.67
+      ],
+      "cpS_argCZ_range_A": [
+        4.49,
+        5.17
+      ],
+      "cp_cr_dist_min_A": null,
+      "title": "Crystal structure of Bovine Mitochondrial Peroxiredoxin III"
+    },
+    {
+      "pdb_id": "5B8A",
+      "chem_category": "CYS_non_SS",
+      "cp_resname": "CYS",
+      "n_chains": 2,
+      "chains": [
+        "D",
+        "C"
+      ],
+      "organism": "Escherichia coli (strain K12)",
+      "resolution": "2.70",
+      "identity_to_prdx2": 0.31,
+      "O50_N54_range_A": [
+        7.88,
+        8.31
+      ],
+      "cpS_argCZ_range_A": [
+        5.62,
+        5.78
+      ],
+      "cp_cr_dist_min_A": 34.87,
+      "title": "Crystal structure of oxidized chimeric EcAhpC1-186-YFSKHN"
+    },
+    {
+      "pdb_id": "5JLY",
+      "chem_category": "CYS_non_SS",
+      "cp_resname": "CYS",
+      "n_chains": 2,
+      "chains": [
+        "C",
+        "A"
+      ],
+      "organism": "Schistosoma japonicum",
+      "resolution": "3.0510",
+      "identity_to_prdx2": 0.518,
+      "O50_N54_range_A": [
+        6.92,
+        7.39
+      ],
+      "cpS_argCZ_range_A": [
+        3.95,
+        4.17
+      ],
+      "cp_cr_dist_min_A": null,
+      "title": "Structure of Peroxiredoxin-1 from Schistosoma japonicum"
+    },
+    {
+      "pdb_id": "9DEX",
+      "chem_category": "CYS_non_SS",
+      "cp_resname": "CYS",
+      "n_chains": 2,
+      "chains": [
+        "A",
+        "B"
+      ],
+      "organism": "Homo sapiens",
+      "resolution": "2.30",
+      "identity_to_prdx2": 0.645,
+      "O50_N54_range_A": [
+        7.04,
+        7.09
+      ],
+      "cpS_argCZ_range_A": [
+        5.02,
+        5.59
+      ],
+      "cp_cr_dist_min_A": null,
+      "title": "Crystal structure of human peroxiredoxin 1 in complex with inhibitor WF-097"
+    }
+  ],
+  "flagged_Q2_FF_Cp_released_by_pdb": [
+    {
+      "pdb_id": "3ZLP",
+      "chem_category": "Cp_mutant_Ser_etc",
+      "cp_resname": "PRO",
+      "n_chains": 2,
+      "chains": [
+        "k",
+        "N"
+      ],
+      "organism": "SCHISTOSOMA MANSONI",
+      "resolution": "3.515",
+      "identity_to_prdx2": 0.503,
+      "O50_N54_range_A": [
+        3.65,
+        4.28
+      ],
+      "cpS_argCZ_range_A": [
+        11.92,
+        12.42
+      ],
+      "cp_cr_dist_min_A": null,
+      "title": "Crystal structure of Schistosoma mansoni Peroxiredoxin 1 C48P mutant form with four decamers in the asymmetric unit"
+    },
+    {
+      "pdb_id": "5UKA",
+      "chem_category": "CYS_non_SS",
+      "cp_resname": "CYS",
+      "n_chains": 2,
+      "chains": [
+        "D",
+        "C"
+      ],
+      "organism": "Salmonella typhimurium (strain LT2 / SGSC1412 / ATCC 700720)",
+      "resolution": "1.9000",
+      "identity_to_prdx2": 0.32,
+      "O50_N54_range_A": [
+        4.0,
+        4.09
+      ],
+      "cpS_argCZ_range_A": [
+        6.04,
+        6.18
+      ],
+      "cp_cr_dist_min_A": 36.21,
+      "title": "Salmonella typhimurium AhpC E49Q mutant"
+    }
+  ],
+  "tmd_paths_overlaid": {
+    "cym_hip": 10,
+    "soh_bbmatched": 10
+  }
+}

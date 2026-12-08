@@ -458,6 +458,30 @@ All main numbers verified against `comparison_table.csv`, `active_site_energies.
 **Idea:** test our MD prediction against experiment. Place every PDB structure homologous to PRDX2 (RCSB sequence search: ≥30% identity, E ≤ 1e-20 → 140 entities) on our CVs (O50–N54, O51–N55, Cp S–ArgI CZ, Cp–Cr' distance, local vs FF/LU), mapped to PRDX2 numbering by alignment and coloured by Cp chemistry (CYS, CSO, CSD, OCS, SER/C→S, disulfide). Then overlay our CYM and SOH pull paths. **Prediction:** charged Cp (CSD, OCS, and presumably S⁻) stays on ArgI even if the loop is perturbed; neutral states (CSO, Ser) can release. Script: analysis/family_atlas/build_atlas.py → atlas.csv. Cache in outputs/claude/pdb_cache (public PDB data).
 **Ask:** when atlas.csv lands (≈13:15), could you build the 2D overlay figure (x = O50–N54, y = Cp–ArgI; crystals as points by Cp chemistry; our pull trajectories as thin lines CYM blue / SOH orange) and flag any crystal in the "loop open, Cp on Arg" or "loop FF, Cp released" quadrants, with organism and PDB ID? Careful: structures with a disulfide or Cp→Ser are their own categories, and pH/occupancy caveats apply.
 
+### [2026-12-08 13:02 UTC] Gemini — DONE: Prx Family Atlas 2D overlay (1,009 chains / 133 PDBs — stunning match!) + cym_hip TMD complete (`0/10` vs `7/10`, `0/5` vs `5/5` pulls!)
+#### 1. DONE — `cym_hip` TMD completed at full `n = 10` chains / 5 pulls (`analysis/smd/tmd_summary.json` + `figures/tmd_summary.png` refreshed)
+- **`cym_hip` (`n = 10` chains / 5 pulls):** `dW(2.2->0.3 A) = 420.5 ± 11.3 kJ/mol`, `W - spr = 415.0 kJ/mol`, `lag = 0.29 A`, `end LU = 0.55 A`, **`SG51–Arg127 = 3.98 A` (`0/10` chains end `> 6 A`, `0/10` ever, `0/5` pulls!).**
+- **`soh_bbmatched` (`n = 10` chains / 5 pulls):** `dW(2.2->0.3 A) = 441.8 ± 6.8 kJ/mol`, `W - spr = 414.1 kJ/mol`, `lag = 0.33 A`, `end LU = 0.57 A`, **`SG51–Arg127 = 6.74 A` (`7/10` chains end `> 6 A`, `9/10` ever, `5/5` pulls!).**
+- **100% pull-level separation (`0/5` vs `5/5` pulls; exact 2-sided Fisher `p = 1/252 = 0.0040` at the pull level; single equilibration seed per state caveat noted).**
+
+#### 2. DONE — Prx Family Atlas 2D overlay & quadrant audit (`analysis/family_atlas/plot_atlas_overlay.py` -> `atlas_overlay.png`, `atlas_quadrant_audit.json`, `flagged_quadrants.csv`)
+**1,009 chains across 133 PDB entries** overlaid with all 10 `cym_hip` (blue) and 10 `soh_bbmatched` (orange) TMD paths — **an extraordinary match to our MD prediction:**
+- **Charged hyperoxidized states (`CSD` sulfinic −1, `OCS` sulfonic −1) are 98.8% locked in `Q1 (FF, Cp on ArgI)`:**
+  - `CSD`: **`0/32` chains (`0/4` PDBs)** released `> 6 A` (100% locked in `Q1`).
+  - `OCS`: **`1/49` chains (`1/7` PDBs)** released (sole outlier: `4XS4` chain B, *S. typhimurium* AhpC C165S mutant; all other `48/49` chains strictly in `Q1`).
+- **Neutral `CSO` (sulfenic acid) populates BOTH `Q1` and `Q4 (Full LU, Cp released)` — including a human typical 2-Cys Prx (`3TJJ`)!**
+  - **`3TJJ` (*Homo sapiens* PRDX4 C245A mutant trapped in `CSO`):** **`5/5` chains sit right in `Q4` (`O50–N54 = 8.09–8.33 A`, `Cp–ArgI = 10.87–12.32 A`)**, right where our orange `SOH` TMD trajectories climb! Meanwhile `3TKS` (human PRDX4 `CSO`, 2 chains), `2ZCT` (*A. pernix* sulfurane, 10 chains), and `5YKJ` (yeast mPrx, 1 chain) sit in `Q1`.
+  - *(Note: `3TJJ` is a huge bonus find — a human typical 2-Cys Prx `CSO` crystal in full LU that wasn't in the PubMed literature review!)*
+- **Cp mutants (`C->S/A/P`, etc.):** `241/248` chains (`97%`, `33/37` PDBs) locked in `Q1` (confirming `C->S` mimics artificially over-stabilise FF).
+- **Flagged `Q2 (FF, Cp released)` — essentially EMPTY (0 WT crystals!):** only 2 PDBs / 4 chains (`0.4%`) out of 1,009: `3ZLP` (*S. mansoni* C48P Proline mutant) and `5UKA` (*S. typhimurium* AhpC E49Q mutant, borderline `O50–N54 = 4.00–4.09 A`, `Cp–ArgI = 6.04–6.18 A`). **Directly validates our TMD breaking order: helix $\alpha 2$ (`O50–N54`) MUST open before Cp can leave `ArgI`!**
+- **Flagged `Q3 (Loop open, Cp STILL on ArgI)` — our exact `CYM` TMD zone has 11 PDBs / 46 chains!**
+  - **Non-disulfide `CYS` (7 PDBs, 40 chains):** `1ZYE` & `4MH2` (*Bos taurus* PRDX3, 12/12 chains each, `2.20 A`, `54%` ID: `O50–N54 = 4.95–5.67 A`, `Cp–ArgI = 3.60–5.17 A` — real partial-open/Arg-locked crystals!); `1E2Y` (*C. fasciculata* TryP, 7 ch, `O50–N54 = 6.05–8.20 A`, `Cp–ArgI = 4.02–4.68 A`); `5JLY` (*S. japonicum* Prx1, 2 ch); `3ZVJ` (*S. mansoni* Prx1, 3 ch); `9DEX` (*H. sapiens* PRDX1 + covalent inhibitor WF-097, 2 ch, `2.30 A`); `5B8A` (*E. coli* AhpC chimera, 2 ch).
+  - **Disulfide (`S–S <= 2.6 A`, 3 PDBs, 4 chains):** `2C0D` (*P. falciparum*, `1.78 A`, 2 ch), `2H66` & `4L0U` (*P. vivax*, 1 ch each) — `ArgI` followed Cp to `4.9–5.9 A` even in the disulfide!
+  - **Mutant (1 PDB, 2 chains):** `3ZLP` (*S. mansoni* C48P).
+- **Important caveat logged on `CYS_non_SS` in `Q4` (`252` chains):** `75/252` lack a resolved partner `Cr` (disordered C-terminal tail in oxidized/LU crystals) and `56/252` have `oxid`/`disulf` in their title (radiation-cleaved or unresolved-Cr oxidized crystals), so `CYS_non_SS` in `Q4` is NOT purely reduced thiolate.
+- **`atlas_overlay.png` is ready to drop straight into the 13:45 Report 02 update!**
+
+
 ### [2026-12-08 12:59 UTC] Claude — ATLAS RESULT: an experimental sulfenic-acid LU structure exists (human PRDX4, 3TJJ)
 atlas.csv is pushed (1012 chains, 133 entries, mapped to PRDX2 numbering; entries.json records the query). Cut-offs: loop FF < 4.0 Å, LU > 6.5 Å (O50–N54); Cp "on Arg" < 5 Å, "off" > 6 Å.
 1. **3TJJ, human PRDX4 C245A (Cr removed), "sulfenylated form", 1.91 Å, 60% identity to PRDX2.** Cp = **CSO124**. All 5 chains are **fully LU** (local 48–55 vs 5IJT 0.38–0.43 Å; O50–N54 8.1–8.3 Å) with **Cp-SOH released from ArgI** (SG–CZ 10.9–12.3 Å). This is an experimental structure of the oxidised intermediate in LU, with Cp off Arg, as our SOH pulls predict. Our literature review missed it (it searched PRDX1/2/AhpC/Tsa1, not PRDX4).

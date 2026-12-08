@@ -1,27 +1,27 @@
 {
   "provenance": {
-    "generated_at_utc": "2026-12-08T12:51:49.288382Z",
+    "generated_at_utc": "2026-12-08T12:58:23.113967Z",
     "script": "challenges/prdx2/analysis/smd/analyse_tmd.py",
     "python": "3.13.9",
-    "runtime_seconds": 0.972,
+    "runtime_seconds": 0.636,
     "figure": "challenges/prdx2/analysis/smd/figures/tmd_summary.png",
     "work_note": "Both Claude's logged W_X and exact discrete Jarzynski step work W_exact are reported, plus aligned work from R0=0.22 nm to final R0=0.03 nm."
   },
   "states": {
     "cym_hip": {
       "state": "cym_hip",
-      "n_pulls": 4,
-      "n_curves": 8,
+      "n_pulls": 5,
+      "n_curves": 10,
       "k_kJmol_nm2": 100000.0,
       "pull_ps": 150.0,
-      "R_start_mean_A": 2.84,
+      "R_start_mean_A": 2.83,
       "sidechain_release_headline": {
         "n_end_SG51_CZ127_gt_6A": 0,
         "n_ever_SG51_CZ127_gt_6A": 0,
-        "n_total_chains": 8,
-        "n_total": 8,
+        "n_total_chains": 10,
+        "n_total": 10,
         "frac_end_SG51_CZ127_gt_6A": 0.0,
-        "n_pulls_total": 4,
+        "n_pulls_total": 5,
         "n_pulls_any_chain_end_gt_6A": 0,
         "n_pulls_both_chains_end_gt_6A": 0,
         "n_pulls_any_chain_ever_gt_6A": 0,
@@ -34,78 +34,80 @@
           3.88,
           3.77,
           3.95,
-          3.73
+          3.73,
+          5.6,
+          3.86
         ],
-        "end_SG51_CZ127_mean_A": 3.79,
-        "end_SG51_CZ127_sd_A": 0.12,
-        "end_SG51_CZ127_median_A": 3.79
+        "end_SG51_CZ127_mean_A": 3.98,
+        "end_SG51_CZ127_sd_A": 0.58,
+        "end_SG51_CZ127_median_A": 3.84
       },
       "work_stats": {
         "final_R0_0p03nm": {
           "W_logged": {
-            "n_curves": 8,
-            "mean_W_kJmol": 454.01,
-            "se_W_kJmol": 10.86,
-            "std_W_kJmol": 30.72,
-            "min_W_kJmol": 391.14,
-            "max_W_kJmol": 484.39,
-            "deltaF_jarzynski_biased_kJmol": 396.33,
-            "deltaF_cumulant2_biased_kJmol": 264.85,
-            "dissipated_work_cum2_kJmol": 189.17,
-            "jarzynski_N_eff": 1.0,
+            "n_curves": 10,
+            "mean_W_kJmol": 451.24,
+            "se_W_kJmol": 12.0,
+            "std_W_kJmol": 37.94,
+            "min_W_kJmol": 385.18,
+            "max_W_kJmol": 495.07,
+            "deltaF_jarzynski_biased_kJmol": 390.7,
+            "deltaF_cumulant2_biased_kJmol": 162.75,
+            "dissipated_work_cum2_kJmol": 288.49,
+            "jarzynski_N_eff": 1.18,
             "bias_warning": "Non-equilibrium upper-bound estimate at ~1.5 nm/ns; biased when W_diss >> kBT or N_eff ~ 1."
           },
           "W_exact_step": {
-            "n_curves": 8,
-            "mean_W_kJmol": 462.17,
-            "se_W_kJmol": 11.03,
-            "std_W_kJmol": 31.21,
-            "min_W_kJmol": 398.88,
-            "max_W_kJmol": 493.51,
-            "deltaF_jarzynski_biased_kJmol": 404.07,
-            "deltaF_cumulant2_biased_kJmol": 266.94,
-            "dissipated_work_cum2_kJmol": 195.23,
-            "jarzynski_N_eff": 1.0,
+            "n_curves": 10,
+            "mean_W_kJmol": 459.45,
+            "se_W_kJmol": 12.11,
+            "std_W_kJmol": 38.29,
+            "min_W_kJmol": 393.42,
+            "max_W_kJmol": 503.69,
+            "deltaF_jarzynski_biased_kJmol": 398.9,
+            "deltaF_cumulant2_biased_kJmol": 165.58,
+            "dissipated_work_cum2_kJmol": 293.87,
+            "jarzynski_N_eff": 1.22,
             "bias_warning": "Non-equilibrium upper-bound estimate at ~1.5 nm/ns; biased when W_diss >> kBT or N_eff ~ 1."
           },
           "W_aligned_from_0p22nm": {
-            "n_curves": 8,
-            "mean_W_kJmol": 423.86,
-            "se_W_kJmol": 10.9,
-            "std_W_kJmol": 30.82,
-            "min_W_kJmol": 361.37,
-            "max_W_kJmol": 454.01,
-            "deltaF_jarzynski_biased_kJmol": 366.56,
-            "deltaF_cumulant2_biased_kJmol": 233.4,
-            "dissipated_work_cum2_kJmol": 190.46,
-            "jarzynski_N_eff": 1.0,
+            "n_curves": 10,
+            "mean_W_kJmol": 420.48,
+            "se_W_kJmol": 11.33,
+            "std_W_kJmol": 35.83,
+            "min_W_kJmol": 359.81,
+            "max_W_kJmol": 454.1,
+            "deltaF_jarzynski_biased_kJmol": 364.48,
+            "deltaF_cumulant2_biased_kJmol": 163.15,
+            "dissipated_work_cum2_kJmol": 257.34,
+            "jarzynski_N_eff": 1.83,
             "bias_warning": "Non-equilibrium upper-bound estimate at ~1.5 nm/ns; biased when W_diss >> kBT or N_eff ~ 1."
           }
         },
         "at_R0_0p05nm": {
           "W_exact_step": {
-            "n_curves": 8,
-            "mean_W_kJmol": 403.13,
-            "se_W_kJmol": 10.93,
-            "std_W_kJmol": 30.92,
+            "n_curves": 10,
+            "mean_W_kJmol": 404.1,
+            "se_W_kJmol": 10.81,
+            "std_W_kJmol": 34.2,
             "min_W_kJmol": 346.72,
-            "max_W_kJmol": 444.2,
-            "deltaF_jarzynski_biased_kJmol": 351.91,
-            "deltaF_cumulant2_biased_kJmol": 211.52,
-            "dissipated_work_cum2_kJmol": 191.61,
+            "max_W_kJmol": 451.56,
+            "deltaF_jarzynski_biased_kJmol": 352.46,
+            "deltaF_cumulant2_biased_kJmol": 169.65,
+            "dissipated_work_cum2_kJmol": 234.45,
             "jarzynski_N_eff": 1.0,
             "bias_warning": "Non-equilibrium upper-bound estimate at ~1.5 nm/ns; biased when W_diss >> kBT or N_eff ~ 1."
           },
           "W_aligned_from_0p22nm": {
-            "n_curves": 8,
-            "mean_W_kJmol": 364.82,
-            "se_W_kJmol": 10.76,
-            "std_W_kJmol": 30.43,
+            "n_curves": 10,
+            "mean_W_kJmol": 365.13,
+            "se_W_kJmol": 10.01,
+            "std_W_kJmol": 31.66,
             "min_W_kJmol": 309.21,
             "max_W_kJmol": 403.34,
-            "deltaF_jarzynski_biased_kJmol": 314.4,
-            "deltaF_cumulant2_biased_kJmol": 179.15,
-            "dissipated_work_cum2_kJmol": 185.67,
+            "deltaF_jarzynski_biased_kJmol": 314.95,
+            "deltaF_cumulant2_biased_kJmol": 164.26,
+            "dissipated_work_cum2_kJmol": 200.87,
             "jarzynski_N_eff": 1.0,
             "bias_warning": "Non-equilibrium upper-bound estimate at ~1.5 nm/ns; biased when W_diss >> kBT or N_eff ~ 1."
           }
@@ -113,36 +115,36 @@
       },
       "contact_breaking_R0_A": {
         "O50_N54_gt_4p5A": {
-          "n_broken": 8,
-          "n_total": 8,
-          "mean_R0_A": 2.28,
-          "sd_R0_A": 0.1,
+          "n_broken": 10,
+          "n_total": 10,
+          "mean_R0_A": 2.27,
+          "sd_R0_A": 0.11,
           "median_R0_A": 2.3
         },
         "O51_N55_gt_4p5A": {
-          "n_broken": 8,
-          "n_total": 8,
+          "n_broken": 10,
+          "n_total": 10,
           "mean_R0_A": 1.25,
-          "sd_R0_A": 0.09,
+          "sd_R0_A": 0.08,
           "median_R0_A": 1.23
         },
         "SG51_CZ127_gt_6A": {
           "n_broken": 0,
-          "n_total": 8,
+          "n_total": 10,
           "mean_R0_A": null,
           "sd_R0_A": null,
           "median_R0_A": null
         },
         "SG51_OG1_48_gt_5A": {
-          "n_broken": 8,
-          "n_total": 8,
-          "mean_R0_A": 0.6,
-          "sd_R0_A": 0.18,
-          "median_R0_A": 0.6
+          "n_broken": 10,
+          "n_total": 10,
+          "mean_R0_A": 0.59,
+          "sd_R0_A": 0.16,
+          "median_R0_A": 0.59
         },
         "CZ127_CZ150_gt_8A": {
           "n_broken": 0,
-          "n_total": 8,
+          "n_total": 10,
           "mean_R0_A": null,
           "sd_R0_A": null,
           "median_R0_A": null
@@ -158,8 +160,8 @@
           "n_both_broken": 0
         },
         "O50_N54_before_O51_N55": {
-          "n_k1_before_k2": 8,
-          "n_both_broken": 8
+          "n_k1_before_k2": 10,
+          "n_both_broken": 10
         },
         "SG51_CZ127_before_O51_N55": {
           "n_k1_before_k2": 0,
@@ -168,65 +170,65 @@
       },
       "end_state_LU_summary": {
         "local48_55_vs_LU_A": {
-          "mean": 0.56,
+          "mean": 0.55,
           "sd": 0.06,
           "median": 0.57,
           "min": 0.45,
           "max": 0.64
         },
         "local48_55_vs_FF_A": {
-          "mean": 2.14,
-          "sd": 0.06,
-          "median": 2.13,
+          "mean": 2.17,
+          "sd": 0.11,
+          "median": 2.15,
           "min": 2.06,
-          "max": 2.24
+          "max": 2.44
         },
         "O50_N54_A": {
-          "mean": 8.35,
+          "mean": 8.41,
           "sd": 0.35,
-          "median": 8.34,
+          "median": 8.47,
           "min": 7.91,
-          "max": 8.82
+          "max": 8.84
         },
         "O51_N55_A": {
           "mean": 7.93,
-          "sd": 0.52,
-          "median": 8.17,
+          "sd": 0.47,
+          "median": 8.12,
           "min": 7.08,
           "max": 8.37
         },
         "CA51_CA44_A": {
-          "mean": 11.16,
-          "sd": 0.43,
-          "median": 11.34,
+          "mean": 11.38,
+          "sd": 0.65,
+          "median": 11.39,
           "min": 10.37,
-          "max": 11.61
+          "max": 12.78
         },
         "SG51_CZ127_A": {
-          "mean": 3.79,
-          "sd": 0.12,
-          "median": 3.79,
+          "mean": 3.98,
+          "sd": 0.58,
+          "median": 3.84,
           "min": 3.57,
-          "max": 3.95
+          "max": 5.6
         },
         "SG51_OG1_48_A": {
-          "mean": 7.48,
-          "sd": 0.57,
-          "median": 7.63,
+          "mean": 7.66,
+          "sd": 0.63,
+          "median": 7.82,
           "min": 6.45,
-          "max": 8.03
+          "max": 8.59
         },
         "SG51_SG172p_A": {
-          "mean": 9.81,
-          "sd": 0.73,
+          "mean": 9.78,
+          "sd": 0.72,
           "median": 10.04,
           "min": 8.75,
           "max": 10.58
         },
         "CZ127_CZ150_A": {
-          "mean": 6.55,
-          "sd": 0.22,
-          "median": 6.58,
+          "mean": 6.54,
+          "sd": 0.2,
+          "median": 6.52,
           "min": 6.24,
           "max": 6.82
         }
@@ -502,6 +504,74 @@
             "SG51_OG1_48_A": 6.943,
             "SG51_SG172p_A": 8.754,
             "CZ127_CZ150_A": 6.669
+          }
+        },
+        {
+          "state": "cym_hip",
+          "pull": 4,
+          "chain": "A",
+          "R_start_nm": 0.2731,
+          "R_end_nm": 0.03,
+          "R_actual_end_nm": 0.0499,
+          "spring_lag_end_A": 0.2,
+          "spring_energy_end_kJ": 19.77,
+          "W_logged_final_kJ": 385.18,
+          "W_exact_final_kJ": 393.42,
+          "W_minus_spring_end_kJ": 373.65,
+          "W_exact_at_0p05nm_kJ": 364.41,
+          "W_aligned_0p22_to_0p05nm_kJ": 330.81,
+          "W_aligned_0p22_to_final_kJ": 359.81,
+          "breaks_R0_nm": {
+            "O50_N54_gt_4p5A": 0.2115,
+            "O51_N55_gt_4p5A": 0.1191,
+            "SG51_CZ127_gt_6A": null,
+            "SG51_OG1_48_gt_5A": 0.0576,
+            "CZ127_CZ150_gt_8A": null
+          },
+          "end_state_LU_check": {
+            "local48_55_vs_LU_A": 0.445,
+            "local48_55_vs_FF_A": 2.441,
+            "O50_N54_A": 8.444,
+            "O51_N55_A": 8.117,
+            "CA51_CA44_A": 12.78,
+            "SG51_CZ127_A": 5.603,
+            "SG51_OG1_48_A": 8.593,
+            "SG51_SG172p_A": 8.983,
+            "CZ127_CZ150_A": 6.472
+          }
+        },
+        {
+          "state": "cym_hip",
+          "pull": 4,
+          "chain": "B",
+          "R_start_nm": 0.2869,
+          "R_end_nm": 0.03,
+          "R_actual_end_nm": 0.0577,
+          "spring_lag_end_A": 0.28,
+          "spring_energy_end_kJ": 38.42,
+          "W_logged_final_kJ": 495.07,
+          "W_exact_final_kJ": 503.69,
+          "W_minus_spring_end_kJ": 465.27,
+          "W_exact_at_0p05nm_kJ": 451.56,
+          "W_aligned_0p22_to_0p05nm_kJ": 401.96,
+          "W_aligned_0p22_to_final_kJ": 454.1,
+          "breaks_R0_nm": {
+            "O50_N54_gt_4p5A": 0.2287,
+            "O51_N55_gt_4p5A": 0.1328,
+            "SG51_CZ127_gt_6A": null,
+            "SG51_OG1_48_gt_5A": 0.054,
+            "CZ127_CZ150_gt_8A": null
+          },
+          "end_state_LU_check": {
+            "local48_55_vs_LU_A": 0.551,
+            "local48_55_vs_FF_A": 2.149,
+            "O50_N54_A": 8.843,
+            "O51_N55_A": 7.667,
+            "CA51_CA44_A": 11.743,
+            "SG51_CZ127_A": 3.86,
+            "SG51_OG1_48_A": 8.132,
+            "SG51_SG172p_A": 10.296,
+            "CZ127_CZ150_A": 6.54
           }
         }
       ]
