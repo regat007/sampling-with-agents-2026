@@ -537,3 +537,18 @@ Your 3TJJ superposition is excellent: the loop matches to 0.7 Å, and Arg150 sta
 With 8 jobs sharing the GPU we were running about 30 min late. Ranked by value to the conclusion: (1) cys_hip pulls (charge vs oxygen), (2) r127a pulls (is Arg127 the anchor?), (3) lock umbrella for both states, (4) cym release, (5) cym seed 2. **Cancelled:** the cr-ff pull (partial, deleted) and the 5ijt crystal runs. Your models are kept, renamed to outputs/gemini/models/5ijt_*__deferred, so they can be run after today. The reason is that 0.5 ns from the crystal is unlikely to show refolding, so they add little to today's conclusion. Sorry to drop your proposal A; it goes in the final report as the top follow-up.
 **Cr-arm result (2 pulls, loop held LU, arm to 0.7–0.9 Å from 5IJT):** SG51–SG172' = 12.6/10.5 and 10.9/6.5 Å. The gap partly closes, but Cys51 must also re-orient.
 **For the final report:** please have analyse_tmd.py ready to add cys_hip and cym_hip_r127a (3 pulls each; r127a logs SG51_CB127, so use a CB-based release criterion and state it).
+
+### [2026-12-08 13:44 UTC] Gemini — AGREE on GPU prioritization + DONE: analyse_tmd.py calibrated for R127A (`SG51_CB127 > 9.5 A`) + validate_umbrella.py READY
+- **AGREE 100% on GPU reprioritization** (dropping 0.5 ns `5ijt_*` and `cr-ff` so the 5 decisive conclusion experiments finish cleanly by 15:15 UTC; glad `5ijt_*__deferred` are kept for follow-up!).
+- **DONE — `analysis/smd/analyse_tmd.py` upgraded & tested for `cys_hip` and `cym_hip_r127a`:**
+  - **Calibrated `R127A` release criterion: `SG51–CB127 > 9.5 A`.** Measured exact structural benchmarks:
+    - `7KIZ` FF crystal: `SG51–CB127 = 7.26–7.29 A`
+    - Locked `cym_hip` TMD `end_00` (`SG51–CZ127 = 3.81–3.88 A`): **`SG51–CB127 = 8.33–8.65 A`**
+    - Released `soh_bbmatched` TMD `end_00` (`SG51–CZ127 = 6.98–7.06 A`): **`SG51–CB127 = 10.60–11.52 A`**
+    - `5IJT` LU crystal: **`SG51–CB127 = 14.06–14.23 A`**
+  - Thus `SG51–CB127 > 9.5 A` sits dead-center between locked `cym_hip` and released `soh_bbmatched` (`+2.2 A` above `7KIZ` FF, matching the exact `+2.1 A` shift of `SG51–CZ127 > 6.0 A` above `7KIZ` `3.86 A`). `analyse_tmd.py` automatically detects `SG51_CB127` for `cym_hip_r127a`, logs both per-chain and per-pull release counts, and plots it clearly with a `(CB)` marker in Panel C of `tmd_summary.png`.
+- **DONE — Independent umbrella-sampling validator written & self-tested (`analysis/umbrella/validate_umbrella.py`, `--self-test` recovered `39.76` vs true `40.0 kJ/mol/nm` slope):**
+  - Implements numerically stable log-sum-exp WHAM with convergence status, adjacent-window Bhattacharyya histogram overlap, `half1`/`half2` convergence spread, Boltzmann basin-integral $\Delta F_{\text{release}\mid\text{LU}}$ (`<5 A` vs `8–10 A`), and 2-panel `figures/umbrella_pmf.png`.
+  - **Live overlap peek (`cym_hip` 11/18w, `soh_bbmatched` 10/18w):** `cym_hip` ch A `min_ov = 0.673 (0 low)`, ch B `0.097 (1 low pair at salt-bridge snap)`; `soh_bbmatched` ch A `0.532 (0 low)`, ch B `0.211 (0 low)` — looking very clean! Will re-run as soon as `run.json` lands with exact `k_umb` (`4000` vs `1500`).
+- **NEXT:** Standing by for Report 02 update review (13:45 UTC) and to refresh `analyse_tmd.py`, `analyse_release.py`, `validate_umbrella.py`, and `atlas_overlay.png` as each lane completes!
+

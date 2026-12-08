@@ -1,9 +1,9 @@
 {
   "provenance": {
-    "generated_at_utc": "2026-12-08T12:58:23.113967Z",
+    "generated_at_utc": "2026-12-08T13:43:15.170747Z",
     "script": "challenges/prdx2/analysis/smd/analyse_tmd.py",
     "python": "3.13.9",
-    "runtime_seconds": 0.636,
+    "runtime_seconds": 1.096,
     "figure": "challenges/prdx2/analysis/smd/figures/tmd_summary.png",
     "work_note": "Both Claude's logged W_X and exact discrete Jarzynski step work W_exact are reported, plus aligned work from R0=0.22 nm to final R0=0.03 nm."
   },
@@ -16,16 +16,36 @@
       "pull_ps": 150.0,
       "R_start_mean_A": 2.83,
       "sidechain_release_headline": {
+        "criterion": "SG51_CZ127 > 6.0 A",
+        "metric_key": "SG51_CZ127_A",
+        "threshold_A": 6.0,
+        "n_end_released": 0,
+        "n_ever_released": 0,
         "n_end_SG51_CZ127_gt_6A": 0,
         "n_ever_SG51_CZ127_gt_6A": 0,
         "n_total_chains": 10,
         "n_total": 10,
+        "frac_end_released": 0.0,
         "frac_end_SG51_CZ127_gt_6A": 0.0,
         "n_pulls_total": 5,
+        "n_pulls_any_chain_end_released": 0,
         "n_pulls_any_chain_end_gt_6A": 0,
         "n_pulls_both_chains_end_gt_6A": 0,
         "n_pulls_any_chain_ever_gt_6A": 0,
+        "n_pulls_any_chain_ever_released": 0,
         "independence_caveat": "Per-chain counts assume independence across the 2 chains of each dimer pull; all pulls per state also share one equilibrated starting structure. Report per-pull counts alongside per-chain counts.",
+        "end_values_A": [
+          3.88,
+          3.81,
+          3.57,
+          3.73,
+          3.88,
+          3.77,
+          3.95,
+          3.73,
+          5.6,
+          3.86
+        ],
         "end_SG51_CZ127_values_A": [
           3.88,
           3.81,
@@ -38,6 +58,9 @@
           5.6,
           3.86
         ],
+        "end_mean_A": 3.98,
+        "end_sd_A": 0.58,
+        "end_median_A": 3.84,
         "end_SG51_CZ127_mean_A": 3.98,
         "end_SG51_CZ127_sd_A": 0.58,
         "end_SG51_CZ127_median_A": 3.84
@@ -129,6 +152,13 @@
           "median_R0_A": 1.23
         },
         "SG51_CZ127_gt_6A": {
+          "n_broken": 0,
+          "n_total": 10,
+          "mean_R0_A": null,
+          "sd_R0_A": null,
+          "median_R0_A": null
+        },
+        "SG51_CB127_gt_9p5A": {
           "n_broken": 0,
           "n_total": 10,
           "mean_R0_A": null,
@@ -253,6 +283,7 @@
             "O50_N54_gt_4p5A": 0.2302,
             "O51_N55_gt_4p5A": 0.1156,
             "SG51_CZ127_gt_6A": null,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": 0.0639,
             "CZ127_CZ150_gt_8A": null
           },
@@ -287,6 +318,7 @@
             "O50_N54_gt_4p5A": 0.2102,
             "O51_N55_gt_4p5A": 0.1263,
             "SG51_CZ127_gt_6A": null,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": 0.0603,
             "CZ127_CZ150_gt_8A": null
           },
@@ -321,6 +353,7 @@
             "O50_N54_gt_4p5A": 0.2354,
             "O51_N55_gt_4p5A": 0.1245,
             "SG51_CZ127_gt_6A": null,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": 0.0391,
             "CZ127_CZ150_gt_8A": null
           },
@@ -355,6 +388,7 @@
             "O50_N54_gt_4p5A": 0.2367,
             "O51_N55_gt_4p5A": 0.1222,
             "SG51_CZ127_gt_6A": null,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": 0.0761,
             "CZ127_CZ150_gt_8A": null
           },
@@ -389,6 +423,7 @@
             "O50_N54_gt_4p5A": 0.2308,
             "O51_N55_gt_4p5A": 0.1194,
             "SG51_CZ127_gt_6A": null,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": 0.0604,
             "CZ127_CZ150_gt_8A": null
           },
@@ -423,6 +458,7 @@
             "O50_N54_gt_4p5A": 0.2152,
             "O51_N55_gt_4p5A": 0.1368,
             "SG51_CZ127_gt_6A": null,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": 0.0901,
             "CZ127_CZ150_gt_8A": null
           },
@@ -457,6 +493,7 @@
             "O50_N54_gt_4p5A": 0.2391,
             "O51_N55_gt_4p5A": 0.1394,
             "SG51_CZ127_gt_6A": null,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": 0.0365,
             "CZ127_CZ150_gt_8A": null
           },
@@ -491,6 +528,7 @@
             "O50_N54_gt_4p5A": 0.2296,
             "O51_N55_gt_4p5A": 0.1185,
             "SG51_CZ127_gt_6A": null,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": 0.0558,
             "CZ127_CZ150_gt_8A": null
           },
@@ -525,6 +563,7 @@
             "O50_N54_gt_4p5A": 0.2115,
             "O51_N55_gt_4p5A": 0.1191,
             "SG51_CZ127_gt_6A": null,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": 0.0576,
             "CZ127_CZ150_gt_8A": null
           },
@@ -559,6 +598,7 @@
             "O50_N54_gt_4p5A": 0.2287,
             "O51_N55_gt_4p5A": 0.1328,
             "SG51_CZ127_gt_6A": null,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": 0.054,
             "CZ127_CZ150_gt_8A": null
           },
@@ -584,16 +624,36 @@
       "pull_ps": 150.0,
       "R_start_mean_A": 2.72,
       "sidechain_release_headline": {
+        "criterion": "SG51_CZ127 > 6.0 A",
+        "metric_key": "SG51_CZ127_A",
+        "threshold_A": 6.0,
+        "n_end_released": 7,
+        "n_ever_released": 9,
         "n_end_SG51_CZ127_gt_6A": 7,
         "n_ever_SG51_CZ127_gt_6A": 9,
         "n_total_chains": 10,
         "n_total": 10,
+        "frac_end_released": 0.7,
         "frac_end_SG51_CZ127_gt_6A": 0.7,
         "n_pulls_total": 5,
+        "n_pulls_any_chain_end_released": 5,
         "n_pulls_any_chain_end_gt_6A": 5,
         "n_pulls_both_chains_end_gt_6A": 2,
         "n_pulls_any_chain_ever_gt_6A": 5,
+        "n_pulls_any_chain_ever_released": 5,
         "independence_caveat": "Per-chain counts assume independence across the 2 chains of each dimer pull; all pulls per state also share one equilibrated starting structure. Report per-pull counts alongside per-chain counts.",
+        "end_values_A": [
+          7.93,
+          7.91,
+          10.52,
+          6.13,
+          3.86,
+          6.29,
+          7.7,
+          4.28,
+          7.1,
+          5.66
+        ],
         "end_SG51_CZ127_values_A": [
           7.93,
           7.91,
@@ -606,6 +666,9 @@
           7.1,
           5.66
         ],
+        "end_mean_A": 6.74,
+        "end_sd_A": 1.95,
+        "end_median_A": 6.7,
         "end_SG51_CZ127_mean_A": 6.74,
         "end_SG51_CZ127_sd_A": 1.95,
         "end_SG51_CZ127_median_A": 6.7
@@ -702,6 +765,13 @@
           "mean_R0_A": 0.44,
           "sd_R0_A": 0.14,
           "median_R0_A": 0.4
+        },
+        "SG51_CB127_gt_9p5A": {
+          "n_broken": 0,
+          "n_total": 10,
+          "mean_R0_A": null,
+          "sd_R0_A": null,
+          "median_R0_A": null
         },
         "SG51_OG1_48_gt_5A": {
           "n_broken": 8,
@@ -821,6 +891,7 @@
             "O50_N54_gt_4p5A": 0.2044,
             "O51_N55_gt_4p5A": 0.1343,
             "SG51_CZ127_gt_6A": 0.0393,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": null,
             "CZ127_CZ150_gt_8A": null
           },
@@ -855,6 +926,7 @@
             "O50_N54_gt_4p5A": 0.2161,
             "O51_N55_gt_4p5A": 0.1339,
             "SG51_CZ127_gt_6A": 0.0401,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": 0.0635,
             "CZ127_CZ150_gt_8A": null
           },
@@ -889,6 +961,7 @@
             "O50_N54_gt_4p5A": 0.2084,
             "O51_N55_gt_4p5A": 0.1291,
             "SG51_CZ127_gt_6A": 0.0465,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": 0.0416,
             "CZ127_CZ150_gt_8A": null
           },
@@ -923,6 +996,7 @@
             "O50_N54_gt_4p5A": 0.2176,
             "O51_N55_gt_4p5A": 0.139,
             "SG51_CZ127_gt_6A": 0.03,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": null,
             "CZ127_CZ150_gt_8A": null
           },
@@ -957,6 +1031,7 @@
             "O50_N54_gt_4p5A": 0.213,
             "O51_N55_gt_4p5A": 0.1296,
             "SG51_CZ127_gt_6A": 0.0766,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": 0.0589,
             "CZ127_CZ150_gt_8A": null
           },
@@ -991,6 +1066,7 @@
             "O50_N54_gt_4p5A": 0.2166,
             "O51_N55_gt_4p5A": 0.1357,
             "SG51_CZ127_gt_6A": 0.0449,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": 0.0746,
             "CZ127_CZ150_gt_8A": null
           },
@@ -1025,6 +1101,7 @@
             "O50_N54_gt_4p5A": 0.1909,
             "O51_N55_gt_4p5A": 0.1383,
             "SG51_CZ127_gt_6A": 0.0348,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": 0.1017,
             "CZ127_CZ150_gt_8A": null
           },
@@ -1059,6 +1136,7 @@
             "O50_N54_gt_4p5A": 0.2096,
             "O51_N55_gt_4p5A": 0.1271,
             "SG51_CZ127_gt_6A": null,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": 0.0543,
             "CZ127_CZ150_gt_8A": null
           },
@@ -1093,6 +1171,7 @@
             "O50_N54_gt_4p5A": 0.1995,
             "O51_N55_gt_4p5A": 0.1323,
             "SG51_CZ127_gt_6A": 0.0453,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": 0.0514,
             "CZ127_CZ150_gt_8A": null
           },
@@ -1127,6 +1206,7 @@
             "O50_N54_gt_4p5A": 0.2229,
             "O51_N55_gt_4p5A": 0.1441,
             "SG51_CZ127_gt_6A": 0.035,
+            "SG51_CB127_gt_9p5A": null,
             "SG51_OG1_48_gt_5A": 0.1055,
             "CZ127_CZ150_gt_8A": null
           },

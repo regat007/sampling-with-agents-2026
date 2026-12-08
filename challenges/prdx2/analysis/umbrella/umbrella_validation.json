@@ -1,0 +1,429 @@
+{
+  "provenance": {
+    "generated_at_utc": "2026-12-08T13:43:55.912387Z",
+    "script": "challenges/prdx2/analysis/umbrella/validate_umbrella.py",
+    "python": "3.13.9",
+    "runtime_seconds": 0.469,
+    "figure": "challenges/prdx2/analysis/umbrella/figures/umbrella_pmf.png",
+    "jacobian_note": "Raw 1D marginal PMF F(r) = -kT ln P(r) given restrained LU backbone (no isotropic 2kT ln r removed; atoms are sterically tethered in active site, and any radial Jacobian cancels identically in ddF)."
+  },
+  "runs": {
+    "cym_hip": {
+      "label": "cym_hip",
+      "dir": "challenges/prdx2/analysis/umbrella/results/cym_hip",
+      "complete": false,
+      "k_umb_kJmol_nm2": 1500.0,
+      "n_windows_sampled": 11,
+      "r0_range_A": [
+        3.5,
+        7.5
+      ],
+      "chains": {
+        "A": {
+          "n_windows_sampled": 11,
+          "overlap": {
+            "min_adjacent_bhattacharyya": 0.673,
+            "mean_adjacent_bhattacharyya": 0.802,
+            "n_low_overlap_pairs_lt_0p2": 0,
+            "adjacent_bhattacharyya": [
+              0.972,
+              0.757,
+              0.817,
+              0.673,
+              0.764,
+              0.752,
+              0.768,
+              0.872,
+              0.831,
+              0.817
+            ],
+            "window_mean_A": [
+              3.7,
+              3.7,
+              3.91,
+              4.1,
+              4.43,
+              4.75,
+              5.06,
+              5.37,
+              5.55,
+              5.74,
+              5.93
+            ],
+            "window_sd_A": [
+              0.15,
+              0.11,
+              0.17,
+              0.15,
+              0.24,
+              0.22,
+              0.22,
+              0.23,
+              0.17,
+              0.16,
+              0.15
+            ]
+          },
+          "pmf": {
+            "all": {
+              "converged": true,
+              "iters": 123,
+              "dF_boltzmann_kJ": null,
+              "dF_mean_minus_min_kJ": null,
+              "r_global_min_A": null
+            },
+            "half1": {
+              "converged": true,
+              "iters": 125,
+              "dF_boltzmann_kJ": null,
+              "dF_mean_minus_min_kJ": null,
+              "r_global_min_A": null
+            },
+            "half2": {
+              "converged": true,
+              "iters": 121,
+              "dF_boltzmann_kJ": null,
+              "dF_mean_minus_min_kJ": null,
+              "r_global_min_A": null
+            }
+          },
+          "half_split_diff_kJ": null
+        },
+        "B": {
+          "n_windows_sampled": 11,
+          "overlap": {
+            "min_adjacent_bhattacharyya": 0.097,
+            "mean_adjacent_bhattacharyya": 0.717,
+            "n_low_overlap_pairs_lt_0p2": 1,
+            "adjacent_bhattacharyya": [
+              0.909,
+              0.914,
+              0.825,
+              0.873,
+              0.097,
+              0.865,
+              0.654,
+              0.596,
+              0.65,
+              0.783
+            ],
+            "window_mean_A": [
+              3.77,
+              3.88,
+              4.0,
+              4.19,
+              4.37,
+              5.29,
+              5.47,
+              5.85,
+              6.26,
+              6.63,
+              6.91
+            ],
+            "window_sd_A": [
+              0.14,
+              0.13,
+              0.15,
+              0.18,
+              0.2,
+              0.17,
+              0.19,
+              0.23,
+              0.2,
+              0.2,
+              0.22
+            ]
+          },
+          "pmf": {
+            "all": {
+              "converged": true,
+              "iters": 163,
+              "dF_boltzmann_kJ": null,
+              "dF_mean_minus_min_kJ": null,
+              "r_global_min_A": null
+            },
+            "half1": {
+              "converged": true,
+              "iters": 163,
+              "dF_boltzmann_kJ": null,
+              "dF_mean_minus_min_kJ": null,
+              "r_global_min_A": null
+            },
+            "half2": {
+              "converged": true,
+              "iters": 164,
+              "dF_boltzmann_kJ": null,
+              "dF_mean_minus_min_kJ": null,
+              "r_global_min_A": null
+            }
+          },
+          "half_split_diff_kJ": null
+        }
+      }
+    },
+    "soh_bbmatched": {
+      "label": "soh_bbmatched",
+      "dir": "challenges/prdx2/analysis/umbrella/results/soh_bbmatched",
+      "complete": false,
+      "k_umb_kJmol_nm2": 1500.0,
+      "n_windows_sampled": 10,
+      "r0_range_A": [
+        3.5,
+        7.1
+      ],
+      "chains": {
+        "A": {
+          "n_windows_sampled": 10,
+          "overlap": {
+            "min_adjacent_bhattacharyya": 0.532,
+            "mean_adjacent_bhattacharyya": 0.774,
+            "n_low_overlap_pairs_lt_0p2": 0,
+            "adjacent_bhattacharyya": [
+              0.928,
+              0.958,
+              0.609,
+              0.749,
+              0.872,
+              0.68,
+              0.711,
+              0.923,
+              0.532
+            ],
+            "window_mean_A": [
+              4.06,
+              4.05,
+              4.14,
+              4.53,
+              4.84,
+              5.04,
+              5.42,
+              5.78,
+              5.94,
+              6.44
+            ],
+            "window_sd_A": [
+              0.14,
+              0.22,
+              0.21,
+              0.2,
+              0.22,
+              0.2,
+              0.23,
+              0.23,
+              0.24,
+              0.21
+            ]
+          },
+          "pmf": {
+            "all": {
+              "converged": true,
+              "iters": 101,
+              "dF_boltzmann_kJ": null,
+              "dF_mean_minus_min_kJ": null,
+              "r_global_min_A": null
+            },
+            "half1": {
+              "converged": true,
+              "iters": 97,
+              "dF_boltzmann_kJ": null,
+              "dF_mean_minus_min_kJ": null,
+              "r_global_min_A": null
+            },
+            "half2": {
+              "converged": true,
+              "iters": 104,
+              "dF_boltzmann_kJ": null,
+              "dF_mean_minus_min_kJ": null,
+              "r_global_min_A": null
+            }
+          },
+          "half_split_diff_kJ": null
+        },
+        "B": {
+          "n_windows_sampled": 10,
+          "overlap": {
+            "min_adjacent_bhattacharyya": 0.211,
+            "mean_adjacent_bhattacharyya": 0.758,
+            "n_low_overlap_pairs_lt_0p2": 0,
+            "adjacent_bhattacharyya": [
+              0.835,
+              0.897,
+              0.867,
+              0.893,
+              0.736,
+              0.211,
+              0.825,
+              0.73,
+              0.825
+            ],
+            "window_mean_A": [
+              3.88,
+              3.93,
+              4.06,
+              4.23,
+              4.43,
+              4.79,
+              5.48,
+              5.75,
+              6.09,
+              6.35
+            ],
+            "window_sd_A": [
+              0.26,
+              0.14,
+              0.15,
+              0.19,
+              0.23,
+              0.23,
+              0.21,
+              0.24,
+              0.2,
+              0.25
+            ]
+          },
+          "pmf": {
+            "all": {
+              "converged": true,
+              "iters": 121,
+              "dF_boltzmann_kJ": null,
+              "dF_mean_minus_min_kJ": null,
+              "r_global_min_A": null
+            },
+            "half1": {
+              "converged": true,
+              "iters": 120,
+              "dF_boltzmann_kJ": null,
+              "dF_mean_minus_min_kJ": null,
+              "r_global_min_A": null
+            },
+            "half2": {
+              "converged": true,
+              "iters": 121,
+              "dF_boltzmann_kJ": null,
+              "dF_mean_minus_min_kJ": null,
+              "r_global_min_A": null
+            }
+          },
+          "half_split_diff_kJ": null
+        }
+      }
+    },
+    "cym_hip_k1500_partial": {
+      "label": "cym_hip_k1500_partial",
+      "dir": "challenges/prdx2/analysis/umbrella/results_k1500_partial/cym_hip",
+      "complete": false,
+      "k_umb_kJmol_nm2": 1500.0,
+      "n_windows_sampled": 5,
+      "r0_range_A": [
+        3.5,
+        5.5
+      ],
+      "chains": {
+        "A": {
+          "n_windows_sampled": 5,
+          "overlap": {
+            "min_adjacent_bhattacharyya": 0.696,
+            "mean_adjacent_bhattacharyya": 0.892,
+            "n_low_overlap_pairs_lt_0p2": 0,
+            "adjacent_bhattacharyya": [
+              0.696,
+              0.994,
+              0.906,
+              0.972
+            ],
+            "window_mean_A": [
+              3.68,
+              3.94,
+              3.94,
+              4.09,
+              4.17
+            ],
+            "window_sd_A": [
+              0.13,
+              0.17,
+              0.18,
+              0.17,
+              0.18
+            ]
+          },
+          "pmf": {
+            "all": {
+              "converged": true,
+              "iters": 20,
+              "dF_boltzmann_kJ": null,
+              "dF_mean_minus_min_kJ": null,
+              "r_global_min_A": null
+            },
+            "half1": {
+              "converged": true,
+              "iters": 21,
+              "dF_boltzmann_kJ": null,
+              "dF_mean_minus_min_kJ": null,
+              "r_global_min_A": null
+            },
+            "half2": {
+              "converged": true,
+              "iters": 19,
+              "dF_boltzmann_kJ": null,
+              "dF_mean_minus_min_kJ": null,
+              "r_global_min_A": null
+            }
+          },
+          "half_split_diff_kJ": null
+        },
+        "B": {
+          "n_windows_sampled": 5,
+          "overlap": {
+            "min_adjacent_bhattacharyya": 0.451,
+            "mean_adjacent_bhattacharyya": 0.822,
+            "n_low_overlap_pairs_lt_0p2": 0,
+            "adjacent_bhattacharyya": [
+              0.904,
+              0.989,
+              0.451,
+              0.945
+            ],
+            "window_mean_A": [
+              3.8,
+              3.68,
+              3.72,
+              4.21,
+              4.25
+            ],
+            "window_sd_A": [
+              0.21,
+              0.12,
+              0.13,
+              0.32,
+              0.21
+            ]
+          },
+          "pmf": {
+            "all": {
+              "converged": true,
+              "iters": 26,
+              "dF_boltzmann_kJ": null,
+              "dF_mean_minus_min_kJ": null,
+              "r_global_min_A": null
+            },
+            "half1": {
+              "converged": true,
+              "iters": 28,
+              "dF_boltzmann_kJ": null,
+              "dF_mean_minus_min_kJ": null,
+              "r_global_min_A": null
+            },
+            "half2": {
+              "converged": true,
+              "iters": 25,
+              "dF_boltzmann_kJ": null,
+              "dF_mean_minus_min_kJ": null,
+              "r_global_min_A": null
+            }
+          },
+          "half_split_diff_kJ": null
+        }
+      }
+    }
+  }
+}

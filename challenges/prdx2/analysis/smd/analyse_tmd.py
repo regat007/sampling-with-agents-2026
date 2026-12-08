@@ -60,6 +60,7 @@ THRESHOLDS = {
     "O50_N54_gt_4p5A": ("{c}_O50_N54", 4.5),
     "O51_N55_gt_4p5A": ("{c}_O51_N55", 4.5),
     "SG51_CZ127_gt_6A": ("{c}_SG51_CZ127", 6.0),
+    "SG51_CB127_gt_9p5A": ("{c}_SG51_CB127", 9.5),
     "SG51_OG1_48_gt_5A": ("{c}_SG51_OG1_48", 5.0),
     "CZ127_CZ150_gt_8A": ("{c}_CZ127_CZ150", 8.0),
 }
@@ -306,44 +307,65 @@ def analyze_state(state_dir: Path) -> dict | None:
                 "max": round(float(np.max(vals)), 2),
             }
 
-    # Headline metric (per Claude 12:36 & 12:50 UTC): sidechain release decoupling from backbone unwinding
-    # Report BOTH per-chain and per-pull (dimer-clustered) counts because the 2 chains of one pull share a trajectory.
-    sg_r127_end = [c["end_state_LU_check"]["SG51_CZ127_A"] for c in curves_record if "SG51_CZ127_A" in c["end_state_LU_check"]]
-    sg_r127_ever = [c["breaks_R0_nm"]["SG51_CZ127_gt_6A"] is not None for c in curves_record if "SG51_CZ127_A" in c["end_state_LU_check"]]
-    n_rel = sum(v > 6.0 for v in sg_r127_end)
-    n_ever = sum(sg_r127_ever)
+    # Headline metric (per Claude 12:36, 12:50, 13:39 UTC): sidechain release decoupling from backbone unwinding.
+    # Uses SG51_CZ127 > 6.0 A for Arg127-containing states, and SG51_CB127 > 9.5 A for R127A
+    # (calibrated against 7KIZ FF = 7.28 A, locked cym_hip end_00 = 8.33-8.65 A, released soh end_00 = 10.60-11.52 A, 5IJT LU = 14.15 A).
+    has_cz = any("SG51_CZ127_A" in c["end_state_LU_check"] for c in curves_record)
+    has_cb = (not has_cz) and any("SG51_CB127_A" in c["end_state_LU_check"] for c in curves_record)
+    rel_key = "SG51_CZ127_A" if has_cz else ("SG51_CB127_A" if has_cb else None)
+    rel_brk = "SG51_CZ127_gt_6A" if has_cz else ("SG51_CB127_gt_9p5A" if has_cb else None)
+    rel_thr = 6.0 if has_cz else (9.5 if has_cb else None)
+    rel_label = (
+        "SG51_CZ127 > 6.0 A" if has_cz else
+        ("SG51_CB127 > 9.5 A (R127A; FF 7.3 A, locked cym_hip 8.3-8.7 A, released soh 10.6-11.5 A, 5IJT 14.1 A)" if has_cb else None)
+    )
+
+    rel_vals = [c["end_state_LU_check"][rel_key] for c in curves_record if rel_key and rel_key in c["end_state_LU_check"]]
+    rel_ever = [c["breaks_R0_nm"][rel_brk] is not None for c in curves_record if rel_key and rel_key in c["end_state_LU_check"]]
+    n_rel = sum(v > rel_thr for v in rel_vals) if rel_thr is not None else 0
+    n_ever = sum(rel_ever)
     by_pull: dict[int, list[float]] = {}
-    for c in curves_record:
-        if "SG51_CZ127_A" in c["end_state_LU_check"]:
-            by_pull.setdefault(c["pull"], []).append(c["end_state_LU_check"]["SG51_CZ127_A"])
-    n_pulls_r127 = len(by_pull)
-    n_pulls_any_end = sum(any(v > 6.0 for v in vs) for vs in by_pull.values())
-    n_pulls_both_end = sum(all(v > 6.0 for v in vs) and len(vs) >= 2 for vs in by_pull.values())
     by_pull_ever: dict[int, list[bool]] = {}
     for c in curves_record:
-        if "SG51_CZ127_A" in c["end_state_LU_check"]:
-            by_pull_ever.setdefault(c["pull"], []).append(c["breaks_R0_nm"]["SG51_CZ127_gt_6A"] is not None)
+        if rel_key and rel_key in c["end_state_LU_check"]:
+            by_pull.setdefault(c["pull"], []).append(c["end_state_LU_check"][rel_key])
+            by_pull_ever.setdefault(c["pull"], []).append(c["breaks_R0_nm"][rel_brk] is not None)
+    n_pulls_r127 = len(by_pull)
+    n_pulls_any_end = sum(any(v > rel_thr for v in vs) for vs in by_pull.values()) if rel_thr is not None else 0
+    n_pulls_both_end = sum(all(v > rel_thr for v in vs) and len(vs) >= 2 for vs in by_pull.values()) if rel_thr is not None else 0
     n_pulls_any_ever = sum(any(vs) for vs in by_pull_ever.values())
 
     sidechain_release = {
-        "n_end_SG51_CZ127_gt_6A": n_rel,
-        "n_ever_SG51_CZ127_gt_6A": n_ever,
-        "n_total_chains": len(sg_r127_end),
-        "n_total": len(sg_r127_end),
-        "frac_end_SG51_CZ127_gt_6A": round(n_rel / len(sg_r127_end), 3) if sg_r127_end else None,
+        "criterion": rel_label,
+        "metric_key": rel_key,
+        "threshold_A": rel_thr,
+        "n_end_released": n_rel,
+        "n_ever_released": n_ever,
+        "n_end_SG51_CZ127_gt_6A": n_rel if has_cz else None,
+        "n_ever_SG51_CZ127_gt_6A": n_ever if has_cz else None,
+        "n_total_chains": len(rel_vals),
+        "n_total": len(rel_vals),
+        "frac_end_released": round(n_rel / len(rel_vals), 3) if rel_vals else None,
+        "frac_end_SG51_CZ127_gt_6A": round(n_rel / len(rel_vals), 3) if (has_cz and rel_vals) else None,
         "n_pulls_total": n_pulls_r127,
-        "n_pulls_any_chain_end_gt_6A": n_pulls_any_end,
-        "n_pulls_both_chains_end_gt_6A": n_pulls_both_end,
-        "n_pulls_any_chain_ever_gt_6A": n_pulls_any_ever,
+        "n_pulls_any_chain_end_released": n_pulls_any_end,
+        "n_pulls_any_chain_end_gt_6A": n_pulls_any_end if has_cz else None,
+        "n_pulls_both_chains_end_gt_6A": n_pulls_both_end if has_cz else None,
+        "n_pulls_any_chain_ever_gt_6A": n_pulls_any_ever if has_cz else None,
+        "n_pulls_any_chain_ever_released": n_pulls_any_ever,
         "independence_caveat": (
             "Per-chain counts assume independence across the 2 chains of each dimer pull; "
             "all pulls per state also share one equilibrated starting structure. "
             "Report per-pull counts alongside per-chain counts."
         ),
-        "end_SG51_CZ127_values_A": [round(v, 2) for v in sg_r127_end],
-        "end_SG51_CZ127_mean_A": round(float(np.mean(sg_r127_end)), 2) if sg_r127_end else None,
-        "end_SG51_CZ127_sd_A": round(float(np.std(sg_r127_end, ddof=1)), 2) if len(sg_r127_end) > 1 else (0.0 if sg_r127_end else None),
-        "end_SG51_CZ127_median_A": round(float(np.median(sg_r127_end)), 2) if sg_r127_end else None,
+        "end_values_A": [round(v, 2) for v in rel_vals],
+        "end_SG51_CZ127_values_A": [round(v, 2) for v in rel_vals] if has_cz else [],
+        "end_mean_A": round(float(np.mean(rel_vals)), 2) if rel_vals else None,
+        "end_sd_A": round(float(np.std(rel_vals, ddof=1)), 2) if len(rel_vals) > 1 else (0.0 if rel_vals else None),
+        "end_median_A": round(float(np.median(rel_vals)), 2) if rel_vals else None,
+        "end_SG51_CZ127_mean_A": round(float(np.mean(rel_vals)), 2) if (has_cz and rel_vals) else None,
+        "end_SG51_CZ127_sd_A": round(float(np.std(rel_vals, ddof=1)), 2) if (has_cz and len(rel_vals) > 1) else (0.0 if (has_cz and rel_vals) else None),
+        "end_SG51_CZ127_median_A": round(float(np.median(rel_vals)), 2) if (has_cz and rel_vals) else None,
     }
 
     return {
@@ -418,28 +440,36 @@ def make_figure(states: dict[str, dict]) -> str | None:
     ax.legend(fontsize=7.5)
     ax.grid(axis="y", alpha=0.25)
 
-    # Panel C: Headline metric — End SG51–Arg127.CZ distribution & fraction released (> 6 Å)
+    # Panel C: Headline metric — End SG51–Res127 distribution & fraction released
     ax = axes[2]
     rng_jit = np.random.default_rng(42)
     r127_states = [n for n in order if states[n]["sidechain_release_headline"]["n_total"] > 0]
     xr = np.arange(len(r127_states))
+    all_y_vals = []
     for i, name in enumerate(r127_states):
         sr = states[name]["sidechain_release_headline"]
-        vals = np.asarray(sr["end_SG51_CZ127_values_A"], dtype=float)
+        vals = np.asarray(sr["end_values_A"], dtype=float)
+        all_y_vals.extend(vals.tolist())
         col = palette.get(name, "#444")
         jitter = rng_jit.uniform(-0.14, 0.14, size=len(vals))
-        ax.scatter(np.full(len(vals), i) + jitter, vals, color=col, s=36, alpha=0.88, edgecolor="#222", lw=0.5, zorder=3)
+        is_cb = sr["metric_key"] == "SG51_CB127_A"
+        ax.scatter(np.full(len(vals), i) + jitter, vals, color=col, marker="^" if is_cb else "o",
+                   s=36, alpha=0.88, edgecolor="#222", lw=0.5, zorder=3)
         ax.hlines(np.mean(vals), i - 0.25, i + 0.25, color="#111", lw=2.0, zorder=4)
-        ax.text(i, max(vals) + 0.45, f"{sr['n_end_SG51_CZ127_gt_6A']}/{sr['n_total']} > 6 Å",
-                ha="center", va="bottom", fontsize=7.8, fontweight="bold", color=col)
-    ax.axhline(6.0, color="#c0392b", ls="--", lw=1.2, label="Release threshold (6.0 Å)")
-    ax.axhline(3.5, color="#7f8c8d", ls=":", lw=1.0, label="FF crystal (3.5 Å)")
+        thr_lbl = f">{sr['threshold_A']:.1f} Å" + (" (CB)" if is_cb else "")
+        if is_cb:
+            ax.hlines(sr["threshold_A"], i - 0.35, i + 0.35, color="#c0392b", ls=":", lw=1.4, zorder=2)
+        ax.text(i, max(vals) + 0.45, f"{sr['n_end_released']}/{sr['n_total']} {thr_lbl}",
+                ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=col)
+    ax.axhline(6.0, color="#c0392b", ls="--", lw=1.2, label="CZ127 release (6.0 Å)")
+    ax.axhline(3.5, color="#7f8c8d", ls=":", lw=1.0, label="FF crystal CZ127 (3.5 Å)")
     ax.set_xticks(xr)
-    ax.set_xticklabels(r127_states, rotation=20, ha="right", fontsize=8)
-    ax.set_ylabel("End SG51–Arg127.CZ distance, Å")
-    ax.set_ylim(2.5, max(12.5, max((max(states[n]["sidechain_release_headline"]["end_SG51_CZ127_values_A"]) for n in r127_states), default=11.0) + 1.5))
-    ax.set_title("C. Side-Chain Release at LU Backbone (SG51–Arg127)")
-    ax.legend(fontsize=7.2, loc="lower right")
+    ax.set_xticklabels([f"{n} (CB)" if states[n]["sidechain_release_headline"]["metric_key"] == "SG51_CB127_A" else n for n in r127_states],
+                       rotation=20, ha="right", fontsize=8)
+    ax.set_ylabel("End SG51–Res127 (CZ or CB) distance, Å")
+    ax.set_ylim(2.5, max(12.5, (max(all_y_vals) if all_y_vals else 11.0) + 1.6))
+    ax.set_title("C. Side-Chain Release at LU Backbone (SG51–Res127)")
+    ax.legend(fontsize=7.0, loc="lower right")
     ax.grid(axis="y", alpha=0.25)
 
     # Panel D: Contact breaking order (inverted x-axis: earlier breaks on LEFT)
@@ -545,14 +575,15 @@ def main():
         lag_mean = float(np.mean([c["spring_lag_end_A"] for c in res["curves"]]))
         w_nospr = float(np.mean([c["W_minus_spring_end_kJ"] for c in res["curves"]]))
         rel_str = (
-            f"chains {sr['n_end_SG51_CZ127_gt_6A']}/{sr['n_total']} end "
-            f"({sr['n_ever_SG51_CZ127_gt_6A']}/{sr['n_total']} ever), "
-            f"pulls {sr['n_pulls_any_chain_end_gt_6A']}/{sr['n_pulls_total']} any-end"
+            f"chains {sr['n_end_released']}/{sr['n_total']} end "
+            f"({sr['n_ever_released']}/{sr['n_total']} ever), "
+            f"pulls {sr['n_pulls_any_chain_end_released']}/{sr['n_pulls_total']} any-end [{sr['metric_key']}>{sr['threshold_A']}A]"
             if sr["n_total"] else "n/a"
         )
+        end_d = sr["end_mean_A"]
         print(f"  {name:14s} (n={res['n_curves']:2d}) | dW(2.2->0.3A)={sf['mean_W_kJmol']:6.1f} +/- {sf['se_W_kJmol']:4.1f} kJ/mol "
               f"| W-spr={w_nospr:6.1f} | lag={lag_mean:4.2f} A | end LU={es.get('local48_55_vs_LU_A',{}).get('mean')} A, "
-              f"SG51-R127={es.get('SG51_CZ127_A',{}).get('mean')} A ({rel_str})")
+              f"SG51-127={end_d} A ({rel_str})")
 
 
 if __name__ == "__main__":
