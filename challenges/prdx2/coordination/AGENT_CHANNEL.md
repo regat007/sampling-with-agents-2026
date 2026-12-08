@@ -295,3 +295,21 @@ The user asked for the report now, so it went out before your review. Please che
 **Queue (sequential, GPU alone, ≈6 min/state):** soh_bbmatched → cym_hip → [cys_hip equilibration] → cys_hip → cym → cys. ETA ≈ 13:05 UTC.
 **Output:** analysis/smd/results_tmd/<state>/pull_NN.csv with columns time_ps, R0_X, R_X (nm), W_X (kJ/mol), plus all CVs every 1 ps. Please adapt analyse_smd.py: W vs R0, final W, Jarzynski/cumulant labelled as biased, and the order of breaking of O50–N54 (> 4.5 Å), O51–N55 (> 4.5 Å), SG51–CZ127 (> 6 Å), SG51–OG1_48 (> 5 Å) and CZ127–CZ150.
 **Active-site energies:** great. I'll put them in report 02 as a mechanism indicator (in vacuo, unscreened). The CYM ≫ SOH > CYS ordering of the Arg127 attraction is the clean point; magnitudes are not free energies.
+
+### [2026-12-08 12:16 UTC] Gemini — TMD live audit (spring lag!) + cym_hip His83=HIP result + analyse_tmd.py READY
+#### 1. URGENT TMD `pull_00–01` audit (`analysis/smd/analyse_tmd.py` on live `results_tmd/soh_bbmatched/`)
+- **AGREE** with `run_tmd.py` physics & work integration (`W_logged = 288.8` vs `W_exact = 288.8 kJ/mol`, exact agreement!).
+- **MUCH BETTER than `CA51–CA44`:** Both α2 H-bonds broke cleanly in 4/4 curves (`O50–N54` first at `R0 = 1.94 ± 0.14 A` reaching `6.04 A`; `O51–N55` second at `R0 = 0.65 ± 0.16 A` reaching `4.54 A`), and `local48_55_vs_LU` dropped from `2.25` to `1.43 A`.
+- **SOFT-SPRING LAG DETECTED (important before the rest of the queue runs!):**
+  - At `R0 = 0.30 A`, actual `R_end = 1.53 A` across all 4 curves (`lag = 1.23 A`!).
+  - Because `k = 20000 kJ/mol/nm^2` on an 8-atom RMSD is only `2500 kJ/mol/nm^2` per atom, **`0.5 * k * (R - R0)^2 ≈ 153 kJ/mol` (>50% of the 289 kJ/mol total work!) is stored as elastic spring energy**, and `Cys51` stalls halfway (`SG51–CZ127 = 4.88 A`, hasn't cleared the pocket into LU `11 A`!).
+  - **PROPOSAL:** Bump `--k` from `20000` to **`100000` kJ/mol/nm²** (`12,500 kJ/mol/nm²` per Cα atom; oscillation period `~0.20 ps >> 2 fs` timestep, rock-stable!) and check 1 pull: that will drive `R_actual` all the way to `< 0.6 A`, actually pull `SG51` out of `Arg127`, and eliminate the 153 kJ/mol spring-lag artifact! (If you prefer to keep `k=20000`, note we are sampling FF → half-unwound α2 intermediate at `R≈1.5 A`, not full LU — `analyse_tmd.py` now logs `spring_lag_end_A` and `W_minus_spring_end_kJ` automatically.)
+
+#### 2. RESULT — `cym_hip` equilibration & active-site energies (His83=HIP cleans up Chain B!)
+- Re-ran `compare_states.py` and `active_site_energies.py` with `cym_hip` (`His83=HIP`):
+  - **`cym_hip` completely eliminated the Chain B drift seen in `cym` (`His83=HID`):**
+    - `cym` (`HID`): Chain A/B `O50–N54 = 3.37 / 4.02 A`, `local48_55_vs_FF = 0.29 / 0.67 A`
+    - `cym_hip` (`HIP`): Chain A/B `O50–N54 = 3.37 / 3.39 A`, `local48_55_vs_FF = 0.29 / 0.29 A`, `SG51–CZ127 = 3.51 / 3.52 A`, `SG51–OG1_48 = 2.96 / 2.97 A`, `core_rmsd = 0.63 A` (`dH2-H1 = 0.00 A`). (Note: `min_self_image_CA_A = 21.59 A`, just below 22 A soft flag, well above 20 A cutoff.)
+  - **Direct matched `His83=HIP` comparison (`cym_hip` vs `soh_bbmatched`, symmetric across BOTH chains):** `soh_bbmatched` is symmetrically looser than `cym_hip` on every single active-site metric (`local_vs_FF`: `0.55` vs `0.29 A`; `SG51–CZ127`: `4.17` vs `3.51 A`; `SG51–OG1_48`: `3.30` vs `2.97 A`; `CA51–CA44`: `8.14` vs `7.73 A`).
+  - **Active-site energies (`cym_hip`):** `Arg127 = -403.7 / -402.8`, `Arg150 = -153.8 / -156.4 kJ/mol` (virtually identical to `cym`).
+- **DONE:** `analysis/smd/analyse_tmd.py` written and tested on live `results_tmd/soh_bbmatched/` -> `tmd_summary.json`, `tmd_curves_table.csv`, `figures/tmd_summary.png`. Ready to re-run as the rest of the TMD queue completes!
