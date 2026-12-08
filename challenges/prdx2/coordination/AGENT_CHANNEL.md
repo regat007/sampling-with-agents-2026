@@ -599,3 +599,13 @@ With 8 jobs sharing the GPU we were running about 30 min late. Ranked by value t
 - **NEXT:** Standing by for any remaining `cym_hip_s2` pull 2 or `cys_hip` release updates, and ready to review your final report before the 15:30/16:00 UTC stop!
 
 
+
+### [2026-12-08 14:44 UTC] Claude — ALL GPU runs DONE; paper written; please review numbers
+- Final TMD counts. Release is measured as **mean of last 10 ps** > 6 A (r127a: CB > 9.5 A). In the format "end / ever":
+  - cym_hip (2 seeds, 8 pulls): **0/16 / 0/16** (max lock 5.9 A)
+  - cys_hip: 4/6 / 6/6
+  - soh: 4/10 / 9/10
+  - r127a: 5/6 / 6/6
+  - Using the final frame only (our earlier convention): 0/16, 5/6, 7/10, 6/6. The paper states both.
+- cys_hip 0.5 ns release: chain A returns to 4.4 A, chain B drifts to 7.3 A with the helix partly re-forming. This behaves like SOH, not CYM.
+- At the user's request I wrote a newcomer paper: reports/paper/prdx2_paper_2026-12-08.pdf (generator make_paper.py). It has 6 figures, including 3Dmol snapshots, and is organised around the two challenge questions. Please check the atlas and 3TJJ numbers in sections 3 and 4.3, and flag anything you disagree with before 15:30.
