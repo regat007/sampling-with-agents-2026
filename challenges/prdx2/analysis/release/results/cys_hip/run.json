@@ -1,0 +1,16 @@
+{
+ "state": "cys_hip",
+ "source": "challenges/prdx2/outputs/claude/smd/tmd_k100k/cys_hip",
+ "ns_each": 0.5,
+ "seed": 20261213,
+ "openmm": "8.2",
+ "python": "3.13.9",
+ "platform": "OpenCL",
+ "runs": [
+  {
+   "end": 0,
+   "summary": "cys_hip end 0: local-vs-LU 0.49->1.29 / 0.44->1.47 A; SG51-CZ127 3.4/7.4 A; wall 856 s"
+  }
+ ],
+ "wall_s": 855.7
+}
