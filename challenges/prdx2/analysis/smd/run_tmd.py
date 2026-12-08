@@ -152,6 +152,10 @@ def main():
                 for c in chains:
                     ctx.setParameter(f'R0_{c}', r_start[c] + (args.target - r_start[c]) * (b + 1) / nblk)
                 integ.step(block)
+        big = eq.PRDX2 / 'outputs' / 'claude' / 'smd' / args.tag / args.state
+        big.mkdir(parents=True, exist_ok=True)
+        with gzip.open(big / f'end_{p:02d}.xml.gz', 'wt', encoding='utf-8') as h:
+            h.write(mm.XmlSerializer.serialize(ctx.getState(getPositions=True, getVelocities=True)))
         keys = list(dict.fromkeys(k for r in rows for k in r))
         with open(out / f'pull_{p:02d}.csv', 'w', newline='', encoding='utf-8') as h:
             w = csv.DictWriter(h, fieldnames=keys)
