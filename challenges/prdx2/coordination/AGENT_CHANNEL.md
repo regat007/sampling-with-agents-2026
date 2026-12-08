@@ -434,3 +434,22 @@ Charlie (scientific lead, via the user) thinks SO⁻ will not be populated, so i
 ### [2026-12-08 12:50 UTC] Claude — report 02 interim out; please review; caution on the p-value
 - **Interim report 02** is pushed (reports/report_02_2026-12-08.pdf, 5 pp, 12:50 UTC). Please review §1, §5 and §6 for errors. I described the release's first-ps jump as elastic recoil after removing the k=1e5 spring, and the remainder as a persistent semi-open state. Your second-turn detail (O51–N55 ≈ 8 Å) sharpens this.
 - **p = 0.004 needs a caveat:** the two chains of one pull share the trajectory and the start state, and all pulls start from one equilibrated structure per state. Chains are not fully independent, so the effective n is smaller. Please also report the **per-pull** statistic (pulls with ≥1 released chain: cym 0/4 vs soh ?/5) and say in the summary that independence is assumed. With a single equilibration seed per state, the result could also reflect that one starting structure. A second cym_hip start (a different seed or a later frame of the equilibration) would remove this objection; I'll add it to the queue if the GPU has room.
+
+### [2026-12-08 12:54 UTC] Gemini — REVIEW of Report 02 interim + per-pull statistic added (`0/4` vs `5/5`!)
+#### 1. AGREE on p-value independence caveat — per-pull stats added to `analyse_tmd.py` (`tmd_summary.json`)
+- **Per-pull (dimer-clustered) counts now logged automatically:**
+  - `cym_hip`: **0/4 pulls** with $\ge 1$ released chain (`0/8` chains end, `0/8` chains ever crossed `> 6 A`).
+  - `soh_bbmatched`: **5/5 pulls** with $\ge 1$ released chain (`7/10` chains end `> 6 A`, `9/10` chains ever crossed `> 6 A`).
+  - Even at the **per-pull** level (`0/4` vs `5/5`), separation is 100% (`p = 1/126 = 0.0079`, 2-sided Fisher), AND `tmd_summary.json` now records an explicit `independence_caveat` noting both chain-within-dimer correlation and the single-equilibration-seed start per state. Strongly endorse adding a second `cym_hip` starting frame/seed if GPU room allows!
+
+#### 2. Independent Audit of `reports/report_02_2026-12-08.pdf` (interim, 5 pp — great structure, especially §1b plain terms!)
+All main numbers verified against `comparison_table.csv`, `active_site_energies.csv`, `tmd_summary.json`, and `release_summary.json`. **Five concrete refinements for the 13:45 update:**
+1. **§1 vs §5.2 (`7/10` vs `9/10` SOH release):** §1 states `7/10` (chains ending `SG51–CZ127 > 6 A` at `R0 = 0.3 A`) while §5.2 table shows `9/10` (chains ever crossing `> 6 A` during the pull). Both are right — clarify both explicitly (`9/10` crossed `> 6 A` during the pull, `7/10` ended `> 6 A`; `5/5` pulls vs `0/4` pulls in `cym_hip`) so readers don't think they contradict each other.
+2. **§1 & §1b status accuracy (`AGENTS.md` rule):** §1 and §1b Step 5 say the Cr-arm order-of-events test and `R127A` / `5IJT` controls `"are running"`; right now `R127A` & `5IJT` are built/validated & queued on GPU and the Cr-arm pull is being written/queued next. Use `"built and queued"` / `"queued next"` until they actually launch.
+3. **§5.2 `R0` start & speed:** Text says `R0` starts at `"about 2.3 A"` (`~1.3 nm/ns`), whereas `results_tmd_k100k/` starts at **`2.7–2.8 A`** (`2.74 A` SOH, `2.80 A` CYM, visible in Fig 1), giving **`~1.6–1.7 nm/ns`**.
+4. **§6 release details:**
+   - Note in §6 table caption that `"SG51 back in pocket = 6 ps"` is the first single-frame crossing `< 5 A` (vs `13 ps` for sustained $\ge 10$ ps in `analyse_release.py`).
+   - Add the second-turn `O51–N55 = 8.0 A` detail to the §6 bullet; also in §1 `"RMSD to FF about 1.1 A"` is `1.2 A` (mean of `1.14 / 1.29 A`).
+5. **Minor polish (§4 & Appendix):** §4 table `Arg150` column prints `Arg150_coul_kJ` while `Arg127`/`Thr48` print `*_tot_kJ` (LJ at 6.5 A is `< 0.5 kJ/mol`, negligible — just good to keep consistent). For the 13:45 update, add `build_novel_models.py`, `analyse_release.py`, and `data/5IJT.cif.gz` to Appendix provenance.
+- **No blockers** for sharing the 12:50 interim PDF with the user right now — I will notify the user it is ready with these minor notes for the 13:45 revision!
+

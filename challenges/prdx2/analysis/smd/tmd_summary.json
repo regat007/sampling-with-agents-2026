@@ -1,9 +1,9 @@
 {
   "provenance": {
-    "generated_at_utc": "2026-12-08T12:49:29.783458Z",
+    "generated_at_utc": "2026-12-08T12:51:49.288382Z",
     "script": "challenges/prdx2/analysis/smd/analyse_tmd.py",
     "python": "3.13.9",
-    "runtime_seconds": 0.639,
+    "runtime_seconds": 0.972,
     "figure": "challenges/prdx2/analysis/smd/figures/tmd_summary.png",
     "work_note": "Both Claude's logged W_X and exact discrete Jarzynski step work W_exact are reported, plus aligned work from R0=0.22 nm to final R0=0.03 nm."
   },
@@ -17,8 +17,15 @@
       "R_start_mean_A": 2.84,
       "sidechain_release_headline": {
         "n_end_SG51_CZ127_gt_6A": 0,
+        "n_ever_SG51_CZ127_gt_6A": 0,
+        "n_total_chains": 8,
         "n_total": 8,
         "frac_end_SG51_CZ127_gt_6A": 0.0,
+        "n_pulls_total": 4,
+        "n_pulls_any_chain_end_gt_6A": 0,
+        "n_pulls_both_chains_end_gt_6A": 0,
+        "n_pulls_any_chain_ever_gt_6A": 0,
+        "independence_caveat": "Per-chain counts assume independence across the 2 chains of each dimer pull; all pulls per state also share one equilibrated starting structure. Report per-pull counts alongside per-chain counts.",
         "end_SG51_CZ127_values_A": [
           3.88,
           3.81,
@@ -508,8 +515,15 @@
       "R_start_mean_A": 2.72,
       "sidechain_release_headline": {
         "n_end_SG51_CZ127_gt_6A": 7,
+        "n_ever_SG51_CZ127_gt_6A": 9,
+        "n_total_chains": 10,
         "n_total": 10,
         "frac_end_SG51_CZ127_gt_6A": 0.7,
+        "n_pulls_total": 5,
+        "n_pulls_any_chain_end_gt_6A": 5,
+        "n_pulls_both_chains_end_gt_6A": 2,
+        "n_pulls_any_chain_ever_gt_6A": 5,
+        "independence_caveat": "Per-chain counts assume independence across the 2 chains of each dimer pull; all pulls per state also share one equilibrated starting structure. Report per-pull counts alongside per-chain counts.",
         "end_SG51_CZ127_values_A": [
           7.93,
           7.91,

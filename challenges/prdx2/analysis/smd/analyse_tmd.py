@@ -306,13 +306,40 @@ def analyze_state(state_dir: Path) -> dict | None:
                 "max": round(float(np.max(vals)), 2),
             }
 
-    # Headline metric (per Claude 12:36 UTC): sidechain release decoupling from backbone unwinding
+    # Headline metric (per Claude 12:36 & 12:50 UTC): sidechain release decoupling from backbone unwinding
+    # Report BOTH per-chain and per-pull (dimer-clustered) counts because the 2 chains of one pull share a trajectory.
     sg_r127_end = [c["end_state_LU_check"]["SG51_CZ127_A"] for c in curves_record if "SG51_CZ127_A" in c["end_state_LU_check"]]
+    sg_r127_ever = [c["breaks_R0_nm"]["SG51_CZ127_gt_6A"] is not None for c in curves_record if "SG51_CZ127_A" in c["end_state_LU_check"]]
     n_rel = sum(v > 6.0 for v in sg_r127_end)
+    n_ever = sum(sg_r127_ever)
+    by_pull: dict[int, list[float]] = {}
+    for c in curves_record:
+        if "SG51_CZ127_A" in c["end_state_LU_check"]:
+            by_pull.setdefault(c["pull"], []).append(c["end_state_LU_check"]["SG51_CZ127_A"])
+    n_pulls_r127 = len(by_pull)
+    n_pulls_any_end = sum(any(v > 6.0 for v in vs) for vs in by_pull.values())
+    n_pulls_both_end = sum(all(v > 6.0 for v in vs) and len(vs) >= 2 for vs in by_pull.values())
+    by_pull_ever: dict[int, list[bool]] = {}
+    for c in curves_record:
+        if "SG51_CZ127_A" in c["end_state_LU_check"]:
+            by_pull_ever.setdefault(c["pull"], []).append(c["breaks_R0_nm"]["SG51_CZ127_gt_6A"] is not None)
+    n_pulls_any_ever = sum(any(vs) for vs in by_pull_ever.values())
+
     sidechain_release = {
         "n_end_SG51_CZ127_gt_6A": n_rel,
+        "n_ever_SG51_CZ127_gt_6A": n_ever,
+        "n_total_chains": len(sg_r127_end),
         "n_total": len(sg_r127_end),
         "frac_end_SG51_CZ127_gt_6A": round(n_rel / len(sg_r127_end), 3) if sg_r127_end else None,
+        "n_pulls_total": n_pulls_r127,
+        "n_pulls_any_chain_end_gt_6A": n_pulls_any_end,
+        "n_pulls_both_chains_end_gt_6A": n_pulls_both_end,
+        "n_pulls_any_chain_ever_gt_6A": n_pulls_any_ever,
+        "independence_caveat": (
+            "Per-chain counts assume independence across the 2 chains of each dimer pull; "
+            "all pulls per state also share one equilibrated starting structure. "
+            "Report per-pull counts alongside per-chain counts."
+        ),
         "end_SG51_CZ127_values_A": [round(v, 2) for v in sg_r127_end],
         "end_SG51_CZ127_mean_A": round(float(np.mean(sg_r127_end)), 2) if sg_r127_end else None,
         "end_SG51_CZ127_sd_A": round(float(np.std(sg_r127_end, ddof=1)), 2) if len(sg_r127_end) > 1 else (0.0 if sg_r127_end else None),
@@ -517,10 +544,15 @@ def main():
         sr = res["sidechain_release_headline"]
         lag_mean = float(np.mean([c["spring_lag_end_A"] for c in res["curves"]]))
         w_nospr = float(np.mean([c["W_minus_spring_end_kJ"] for c in res["curves"]]))
-        rel_str = f"{sr['n_end_SG51_CZ127_gt_6A']}/{sr['n_total']}" if sr["n_total"] else "n/a"
+        rel_str = (
+            f"chains {sr['n_end_SG51_CZ127_gt_6A']}/{sr['n_total']} end "
+            f"({sr['n_ever_SG51_CZ127_gt_6A']}/{sr['n_total']} ever), "
+            f"pulls {sr['n_pulls_any_chain_end_gt_6A']}/{sr['n_pulls_total']} any-end"
+            if sr["n_total"] else "n/a"
+        )
         print(f"  {name:14s} (n={res['n_curves']:2d}) | dW(2.2->0.3A)={sf['mean_W_kJmol']:6.1f} +/- {sf['se_W_kJmol']:4.1f} kJ/mol "
               f"| W-spr={w_nospr:6.1f} | lag={lag_mean:4.2f} A | end LU={es.get('local48_55_vs_LU_A',{}).get('mean')} A, "
-              f"SG51-R127={es.get('SG51_CZ127_A',{}).get('mean')} A (released>6A: {rel_str})")
+              f"SG51-R127={es.get('SG51_CZ127_A',{}).get('mean')} A ({rel_str})")
 
 
 if __name__ == "__main__":
