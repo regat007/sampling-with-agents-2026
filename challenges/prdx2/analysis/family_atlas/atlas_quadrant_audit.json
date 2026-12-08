@@ -1,9 +1,9 @@
 {
   "provenance": {
-    "generated_at_utc": "2026-12-08T13:01:47.442459Z",
+    "generated_at_utc": "2026-12-08T13:06:38.863528Z",
     "script": "challenges/prdx2/analysis/family_atlas/plot_atlas_overlay.py",
     "python": "3.13.9",
-    "runtime_seconds": 0.429,
+    "runtime_seconds": 2.315,
     "atlas_csv": "challenges/prdx2/analysis/family_atlas/atlas.csv",
     "thresholds": {
       "O50_N54_open_A": 4.5,
@@ -419,5 +419,76 @@
   "tmd_paths_overlaid": {
     "cym_hip": 10,
     "soh_bbmatched": 10
+  },
+  "release_endpoints_overlaid": {
+    "soh_bbmatched": 2
+  },
+  "superposition_3TJJ_vs_SOH_pulled_end00": {
+    "pulled_structure": "challenges/prdx2/outputs/claude/structures/SOH_LU_pulled_end00.pdb",
+    "crystal_3TJJ_chains": {
+      "A": {
+        "cp_label": "CSO124",
+        "argI_label": "ARG200",
+        "argII_label": "ARG223",
+        "SG_CZ127_A": 11.38,
+        "CZ127_CZ150_A": 5.89,
+        "O50_N54_A": 8.33,
+        "O51_N55_A": 7.02
+      },
+      "B": {
+        "cp_label": "CSO124",
+        "argI_label": "ARG200",
+        "argII_label": "ARG223",
+        "SG_CZ127_A": 12.32,
+        "CZ127_CZ150_A": 5.84,
+        "O50_N54_A": 8.09,
+        "O51_N55_A": 6.9
+      },
+      "C": {
+        "cp_label": "CSO124",
+        "argI_label": "ARG200",
+        "argII_label": "ARG223",
+        "SG_CZ127_A": 11.25,
+        "CZ127_CZ150_A": 6.02,
+        "O50_N54_A": 8.26,
+        "O51_N55_A": 6.82
+      },
+      "D": {
+        "cp_label": "CSO124",
+        "argI_label": "ARG200",
+        "argII_label": "ARG223",
+        "SG_CZ127_A": 12.18,
+        "CZ127_CZ150_A": 6.0,
+        "O50_N54_A": 8.2,
+        "O51_N55_A": 6.87
+      },
+      "E": {
+        "cp_label": "CSO124",
+        "argI_label": "ARG200",
+        "argII_label": "ARG223",
+        "SG_CZ127_A": 10.87,
+        "CZ127_CZ150_A": 5.92,
+        "O50_N54_A": 8.25,
+        "O51_N55_A": 6.9
+      }
+    },
+    "pulled_SOH_vs_3TJJ_chainA": {
+      "A": {
+        "pulled_SG51_CZ127_A": 6.98,
+        "pulled_CZ127_CZ150_A": 6.09,
+        "pulled_O50_N54_A": 7.42,
+        "core_CA_rmsd_vs_3TJJ_A": 0.83,
+        "local48_55_CA_rmsd_vs_3TJJ_A": 0.692,
+        "loop48_55_CA_rmsd_in_core_frame_vs_3TJJ_A": 1.356
+      },
+      "B": {
+        "pulled_SG51_CZ127_A": 7.06,
+        "pulled_CZ127_CZ150_A": 6.51,
+        "pulled_O50_N54_A": 7.2,
+        "core_CA_rmsd_vs_3TJJ_A": 0.788,
+        "local48_55_CA_rmsd_vs_3TJJ_A": 0.744,
+        "loop48_55_CA_rmsd_in_core_frame_vs_3TJJ_A": 1.367
+      }
+    }
   }
 }

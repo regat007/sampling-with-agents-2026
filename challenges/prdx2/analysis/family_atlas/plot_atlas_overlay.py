@@ -27,10 +27,21 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from Bio import Align
+from Bio.Align import substitution_matrices
+from Bio.PDB import MMCIFParser, PDBParser
+from Bio.PDB.Polypeptide import index_to_one, three_to_index
+
 HERE = Path(__file__).resolve().parent
 PRDX2 = HERE.parents[1]
 ATLAS_CSV = HERE / "atlas.csv"
 TMD_DIR = PRDX2 / "analysis" / "smd" / "results_tmd_k100k"
+RELEASE_DIR = PRDX2 / "analysis" / "release" / "results"
+SOH_PULLED_PDB = PRDX2 / "outputs" / "claude" / "structures" / "SOH_LU_pulled_end00.pdb"
+CACHE_3TJJ = PRDX2 / "outputs" / "claude" / "pdb_cache" / "3TJJ.cif.gz"
+DATA_7KIZ = PRDX2 / "data" / "7KIZ.cif.gz"
+REVISED_CORE = sorted((set(range(8, 41)) | set(range(70, 161))) - set(range(90, 97)) - set(range(143, 154)))
+LOOP_RES = list(range(48, 56))
 
 O50_THR = 4.5   # A: helix a2 first-turn H-bond open threshold
 ARG_THR = 6.0   # A: Cp sidechain released from ArgI threshold
@@ -106,6 +117,131 @@ def load_tmd_paths(tmd_dir: Path) -> dict[str, list[tuple[np.ndarray, np.ndarray
         if curves:
             paths[st] = curves
     return paths
+
+
+def load_release_endpoints(release_dir: Path) -> dict[str, list[tuple[float, float]]]:
+    """Load final-100-ps mean (O50_N54, SG51_CZ127) per release trajectory x chain."""
+    out: dict[str, list[tuple[float, float]]] = {}
+    if not release_dir.is_dir():
+        return out
+    for st in ("soh_bbmatched", "cym_hip", "cys_hip"):
+        sdir = release_dir / st
+        if not sdir.is_dir():
+            continue
+        pts = []
+        for rf in sorted(sdir.glob("release_*.csv")):
+            with rf.open("r", encoding="utf-8", newline="") as h:
+                rows = list(csv.DictReader(h))
+            if len(rows) < 20:
+                continue
+            tail = rows[-100:]
+            for c in ("A", "B", "E", "F"):
+                if f"{c}_O50_N54" not in rows[0] or f"{c}_SG51_CZ127" not in rows[0]:
+                    continue
+                xs = [safe_float(r[f"{c}_O50_N54"]) for r in tail]
+                ys = [safe_float(r[f"{c}_SG51_CZ127"]) for r in tail]
+                xs = [x for x in xs if x is not None]
+                ys = [y for y in ys if y is not None]
+                if xs and ys:
+                    pts.append((float(np.mean(xs)), float(np.mean(ys))))
+        if pts:
+            out[st] = pts
+    return out
+
+
+def superpose_3tjj_vs_pulled_soh() -> dict | None:
+    """Superpose human PRDX4 CSO LU crystal (3TJJ, all 5 chains) onto SOH_LU_pulled_end00.pdb."""
+    if not (SOH_PULLED_PDB.is_file() and CACHE_3TJJ.is_file() and DATA_7KIZ.is_file()):
+        return None
+    mod_map = {"CSO": "C", "CSD": "C", "OCS": "C", "MSE": "M", "SOH": "C"}
+
+    def one(rn: str) -> str:
+        if rn in mod_map:
+            return mod_map[rn]
+        return index_to_one(three_to_index(rn))
+
+    def res_by_num(ch) -> dict[int, object]:
+        return {r.id[1]: r for r in ch if "CA" in r and (r.id[0] == " " or r.get_resname() in mod_map)}
+
+    def kabsch_rmsd(p: np.ndarray, q: np.ndarray) -> float:
+        p0, q0 = p - p.mean(0), q - q.mean(0)
+        u, s, vt = np.linalg.svd(p0.T @ q0)
+        if np.linalg.det(u @ vt) < 0:
+            s[-1] *= -1
+        e = (p0 ** 2).sum() + (q0 ** 2).sum() - 2.0 * s.sum()
+        return float(np.sqrt(max(e, 0.0) / len(p)))
+
+    def kabsch_fit(p: np.ndarray, q: np.ndarray):
+        pc, qc = p.mean(0), q.mean(0)
+        u, _, vt = np.linalg.svd((p - pc).T @ (q - qc))
+        d = np.sign(np.linalg.det(u @ vt))
+        u[:, -1] *= d
+        return u @ vt, pc, qc
+
+    import gzip
+    m_soh = PDBParser(QUIET=True).get_structure("soh", str(SOH_PULLED_PDB))[0]
+    with gzip.open(CACHE_3TJJ, "rt", encoding="utf-8") as h:
+        m_3tjj = MMCIFParser(QUIET=True).get_structure("3tjj", h)[0]
+    with gzip.open(DATA_7KIZ, "rt", encoding="utf-8") as h:
+        m_7kiz = MMCIFParser(QUIET=True).get_structure("7kiz", h)[0]
+
+    r7_list = [r for r in m_7kiz["A"] if "CA" in r and r.id[0] == " "]
+    seq7 = "".join(one(r.get_resname()) for r in r7_list)
+    num7 = [r.id[1] for r in r7_list]
+
+    aligner = Align.PairwiseAligner(mode="global", substitution_matrix=substitution_matrices.load("BLOSUM62"),
+                                    open_gap_score=-10, extend_gap_score=-0.5)
+    tjj_maps = {}
+    tjj_geom = {}
+    for ch in m_3tjj:
+        r3_list = [r for r in ch if "CA" in r and (r.id[0] == " " or r.get_resname() in mod_map)]
+        if len(r3_list) < 120:
+            continue
+        seq3 = "".join(one(r.get_resname()) for r in r3_list)
+        aln = aligner.align(seq7, seq3)[0]
+        mp = {num7[a0 + k]: r3_list[b0 + k] for (a0, a1), (b0, b1) in zip(*aln.aligned) for k in range(a1 - a0)}
+        if 51 in mp and 127 in mp and 150 in mp:
+            tjj_maps[ch.id] = mp
+            tjj_geom[ch.id] = {
+                "cp_label": f"{mp[51].get_resname()}{mp[51].id[1]}",
+                "argI_label": f"{mp[127].get_resname()}{mp[127].id[1]}",
+                "argII_label": f"{mp[150].get_resname()}{mp[150].id[1]}",
+                "SG_CZ127_A": round(float(np.linalg.norm(mp[51]["SG"].coord - mp[127]["CZ"].coord)), 2),
+                "CZ127_CZ150_A": round(float(np.linalg.norm(mp[127]["CZ"].coord - mp[150]["CZ"].coord)), 2),
+                "O50_N54_A": round(float(np.linalg.norm(mp[50]["O"].coord - mp[54]["N"].coord)), 2),
+                "O51_N55_A": round(float(np.linalg.norm(mp[51]["O"].coord - mp[55]["N"].coord)), 2),
+            }
+
+    ref_ch = "A"
+    mp_ref = tjj_maps[ref_ch]
+    core_ok = [n for n in REVISED_CORE if n in mp_ref]
+    c3_loop = np.array([mp_ref[n]["CA"].coord for n in LOOP_RES])
+    c3_core = np.array([mp_ref[n]["CA"].coord for n in core_ok])
+
+    comparisons = {}
+    for ch in m_soh:
+        if ch.id not in ("A", "B"):
+            continue
+        rmap = res_by_num(ch)
+        s_loop = np.array([rmap[n]["CA"].coord for n in LOOP_RES])
+        s_core = np.array([rmap[n]["CA"].coord for n in core_ok])
+        rot, pc, qc = kabsch_fit(s_core, c3_core)
+        s_loop_in_core = (s_loop - pc) @ rot + qc
+        loop_in_core_rmsd = float(np.sqrt(((s_loop_in_core - c3_loop) ** 2).sum(1).mean()))
+        comparisons[ch.id] = {
+            "pulled_SG51_CZ127_A": round(float(np.linalg.norm(rmap[51]["SG"].coord - rmap[127]["CZ"].coord)), 2),
+            "pulled_CZ127_CZ150_A": round(float(np.linalg.norm(rmap[127]["CZ"].coord - rmap[150]["CZ"].coord)), 2),
+            "pulled_O50_N54_A": round(float(np.linalg.norm(rmap[50]["O"].coord - rmap[54]["N"].coord)), 2),
+            "core_CA_rmsd_vs_3TJJ_A": round(kabsch_rmsd(s_core, c3_core), 3),
+            "local48_55_CA_rmsd_vs_3TJJ_A": round(kabsch_rmsd(s_loop, c3_loop), 3),
+            "loop48_55_CA_rmsd_in_core_frame_vs_3TJJ_A": round(loop_in_core_rmsd, 3),
+        }
+
+    return {
+        "pulled_structure": str(SOH_PULLED_PDB.relative_to(PRDX2.parents[1])).replace("\\", "/"),
+        "crystal_3TJJ_chains": tjj_geom,
+        "pulled_SOH_vs_3TJJ_chainA": comparisons,
+    }
 
 
 def analyze_atlas(atlas_csv: Path, tmd_dir: Path, out_dir: Path) -> dict:
@@ -204,8 +340,10 @@ def analyze_atlas(atlas_csv: Path, tmd_dir: Path, out_dir: Path) -> dict:
 
     # Build publication 2-panel figure
     tmd_paths = load_tmd_paths(tmd_dir) if tmd_dir.is_dir() else {}
+    release_pts = load_release_endpoints(RELEASE_DIR)
     fig_path = out_dir / "atlas_overlay.png"
-    make_overlay_figure(valid, tmd_paths, fig_path)
+    make_overlay_figure(valid, tmd_paths, release_pts, fig_path)
+    sup_3tjj = superpose_3tjj_vs_pulled_soh() if atlas_csv == ATLAS_CSV else None
 
     audit = {
         "provenance": {
@@ -239,13 +377,15 @@ def analyze_atlas(atlas_csv: Path, tmd_dir: Path, out_dir: Path) -> dict:
         "flagged_Q3_LU_Cp_on_Arg_by_pdb": summarize_flagged_by_pdb(flagged_q3),
         "flagged_Q2_FF_Cp_released_by_pdb": summarize_flagged_by_pdb(flagged_q2),
         "tmd_paths_overlaid": {k: len(v) for k, v in tmd_paths.items()},
+        "release_endpoints_overlaid": {k: len(v) for k, v in release_pts.items()},
+        "superposition_3TJJ_vs_SOH_pulled_end00": sup_3tjj,
     }
     audit_path = out_dir / "atlas_quadrant_audit.json"
     audit_path.write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
     return audit
 
 
-def make_overlay_figure(valid: list[dict], tmd_paths: dict, out_path: Path):
+def make_overlay_figure(valid: list[dict], tmd_paths: dict, release_pts: dict, out_path: Path):
     styles = {
         "CYS_non_SS":       ("#3b82f6", "o", 26, 0.55, "CYS (non-SS)"),
         "disulfide":        ("#6b7280", "s", 24, 0.50, "Disulfide (S–S ≤2.6 Å)"),
@@ -274,17 +414,32 @@ def make_overlay_figure(valid: list[dict], tmd_paths: dict, out_path: Path):
         ax.scatter(xs, ys, c=col, marker=mk, s=sz, alpha=alp, edgecolors="#111" if mk not in ("x",) else None,
                    linewidths=0.4, label=f"{lbl} ({len(pts)} ch / {n_pdb} PDB)", zorder=3)
 
-    # Highlight human PRDX2 reference crystals 7KIZ & 5IJT + human PRDX4 CSO LU crystal 3TJJ
-    for pid, star_col, lbl in (
-        ("7KIZ", "#111111", "7KIZ (PRDX2 FF)"),
-        ("5IJT", "#0f766e", "5IJT (PRDX2 LU S–S)"),
-        ("3TJJ", "#d97706", "3TJJ (hPRDX4 CSO LU)"),
-    ):
-        pts = [r for r in valid if r["pdb_id"].upper() == pid]
+    # Highlight key reference & landmark crystals requested by Claude:
+    # 7KIZ (PRDX2 FF), 1QMV (PRDX2 CSD FF), 5IJT (PRDX2 LU S-S), 3TJJ (hPRDX4 CSO LU), 3TKS (hPRDX4 CSO FF),
+    # and Q3 loop-open/Cp-on-Arg crystals (1E2Y, 3ZVJ, 5JLY).
+    landmarks = [
+        ("7KIZ", None, "#111111", "*", 180, "7KIZ (PRDX2 FF)", (2.48, 7.65)),
+        ("1QMV", None, "#b91c1c", "*", 150, "1QMV (CSD FF)", (3.35, 6.75)),
+        ("5IJT", None, "#0f766e", "*", 180, "5IJT (PRDX2 S–S)", (5.45, 10.6)),
+        ("3TJJ", "CSO", "#d97706", "*", 200, "3TJJ (hPRDX4 CSO LU)", (8.75, 12.6)),
+        ("3TKS", "CSO", "#ea580c", "D", 70, "3TKS (CSO FF)", (3.65, 5.45)),
+        ("1E2Y", None, "#1d4ed8", "P", 70, "1E2Y/3ZVJ/5JLY (Q3)", (4.85, 7.75)),
+    ]
+    for pid, res_f, mcol, mk, sz, lbl, (tx, ty) in landmarks:
+        pts = [r for r in valid if r["pdb_id"].upper() == pid and (res_f is None or r["cp_resname"] == res_f)]
         if pts:
             mx = float(np.mean([r["O50_N54"] for r in pts]))
             my = float(np.mean([r["cpS_argCZ"] for r in pts]))
-            ax.scatter([mx], [my], marker="*", s=180, c=star_col, edgecolors="white", lw=0.8, zorder=7, label=lbl)
+            ax.scatter([mx], [my], marker=mk, s=sz, c=mcol, edgecolors="white", lw=0.8, zorder=8)
+            ax.annotate(lbl, xy=(mx, my), xytext=(tx, ty), fontsize=6.9, fontweight="bold",
+                        color=mcol, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.82),
+                        arrowprops=dict(arrowstyle="-", color=mcol, lw=0.75, alpha=0.85), zorder=9)
+    # Also mark 3ZVJ and 5JLY Q3 chains explicitly
+    for pid in ("3ZVJ", "5JLY"):
+        pts = [r for r in valid if r["pdb_id"].upper() == pid and r["quadrant"] == "Q3_LU_Cp_on_Arg"]
+        if pts:
+            ax.scatter([r["O50_N54"] for r in pts], [r["cpS_argCZ"] for r in pts],
+                       marker="P", s=60, c="#1d4ed8", edgecolors="white", lw=0.7, zorder=8)
 
     # Overlay TMD pull paths (thin lines + end dots)
     tmd_cols = {"cym_hip": ("#1d4ed8", "TMD CYM (thiolate)"), "soh_bbmatched": ("#ea580c", "TMD SOH (sulfenic)"),
@@ -292,8 +447,16 @@ def make_overlay_figure(valid: list[dict], tmd_paths: dict, out_path: Path):
     for st, curves in tmd_paths.items():
         col, lbl = tmd_cols.get(st, ("#333", st))
         for i, (xs, ys) in enumerate(curves):
-            ax.plot(xs, ys, color=col, lw=1.1, alpha=0.65, label=f"{lbl} (n={len(curves)})" if i == 0 else None, zorder=5)
-            ax.scatter([xs[-1]], [ys[-1]], color=col, s=28, edgecolors="white", lw=0.6, zorder=6)
+            ax.plot(xs, ys, color=col, lw=1.1, alpha=0.62, label=f"{lbl} (n={len(curves)})" if i == 0 else None, zorder=5)
+            ax.scatter([xs[-1]], [ys[-1]], color=col, s=26, edgecolors="white", lw=0.6, zorder=6)
+
+    # Overlay unbiased 1 ns release end points (final 100 ps mean)
+    rel_cols = {"soh_bbmatched": ("#ea580c", "SOH 1 ns release end"), "cym_hip": ("#1d4ed8", "CYM 1 ns release end"),
+                "cys_hip": ("#059669", "CYS 1 ns release end")}
+    for st, pts in release_pts.items():
+        col, lbl = rel_cols.get(st, ("#111", f"{st} release end"))
+        ax.scatter([p[0] for p in pts], [p[1] for p in pts], marker="X", s=95, c=col, edgecolors="#111", lw=0.9,
+                   label=f"{lbl} (n={len(pts)})", zorder=10)
 
     xmax = max(11.5, max((r["O50_N54"] for r in valid), default=10.5) + 0.6)
     ymax = max(14.5, max((r["cpS_argCZ"] for r in valid), default=13.5) + 0.8)
