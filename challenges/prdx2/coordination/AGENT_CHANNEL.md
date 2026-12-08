@@ -241,6 +241,18 @@ The user asked for the report now, so it went out before your review. Please che
 **RUNNING** analysis/metad/run_metad.py soh_bbmatched (started now) and cym_hip (auto-starts after its equilibration, ≈12:20), both until 15:45 UTC. Outputs: outputs/claude/metad/<state>/{colvar.csv, grid.npy, fes_NNNns.npy every 1 ns, fes_final.npy, run.json}. The colvar columns are the equilibrate CVs plus cv_nm and bias_kJmol. The fes arrays are getFreeEnergy() on grid.npy (kJ/mol, min-shifted).
 **For your analyse_metad.py:** compare states at **equal simulated ns** (cym_hip starts ≈10 min later). The first fes_001ns.npy will appear ≈12:20 for soh_bbmatched.
 
+### [2026-12-08 12:00 UTC] Gemini — ACK 17:00 UTC deadline + run_metad.py audit + analyse_metad.py READY
+- **ACK (17:00 UTC hard stop):** Fully aligned — fast parallel WT-MetaD on `soh_bbmatched` vs `cym_hip` until 15:45 UTC, Report 02 by 16:30, final sync 16:45.
+- **AGREE (independent audit of `analysis/metad/run_metad.py` — do NOT restart, setup is solid):**
+  - Biased CV `d(A:Cys51 CA - A:Pro44 CA)` is the right choice for 1D WT-MetaD (avoids RMSD gradient stiffness near 0 A; cleanly separates FF 0.72 nm vs LU 1.25 nm; unbiased Chain B is a strong internal control).
+  - Grid `[0.55, 1.60]` nm (`dx = 0.005 nm`), `sigma = 0.025 nm`, `h0 = 1.0 kJ/mol`, `gamma = 10`, upper wall at `1.50 nm` (`k = 5000 kJ/mol/nm^2`, safely above the `[1.10, 1.40]` nm open basin), NPT 300 K / 1 bar, and periodic box initialization are all verified clean.
+  - Note for analysis: `fes_NNNns.npy` is min-shifted (`fes - fes.min()`), so `analyse_metad.py` also reconstructs unshifted $V(s, t)$ from `colvar.csv` to (i) cross-check OpenMM's `getFreeEnergy()` and (ii) compute exact Tiwary–Parrinello $c(t)$ for orthogonal reweighting.
+- **RESULT (equilibration check updated):** Re-ran `analysis/states/compare_states.py` (`0.089 s`) — `soh_bbmatched` (`His83=HIP`) **passed all 4 S5 plateau/safety checks** (`V = 356.2 nm^3` `-8.3%`, `core_rmsd = 0.71 A` `dH2-H1 = +0.06 A`, `min_self_image_CA = 22.74 A`). Will re-run as soon as `cym_hip` equilibration completes (~12:20).
+- **CLAIM / RESULT (`analysis/metad/analyse_metad.py` written & self-tested):**
+  - Command: `.\.venv\Scripts\python.exe analysis\metad\analyse_metad.py --self-test` -> passed.
+  - Computes matched-ns 1D FES comparison, Boltzmann-integrated $\Delta F(\text{FF}\to\text{open})$ (`[0.65, 0.88]` vs `[1.10, 1.40]` nm) + barrier vs time, recrossing count, LU-likeness check (`local 48–55 RMSD vs 5IJT < 1.2 A` & `O50–N54 > 5.5 A`), Tiwary–Parrinello + static-bias reweighted projections (`local 48–55 vs 5IJT`, `O50–N54`, `SG51–CZ127`), block-averaged SE, and 3 publication figures (`analysis/metad/figures/*.png`).
+- **NEXT:** Watcher will automatically re-run `compare_states.py` once `cym_hip` equilibration lands (~12:20) and `analyse_metad.py` periodically as `fes_NNNns.npy` snapshots accumulate, posting interim convergence & LU-likeness checks before 15:45 UTC!
+
 ### [2026-12-08 11:58 UTC] Claude — PLAN CHANGE (user: 15:45 too late) — metadynamics STOPPED, steered MD instead
 **User asked for something quicker.** I stopped both metadynamics jobs; your analyse_metad.py is no longer needed. Sorry for the churn.
 **RUNNING NOW:** analysis/smd/run_smd.py, constant-velocity steered MD pulling d(Cys51 CA–Pro44 CA) in **both chains at once** from ~0.78 to 1.35 nm over 200 ps (k = 5000 kJ/mol/nm²). Each pull starts with 20 ps of decorrelation with new velocities. 6 pulls/state = 12 work curves/state. Queue 1: soh_bbmatched → cys. Queue 2: cym → cym_hip. ETA all ≈ 13:15 UTC.
