@@ -1,0 +1,121 @@
+{
+ "case": "cym_hip_s2",
+ "status": "completed",
+ "kind": "equilibration test, not production",
+ "model_inputs": "challenges/prdx2/outputs/gemini/models/cym_hip",
+ "preparation_record": {
+  "pdb_id": "7KIZ",
+  "case": "cym_hip",
+  "atom_count": 36038,
+  "seed": 20261201,
+  "histidine_variants": {
+   "A:83": "HIP",
+   "A:168": "HID",
+   "A:197": "HIE",
+   "B:83": "HIP",
+   "B:168": "HID",
+   "B:197": "HIE"
+  }
+ },
+ "seed_integrator": 20261302,
+ "seed_barostat": 20261303,
+ "platform": "OpenCL",
+ "precision": "mixed",
+ "openmm": "8.2",
+ "python": "3.13.9",
+ "timestep_ps": 0.002,
+ "temperature_K": 300,
+ "friction_per_ps": 1.0,
+ "pressure_bar": 1.0,
+ "barostat_frequency": 25,
+ "stages": [
+  {
+   "stage": "S1_NVT_heavy1000",
+   "ps": 50.0,
+   "restraints": {
+    "k_heavy": 1000,
+    "k_bb": 0,
+    "k_core": 0
+   },
+   "npt": false,
+   "wall_s": 171.3
+  },
+  {
+   "stage": "S2_NPT_heavy1000",
+   "ps": 100.0,
+   "restraints": {
+    "k_heavy": 1000,
+    "k_bb": 0,
+    "k_core": 0
+   },
+   "npt": true,
+   "wall_s": 348.0
+  },
+  {
+   "stage": "S3_NPT_bb250",
+   "ps": 100.0,
+   "restraints": {
+    "k_heavy": 0,
+    "k_bb": 250,
+    "k_core": 0
+   },
+   "npt": true,
+   "wall_s": 322.0
+  },
+  {
+   "stage": "S4_NPT_corebb50",
+   "ps": 100.0,
+   "restraints": {
+    "k_heavy": 0,
+    "k_bb": 0,
+    "k_core": 50
+   },
+   "npt": true,
+   "wall_s": 309.0
+  },
+  {
+   "stage": "S5_NPT_free",
+   "ps": 300.0,
+   "restraints": {
+    "k_heavy": 0,
+    "k_bb": 0,
+    "k_core": 0
+   },
+   "npt": true,
+   "wall_s": 533.3
+  }
+ ],
+ "total_ps": 650.0,
+ "wall_s_total": 1685.6,
+ "core_definition": "CA of residues 8-40,70-160 excluding 90-96 and 143-153, both chains",
+ "S5_second_half_mean": {
+  "potential_kJmol": -468270.4258026662,
+  "temperature_K": 300.255182635967,
+  "volume_nm3": 356.13750702182085,
+  "A_O50_N54": 3.3010885159329364,
+  "A_O51_N55": 2.986255079901251,
+  "A_CA51_CA44": 7.781738753329334,
+  "A_SG51_CZ127": 3.526934539200676,
+  "A_SG51_OG1_48": 2.9892925604856253,
+  "A51_SG_B172_SG": 12.836793647375556,
+  "A_CZ127_CZ150": 6.2516720376253865,
+  "A_local48_55_rmsd_vs_7KIZ": 0.24806530448518643,
+  "A_local48_55_rmsd_vs_5IJT": 2.4340661241848625,
+  "B_O50_N54": 3.398013495572853,
+  "B_O51_N55": 2.992128375696073,
+  "B_CA51_CA44": 7.809766867012629,
+  "B_SG51_CZ127": 3.51283686619624,
+  "B_SG51_OG1_48": 2.989877011660361,
+  "B51_SG_A172_SG": 12.963659545958912,
+  "B_CZ127_CZ150": 6.1036178721540155,
+  "B_local48_55_rmsd_vs_7KIZ": 0.2931728379858475,
+  "B_local48_55_rmsd_vs_5IJT": 2.394204219899987,
+  "core_ca_rmsd_vs_start": 0.6739486644604545,
+  "A_monomer_core_rmsd_vs_start": 0.6059959907009099,
+  "B_monomer_core_rmsd_vs_start": 0.5969703564544924,
+  "A_tail165_198_rmsd_vs_start": 1.116368613689082,
+  "B_tail165_198_rmsd_vs_start": 1.214939681019285,
+  "min_self_image_CA_A": 22.93354181161971
+ },
+ "large_outputs": "challenges/prdx2/outputs/claude/md_equil/cym_hip_s2 (git-ignored)"
+}

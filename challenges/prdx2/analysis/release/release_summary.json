@@ -1,9 +1,9 @@
 {
   "provenance": {
-    "generated_at_utc": "2026-12-08T14:06:56.326620Z",
+    "generated_at_utc": "2026-12-08T14:30:59.544982Z",
     "script": "challenges/prdx2/analysis/release/analyse_release.py",
     "python": "3.13.9",
-    "runtime_seconds": 0.41,
+    "runtime_seconds": 0.423,
     "refold_criteria": "Sustained >=10 ps: local48_55_vs_7KIZ < 1.0 A AND O50_N54 < 4.0 A AND SG51_CZ127 < 5.0 A",
     "figure": "challenges/prdx2/analysis/release/figures/release_traces.png"
   },

@@ -156,7 +156,7 @@ def fig_release():
     for a, key, t in ((ax[0], 'lock', 'a  Cys51 S - Arg127 Cζ (Å)'), (ax[1], 'helix', 'b  Helix H-bond O50-N54 (Å)')):
         a.axhline(FF[key], color='k', ls='--', lw=0.7); a.axhline(LU[key], color='k', ls=':', lw=0.7)
         a.set_title(t, fontsize=9, loc='left'); a.set_xlabel('time after force removed (ps)')
-    ax[0].text(990, 12.2, 'thiolate (blue) 2 chains, 1 ns; sulfenic acid (orange) 4 chains, 1 ns; neutral thiol (green) 2 chains, 0.5 ns', fontsize=7, ha='right')
+    ax[0].text(990, 12.2, 'thiolate (blue) 2 chains, 1 ns; sulfenic acid (orange) 4 chains, 1 ns; neutral thiol (green) 4 chains, 1 ns', fontsize=7, ha='right')
     ax[0].set_ylim(2.5, 13)
     fig.tight_layout(); p = FIG / 'fig4_release.png'; fig.savefig(p, dpi=200); plt.close(fig)
     return p
@@ -324,7 +324,7 @@ def main():
                 '10 ps; for Arg127→Ala, which has no Cζ, when it is more than 9.5 Å from the Cβ of residue 127 '
                 '(midway between locked thiolate and released sulfenic-acid end states). We report both release at the end '
                 'of the pull and release at any time.'),
-           para('<b>Release tests.</b> 1 ns unbiased NPT from pull end states (sulfenic acid: 2 runs of 1 ns; thiolate: 1 run of 1 ns; neutral thiol: 1 run of 0.5 ns).'),
+           para('<b>Release tests.</b> 1 ns unbiased NPT from pull end states (sulfenic acid: 2 runs of 1 ns; thiolate: 1 run of 1 ns; neutral thiol: 2 runs of 1 ns).'),
            para('<b>Family atlas.</b> An RCSB sequence search (≥ 30% identity to PRDX2, E ≤ 10<sup>-20</sup>) gave 133 '
                 'entries; 1009 chains were mapped to PRDX2 numbering by pairwise alignment, and the same two measurements '
                 '(helix O50-N54 distance; C<sub>P</sub> sulfur to Arg127-equivalent Cζ) were made in each, with C<sub>P</sub> '
@@ -409,7 +409,7 @@ def main():
            para('Removing the force at the end of a pull and running 1 ns of free MD (Fig. 5), neither state refolded fully, '
                 'as expected on this timescale. The thiolate stayed on Arg127 throughout (3.7-4.0 Å) with its loop open, '
                 'a "loop open, C<sub>P</sub> still on Arg" state that is also seen in several reduced crystal structures. '
-                'The sulfenic acid moved on and off Arg127 (3.7-7 Å), and in one run its helix began to re-form. The neutral thiol (0.5 ns) behaved like the sulfenic acid: one chain returned to Arg127 (4.4 Å) and the other drifted further off (7.3 Å) while its helix partly re-formed.'),
+                'The sulfenic acid moved on and off Arg127 (3.7-7 Å), and in one run its helix began to re-form. The neutral thiol (2 runs, 4 chains) behaved like the sulfenic acid: Cys51 moved on and off Arg127 (3.2-8.9 Å), ending near it in two chains (4.6-4.7 Å) and off it in two (6.3-7.4 Å), and in one chain the helix partly re-formed.'),
            KeepTogether([img(f4, 17), para('<b>Figure 5.</b> Release tests: unbiased MD from forced-open structures. Dashed: '
                                             'folded crystal; dotted: disulfide crystal.', 'cap')]),
            para('4.3 Crystal structures across the family show the same lock', 'h3'),
