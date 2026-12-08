@@ -1,0 +1,24 @@
+{
+  "reference": "7KIZ A",
+  "mobile": "5IJT",
+  "pairs": [
+    {
+      "mobile_chain": "E",
+      "core_pairs": 124,
+      "core_rmsd_angstrom": 1.2578906540789658,
+      "loop_pairs": 25,
+      "loop_rmsd_angstrom": 1.8474804939190848,
+      "reference_tail_ca": 34,
+      "mobile_tail_ca": 17
+    },
+    {
+      "mobile_chain": "F",
+      "core_pairs": 124,
+      "core_rmsd_angstrom": 1.1693572470154385,
+      "loop_pairs": 25,
+      "loop_rmsd_angstrom": 1.8820570479672074,
+      "reference_tail_ca": 34,
+      "mobile_tail_ca": 16
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "case": "disulfide",
+  "atoms": 51155,
+  "platform": "OpenCL",
+  "steps": 100,
+  "elapsed_ps": 0.20000000000000015,
+  "potential_energy_kcal_mol": -173283.7731016846
+}

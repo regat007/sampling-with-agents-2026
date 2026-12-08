@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "case": "reduced",
+  "atoms": 36005,
+  "platform": "OpenCL",
+  "steps": 100,
+  "elapsed_ps": 0.20000000000000015,
+  "potential_energy_kcal_mol": -118475.64116417954
+}
