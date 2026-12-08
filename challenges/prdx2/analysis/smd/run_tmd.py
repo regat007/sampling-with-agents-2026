@@ -62,6 +62,7 @@ def main():
     ap.add_argument('--platform', default='OpenCL')
     ap.add_argument('--seed', type=int, default=20261212)
     ap.add_argument('--tag', default='tmd')
+    ap.add_argument('--save-frames', type=float, default=0.0, help='ps between saved protein heavy-atom frames (0 = off)')
     args = ap.parse_args()
 
     model = args.model_dir or eq.PRDX2 / 'outputs' / 'gemini' / 'models' / args.state
@@ -120,7 +121,9 @@ def main():
             'openmm': mm.__version__, 'python': platform.python_version(), 'platform': args.platform}
     t0 = time.time()
     block = 250
+    heavy = np.array(idx.heavy)
     for p in range(args.pulls):
+        frames, ftimes = [], []
         ctx.setPeriodicBoxVectors(*state0.getPeriodicBoxVectors())
         ctx.setPositions(state0.getPositions())
         ctx.setVelocitiesToTemperature(300 * unit.kelvin, args.seed + 100 * p)
@@ -139,6 +142,9 @@ def main():
             x = st.getPositions(asNumpy=True).value_in_unit(eq.NM)
             box = st.getPeriodicBoxVectors(asNumpy=True).value_in_unit(eq.NM)
             row = {'time_ps': b * 0.5}
+            if args.save_frames and b % max(1, int(round(args.save_frames / 0.5))) == 0:
+                frames.append(x[heavy].astype(np.float32))
+                ftimes.append(b * 0.5)
             for c in chains:
                 r0 = r_start[c] + (args.target - r_start[c]) * b / nblk
                 r = rmsd_lab(x, c)
@@ -156,6 +162,8 @@ def main():
         big.mkdir(parents=True, exist_ok=True)
         with gzip.open(big / f'end_{p:02d}.xml.gz', 'wt', encoding='utf-8') as h:
             h.write(mm.XmlSerializer.serialize(ctx.getState(getPositions=True, getVelocities=True)))
+        if frames:
+            np.savez_compressed(big / f'frames_{p:02d}.npz', xyz=np.array(frames), t=np.array(ftimes), atoms=heavy)
         keys = list(dict.fromkeys(k for r in rows for k in r))
         with open(out / f'pull_{p:02d}.csv', 'w', newline='', encoding='utf-8') as h:
             w = csv.DictWriter(h, fieldnames=keys)

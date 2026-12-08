@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PRDX2: how the active-site loop opens (thiolate vs sulfenic acid)</title>
+<script src="https://cdn.jsdelivr.net/npm/3dmol@2.5.0/build/3Dmol-min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root { --bg:#12141a; --panel:#1c1f28; --line:#2e3340; --txt:#e6e8ee; --dim:#9aa1b1;
+          --cym:#6ea8fe; --soh:#f6ad55; --lock:#ffd166; --helix:#68d391; --ss:#b794f4; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.55 -apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); }
+  header { padding:22px 28px 16px; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 6px; font-size:20px; }
+  h2 { font-size:16px; margin:0 0 6px; }
+  .sub { color:var(--dim); font-size:13px; }
+  section { padding:18px 28px 22px; border-bottom:1px solid var(--line); }
+  .answer { background:var(--panel); border-left:3px solid var(--lock); padding:10px 14px; margin-top:12px; max-width:1100px; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .card h3 { margin:0; padding:8px 12px; font-size:13.5px; border-bottom:1px solid var(--line); }
+  .card h3.cym { color:var(--cym); } .card h3.soh { color:var(--soh); }
+  .vp { height:400px; position:relative; background:#0d0f14; }
+  .read { padding:7px 12px; font:12.5px ui-monospace,Consolas,monospace; color:var(--dim); border-top:1px solid var(--line); }
+  .read b { color:var(--txt); }
+  .ctl { display:flex; gap:12px; align-items:center; margin-top:12px; }
+  .ctl input[type=range] { flex:1; }
+  button { background:#252935; color:var(--txt); border:1px solid var(--line); border-radius:5px; padding:6px 14px; cursor:pointer; }
+  button:hover { border-color:var(--cym); }
+  .key { display:flex; flex-wrap:wrap; gap:16px; font-size:12.5px; color:var(--dim); margin-top:8px; }
+  .key i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+  .charts { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  .chartbox { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px; height:250px; }
+  ul { margin:6px 0 0 18px; padding:0; max-width:1100px; } li { margin:3px 0; }
+  .note { color:var(--dim); font-size:12.5px; max-width:1100px; margin-top:8px; }
+  img.atlas { width:100%; max-width:1200px; border-radius:8px; border:1px solid var(--line); margin-top:10px; background:white; }
+  .tl { display:grid; grid-template-columns:110px 1fr; gap:4px 14px; max-width:1100px; margin-top:8px; font-size:13.5px; }
+  .tl .d { color:var(--helix); } .tl .r { color:var(--lock); } .tl .n { color:var(--dim); }
+</style>
+</head>
+<body>
+<header>
+  <h1>PRDX2: when does the peroxidatic loop open? Thiolate vs sulfenic acid, seen directly</h1>
+  <div class="sub">Human PRDX2 dimer in water (OpenMM, ff14SB/TIP3P, 300 K). Molecular-dynamics models generated today; not experimental structures.
+    Active-site extract of chain A (residues 40-60, 120-132, 145-155) plus the partner chain's arm (165-178), superposed on the protein core.</div>
+  <div class="answer"><b>Emerging answer.</b> Oxidation does not make the helix easier to unwind. What it changes is whether the
+    Cys51 side chain lets go of Arg127. The negatively charged thiolate stays locked on Arg127 even when the loop is forced open;
+    the neutral sulfenic acid lets go. Crystal structures across the whole peroxiredoxin family show the same pattern.</div>
+</header>
+
+<section>
+  <h2>Who is who in the active site</h2>
+  <div class="key">
+    <span><i style="background:#f6e05e"></i>Cys51 (peroxidatic Cys, Cp): reacts with H<sub>2</sub>O<sub>2</sub></span>
+    <span><i style="background:#4299e1"></i>Arg127 and Arg150: positive charges that hold Cp and activate peroxide</span>
+    <span><i style="background:#e2e8f0"></i>Thr48 and Pro44: the rest of the catalytic site</span>
+    <span><i style="background:#9ae6b4"></i>Cys172&prime; (resolving Cys, Cr, partner chain): forms the disulfide with Cys51</span>
+  </div>
+  <div class="key">
+    <span><i style="background:var(--lock)"></i>dashed yellow: Cys51 S - Arg127 C&zeta; (the "lock")</span>
+    <span><i style="background:var(--helix)"></i>dashed green: O50-N54 hydrogen bond (first turn of the helix; breaks when the loop unfolds)</span>
+    <span><i style="background:var(--ss)"></i>dashed purple: Cys51 - Cys172&prime; (must close to 2 &Aring; to make the disulfide)</span>
+  </div>
+  <div class="note">Reference values. Folded crystal (7KIZ): lock 3.9 &Aring;, helix H-bond 3.2 &Aring;, Cys-Cys 13.4 &Aring;.
+    Disulfide crystal (5IJT, loop unfolded): lock 11.0 &Aring;, helix 8.3 &Aring;, Cys-Cys 2.1 &Aring;.
+    Human PRDX4 sulfenic-acid crystal (3TJJ, unfolded): lock 10.9-12.3 &Aring;, helix 8.1-8.3 &Aring;.</div>
+</section>
+
+<section>
+  <h2>1. Free motion, no force (last 500 ps of each 1.2 ns run)</h2>
+  <div class="note">Both chemistries keep the loop folded on this timescale (the real switch takes milliseconds to seconds).
+    The sulfenic acid sits looser on Arg127 (about 4.2 &Aring;) than the thiolate (about 3.5 &Aring;).</div>
+  <div class="pair">
+    <div class="card"><h3 class="cym" id="free_cym_hip_h"></h3><div class="vp" id="free_cym_hip"></div><div class="read" id="free_cym_hip_r"></div></div>
+    <div class="card"><h3 class="soh" id="free_soh_bbmatched_h"></h3><div class="vp" id="free_soh_bbmatched"></div><div class="read" id="free_soh_bbmatched_r"></div></div>
+  </div>
+  <div class="ctl"><button id="free_play">Play</button><input type="range" id="free_slider" min="0" value="0"><span id="free_t" class="sub"></span></div>
+</section>
+
+<section>
+  <h2>2. Forcing the loop open (150 ps targeted pull toward the unfolded crystal geometry)</h2>
+  <div class="note">Residues 48-55 are pulled toward their positions in the oxidised crystal (5IJT); nothing acts on Cys51's side chain
+    directly. Watch the yellow line. In the thiolate it stays short: the side chain rides along on Arg127 while the helix
+    (green) unwinds. In the sulfenic acid it sits looser throughout (4-5 &Aring;) and, in this pull, Cys51 lets go only in the last few ps, once the helix is fully open (in other pulls it releases earlier). This is one representative pull per state; across 5
+    pulls (10 chains) per state the thiolate released in 0/10 chains and the sulfenic acid in 7/10.</div>
+  <div class="pair">
+    <div class="card"><h3 class="cym" id="pull_cym_hip_h"></h3><div class="vp" id="pull_cym_hip"></div><div class="read" id="pull_cym_hip_r"></div></div>
+    <div class="card"><h3 class="soh" id="pull_soh_bbmatched_h"></h3><div class="vp" id="pull_soh_bbmatched"></div><div class="read" id="pull_soh_bbmatched_r"></div></div>
+  </div>
+  <div class="ctl"><button id="pull_play">Play</button><input type="range" id="pull_slider" min="0" value="0"><span id="pull_t" class="sub"></span></div>
+  <div class="charts">
+    <div class="chartbox"><canvas id="ch_lock"></canvas></div>
+    <div class="chartbox"><canvas id="ch_helix"></canvas></div>
+  </div>
+</section>
+
+<section>
+  <h2>3. Does experiment agree? 1009 crystal chains from 133 peroxiredoxin structures</h2>
+  <div class="note">Every PDB structure with &ge;30% sequence identity to PRDX2, placed on the same two measurements, coloured by the
+    chemistry of the peroxidatic Cys. Lines are our pull paths (blue thiolate, orange sulfenic acid). Figure by Gemini.</div>
+  <img class="atlas" src="data:image/png;base64,__ATLAS__" alt="Family atlas">
+  <ul>
+    <li>Negatively charged oxidised Cp (sulfinate, sulfonate): released in 1 of 81 chains. Charge keeps it locked.</li>
+    <li>Neutral sulfenic acid: found both folded and unfolded. Human PRDX4 trapped as the sulfenic acid (3TJJ, 1.9 &Aring;) is
+      fully unfolded with Cp released; its loop matches our pulled sulfenic-acid model to 0.7 &Aring;.</li>
+    <li>No wild-type crystal has Cp released while the loop is still folded: the helix opens first, as in every pull.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>4. Where we are</h2>
+  <div class="tl">
+    <span class="d">done</span><span>Three chemical states built and equilibrated; forced opening, 5 pulls per state; release tests for the sulfenic acid; crystal atlas.</span>
+    <span class="r">running</span><span>Arg127&rarr;Ala mutant (does the lock vanish?); neutral thiol control (charge or oxygen?); free-energy profile of the lock for both states; release of the thiolate; unbiased runs from the cut disulfide crystal; partner-arm order-of-events test; independent second start.</span>
+    <span class="n">14:45</span><span>Report 03</span>
+    <span class="n">15:30</span><span>Final report. Hard stop 16:00 UTC.</span>
+  </div>
+  <div class="note">Caveats: these are models (isolated dimer, AM1-BCC sulfenic-acid charges, neutral SOH only), the pulls are forced and
+    short, and counts from crystals show which states exist, not how populated they are.</div>
+</section>
+
+<script>
+const DATA = __DATA__;
+const STATES = __STATES__;
+const COL = { lock: '#ffd166', helix: '#68d391', ss: '#b794f4' };
+
+function pane(key) {
+  const d = DATA[key];
+  const v = $3Dmol.createViewer(key, { backgroundColor: '#0d0f14' });
+  v.addModelsAsFrames(d.pdb, 'pdb');
+  v.setStyle({}, { cartoon: { color: '#5a6275', opacity: 0.85 } });
+  const hl = (sel, cs, r) => v.addStyle(sel, { stick: { radius: r || 0.2, colorscheme: cs } });
+  hl({ chain: 'A', resi: 51 }, 'yellowCarbon', 0.28);
+  hl({ chain: 'A', resi: [127, 150] }, 'blueCarbon');
+  hl({ chain: 'A', resi: [44, 48] }, 'whiteCarbon', 0.15);
+  hl({ chain: 'B', resi: 172 }, 'greenCarbon', 0.24);
+  v.addLabel('Cys51', { fontSize: 11, backgroundOpacity: 0.6, backgroundColor: '#1c1f28' }, { chain: 'A', resi: 51, atom: 'SG' });
+  v.addLabel('Arg127', { fontSize: 11, backgroundOpacity: 0.6, backgroundColor: '#1c1f28' }, { chain: 'A', resi: 127, atom: 'CZ' });
+  v.addLabel("Cys172'", { fontSize: 11, backgroundOpacity: 0.6, backgroundColor: '#1c1f28' }, { chain: 'B', resi: 172, atom: 'SG' });
+  v.zoomTo({ chain: 'A', resi: [44, 48, 51, 54, 127, 150] });
+  v.zoom(0.8);
+  return { key, d, v, n: d.t.length };
+}
+
+function show(p, i) {
+  const d = p.d;
+  i = Math.min(i, p.n - 1);
+  Promise.resolve(p.v.setFrame(i)).then(() => {
+    p.v.removeAllShapes();
+    for (const k of ['lock', 'helix', 'ss']) {
+      const [a, b] = d.lines[k][i];
+      p.v.addCylinder({ start: { x: a[0], y: a[1], z: a[2] }, end: { x: b[0], y: b[1], z: b[2] },
+                        radius: 0.07, dashed: true, dashLength: 0.25, gapLength: 0.2, color: COL[k], fromCap: 1, toCap: 1 });
+    }
+    p.v.render();
+  });
+  const L = k => d.lines[k][i][2].toFixed(1);
+  document.getElementById(p.key + '_r').innerHTML =
+    `t = <b>${d.t[i].toFixed(0)} ps</b> &nbsp; lock Cys51-Arg127 <b style="color:${COL.lock}">${L('lock')} &Aring;</b> &nbsp; ` +
+    `helix O50-N54 <b style="color:${COL.helix}">${L('helix')} &Aring;</b> &nbsp; Cys51-Cys172&prime; <b style="color:${COL.ss}">${L('ss')} &Aring;</b>`;
+}
+
+function group(kind, onFrame) {
+  const panes = Object.keys(STATES).map(s => {
+    document.getElementById(`${kind}_${s}_h`).innerHTML = STATES[s];
+    return pane(`${kind}_${s}`);
+  });
+  const n = Math.min(...panes.map(p => p.n));
+  const slider = document.getElementById(kind + '_slider');
+  slider.max = n - 1;
+  const set = i => { panes.forEach(p => show(p, i)); document.getElementById(kind + '_t').textContent = `frame ${+i + 1} / ${n}`; if (onFrame) onFrame(i); };
+  slider.addEventListener('input', e => set(+e.target.value));
+  let timer = null;
+  document.getElementById(kind + '_play').addEventListener('click', e => {
+    if (timer) { clearInterval(timer); timer = null; e.target.textContent = 'Play'; return; }
+    e.target.textContent = 'Pause';
+    timer = setInterval(() => { let i = (+slider.value + 1) % n; slider.value = i; set(i); }, 90);
+  });
+  set(0);
+}
+
+// charts for the pull
+const cursor = { id: 'cursor', afterDraw(ch) { if (ch.$t == null) return; const x = ch.scales.x.getPixelForValue(ch.$t);
+  const c = ch.ctx; c.save(); c.strokeStyle = '#e6e8ee'; c.setLineDash([4, 4]); c.beginPath();
+  c.moveTo(x, ch.chartArea.top); c.lineTo(x, ch.chartArea.bottom); c.stroke(); c.restore(); } };
+function chart(id, field, title, refs) {
+  const ds = Object.keys(STATES).map(s => ({ label: STATES[s].replace(/<[^>]+>/g, ''),
+    data: DATA['pull_' + s].series.t.map((t, i) => ({ x: t, y: DATA['pull_' + s].series[field][i] })),
+    borderColor: s === 'cym_hip' ? '#6ea8fe' : '#f6ad55', borderWidth: 2, pointRadius: 0, tension: 0.15 }));
+  refs.forEach(r => ds.push({ label: r.label, data: [{ x: 0, y: r.y }, { x: 150, y: r.y }], borderColor: '#9aa1b1',
+    borderDash: [5, 4], borderWidth: 1, pointRadius: 0 }));
+  return new Chart(document.getElementById(id), { type: 'line', data: { datasets: ds }, plugins: [cursor],
+    options: { animation: false, maintainAspectRatio: false, parsing: false,
+      plugins: { title: { display: true, text: title, color: '#e6e8ee' }, legend: { labels: { color: '#9aa1b1', boxWidth: 12, font: { size: 11 } } } },
+      scales: { x: { type: 'linear', title: { display: true, text: 'time in pull (ps)', color: '#9aa1b1' }, ticks: { color: '#9aa1b1' }, grid: { color: '#2e3340' } },
+                y: { title: { display: true, text: 'distance (Å)', color: '#9aa1b1' }, ticks: { color: '#9aa1b1' }, grid: { color: '#2e3340' } } } } });
+}
+const ch1 = chart('ch_lock', 'lock', 'The lock: Cys51 S - Arg127 Cζ', [{ label: 'folded crystal 3.9 Å', y: 3.86 }, { label: 'unfolded crystal 11.0 Å', y: 11.02 }]);
+const ch2 = chart('ch_helix', 'helix', 'Helix first turn: O50 - N54', [{ label: 'folded 3.2 Å', y: 3.16 }, { label: 'unfolded 8.3 Å', y: 8.26 }]);
+
+group('free');
+group('pull', i => { const t = DATA['pull_cym_hip'].t[i]; [ch1, ch2].forEach(c => { c.$t = t; c.draw(); }); });
+</script>
+</body>
+</html>

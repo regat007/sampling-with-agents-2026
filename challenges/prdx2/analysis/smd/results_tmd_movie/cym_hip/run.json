@@ -1,0 +1,17 @@
+{
+ "state": "cym_hip",
+ "method": "steered targeted MD toward 5IJT 48-55 CA (core frame)",
+ "pulls": 1,
+ "pull_ps": 150.0,
+ "decor_ps": 10.0,
+ "target_nm": 0.03,
+ "k_kJmol_nm2": 100000.0,
+ "k_core": 500.0,
+ "seed": 20261250,
+ "start_state": "challenges/prdx2/outputs/claude/md_equil/cym_hip/equilibrated_state.xml.gz",
+ "openmm": "8.2",
+ "python": "3.13.9",
+ "platform": "OpenCL",
+ "wall_s": 1324.8,
+ "status": "completed"
+}
